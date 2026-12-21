@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhiteCollar Test · Work atlas</title>
 <style>
 @@CSS@@</style>
-<header><strong>WhiteCollar Test</strong><nav><button class="active">Work atlas</button><button>Team simulation</button><button>Method</button></nav></header>
+<header><strong>WhiteCollar Test</strong><nav><button class="active">Work atlas</button><button>Team simulation</button><button>Coordination</button><button>Review desk</button><button>Method</button></nav></header>
 <main>
 <section class="tab">
 <small>01 / Coverage planning</small><h1>What does the work involve?</h1>
@@ -19,7 +19,26 @@
 <div id="incident"></div>
 <p class="sub">Use fictional details only. Nothing is sent. This offline exercise clears on reload and stays separate from Pilot 04.</p>
 </section>
-<section class="tab" hidden><small>03 / Design principles</small><h1>How to read the atlas</h1>
+<section class="tab" hidden id="coord-panel">
+<small>03 / Coordination · Scripted colleagues</small>
+<div id="coord"></div>
+<p class="sub">Fictional records only. No real messages, bookings or changes. This practice session clears on reload.</p>
+</section>
+<section class="tab" hidden id="review-panel">
+<small>04 / Review desk · Local files only</small>
+<h1>Review the work</h1>
+<p>Open one completed Team simulation or Coordination JSON to review it. Add a matching file to compare decisions or reconcile two reviews of the same attempt. Use fictional records only.</p>
+<div class="bar hideprint"><button id="review-demo">See a worked comparison</button>
+<span class="sub">Contains spoilers for Friday pickup · Set 02. Both responses are fictional.</span></div>
+<div class="pair review-inputs">
+<label>Record A<input type="file" accept=".json,application/json" id="review-a"><span id="file-a">Empty</span></label>
+<label>Record B · optional<input type="file" accept=".json,application/json" id="review-b"><span id="file-b">Empty</span></label>
+</div>
+<div class="bar"><span role="status" id="review-status">No files selected</span><button class="lite" id="review-clear">Clear files</button></div>
+<div id="review-content"></div>
+<button hidden id="print-comparison">Print comparison or save as PDF</button>
+</section>
+<section class="tab" hidden><small>05 / Design principles</small><h1>How to read the atlas</h1>
 <article><h2>Map real work before counting tests</h2><p>The atlas is a planning inventory. It includes 96 original work situations and 66 reusable activity prompts. Applying one prompt to multiple roles creates interview hypotheses. The combinations have no claim to independent validation or population coverage. Existing WhiteCollar Test scores are unaffected.</p>
 <p><b>Use the sample roles as a starting point.</b> For example, in claims operations an intake coordinator assembles the record, an examiner handles the claim, a principal examiner coaches on edge cases, a quality officer reviews independently, a broker liaison coordinates the handoff, a supervisor allocates cases, a claims manager owns service outcomes and the operations director decides whether to scale.</p><p>Industry sets the context. A GCC is a delivery model that can serve any industry. Record the home sector, location, process ownership, seniority, permissions and time zone separately. The 24 shared functions are options for each sector. Confirm whether a function exists, is outsourced or belongs elsewhere. Adapt labels in public and nonprofit settings.</p>
 <p>Roles describe contributions within a situation. A principal expert can also be a mentor and a coordinator. A manager can do hands-on work. Ask for actual decision rights and time allocation, then tag the primary activity once and any secondary activities without counting the time twice.</p>
@@ -30,6 +49,6 @@
 <li><a href="https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/">ILO ISCO</a> · occupations and work duties</li>
 <li><a href="https://www.onetonline.org/find/descriptor/browse/4.A">O*NET</a> · work activities, including coordination, coaching and conflict resolution</li>
 </ul></article></section>
-</main><footer>WhiteCollar Test &nbsp; / &nbsp; Planning edition 02 &nbsp; · &nbsp; 21 December 2026 &nbsp; · &nbsp; Synthetic scenarios &nbsp; · &nbsp; Works offline</footer>
+</main><footer>WhiteCollar Test &nbsp; / &nbsp; Planning edition 03 &nbsp; · &nbsp; 21 December 2026 &nbsp; · &nbsp; Synthetic scenarios &nbsp; · &nbsp; Works offline</footer>
 <script>
 @@JS@@</script></html>

@@ -35,7 +35,18 @@ def atlas():
         if len({row[1] for row in rows}) != len(rows):
             raise ValueError(f"Duplicate label in {key}")
     catalog = read("src/atlas/catalog.js").replace("@@ATLAS@@", inline(data))
-    return catalog + "\n" + read("src/atlas/incident.js")
+    drills = json.loads(read("atlas/drills.json"))
+    if not drills or len({item["id"] for item in drills}) != len(drills):
+        raise ValueError("Each coordination exercise needs a distinct ID")
+    required = ("title sector role objective unit a b evidence proof failure lead backup "
+                "liaison director pressure constraint impact followup").split()
+    for item in drills:
+        if any(not isinstance(item.get(k), str) or not item[k].strip() for k in required):
+            raise ValueError(f"Missing brief in {item['id']}")
+        if any(type(item.get(k)) is not int or item[k] <= 0 for k in ("countA", "countB")):
+            raise ValueError(f"Invalid capacity in {item['id']}")
+    logic = read("src/atlas/coordination.js").replace("@@DRILLS@@", inline(drills))
+    return "\n".join((catalog, read("src/atlas/incident.js"), logic, read("src/atlas/example.js"), read("src/atlas/review.js")))
 
 
 def build():

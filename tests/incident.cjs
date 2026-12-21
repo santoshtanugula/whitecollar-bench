@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict')
 module.exports = function checkIncident(atlas) {
   const roleCode = atlas.slice(atlas.indexOf('const $='), atlas.indexOf('document.querySelectorAll'))
-  const incident = atlas.slice(atlas.indexOf('const incidentCases ='))
+  const incident = atlas.slice(atlas.indexOf('const incidentCases ='), atlas.indexOf('const drillData ='))
   const elements = {}
   let file, markup
   const root = {

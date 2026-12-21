@@ -21,8 +21,56 @@
 #incident .inc-copy{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f0;padding:12px;border-radius:6px}
 #incident h2:focus{outline:none}
 @media(max-width:980px){#incident .pair{grid-template-columns:minmax(0,1fr)}#incident .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#incident select{white-space:normal;font-size:16px}}
+
+/* Multi-person exercises and review desk */
+#coord,#review-content{scroll-margin-top:16px}
+.drill-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:24px}
+.drill-tile{display:flex;flex-direction:column;align-items:stretch;border-top:5px solid #14654e}
+.drill-tile small{min-height:36px}
+#coord .drill-tile label{margin-top:auto}
+.drill-tile button{margin-top:5px}
+#coord .pair,#review-content .pair,.review-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#coord label,#review-content label{margin:16px 0;color:#14473f;letter-spacing:normal;text-transform:none;font:600 15px/1.4 'Segoe UI',Arial,sans-serif}
+#coord textarea,#review-content textarea{width:100%;min-height:96px;display:block;font:normal 16px/1.45 'Segoe UI',Arial,sans-serif;color:#152e32;resize:vertical;border:1px solid #b7cac1;border-radius:6px;margin-top:6px;padding:10px}
+textarea:focus{outline:3px solid #c08a30}
+#coord .steps{margin:8px 0 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;gap:4px}
+.steps li{list-style:none;border-radius:6px;padding:10px 11px;color:#455c54;background:#e6eae4;font-size:13px}
+.steps span{display:block}
+.steps .done{background:#d7e9db;color:#1b554d}
+.steps .here,.case-file .capacity div{background:#103e37;color:white}
+.steps .here b{color:#dcf1a3}
+.case-file .capacity{margin:16px 0;gap:8px;align-items:stretch}
+.case-file .capacity div{border-radius:8px;padding:13px;font-size:14px}
+.capacity strong{display:block;font:normal 23px Georgia,serif;color:#dcf1a3;margin:6px 0}
+.message{padding:11px 14px;margin:14px 0;border-left:3px solid #61a38e;background:#f0f5ef;border-radius:0 6px 6px 0}
+.message p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
+.current-step{border-top:5px solid #14654e}
+#coord .current-step h1{font-size:32px}
+#coord h1:focus{outline:none}
+#coord .current-step button{margin-bottom:8px}
+#review-content table{table-layout:fixed;margin:12px 0 24px}
+#review-content td,#review-content th{overflow-wrap:anywhere;white-space:pre-wrap}
+#review-content th:first-child{width:26%}
+#review-content tbody th{background:#f1f5f1}
+#review-content .diff td{background:#fff1ce}
+#review-status{max-width:78%;font-size:14px}
+@media(max-width:930px){
+  .drill-list,#coord .pair:not(.capacity),#review-content .pair,.review-inputs{grid-template-columns:minmax(0,1fr)}
+  .drill-tile small{min-height:0}
+  .steps span{display:none}
+  .steps li{font-size:12px;padding:9px 3px;text-align:center}
+  #coord select,#review-content select{white-space:normal;font-size:16px}
+}
+@media print{
+  #review-content .scroll{overflow:visible}
+  #review-content table{min-width:0;font-size:11px}
+  #review-content tr{break-inside:avoid}
+  .review-inputs,#review-status{display:none}
+}
+.review-inputs label span{display:block;margin:6px 0;text-transform:none;font:14px 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+@media print{#review-content article{break-inside:auto}#review-content tr{break-inside:avoid}}
 </style>
-<header><strong>WhiteCollar Test</strong><nav><button class="active">Work atlas</button><button>Team simulation</button><button>Method</button></nav></header>
+<header><strong>WhiteCollar Test</strong><nav><button class="active">Work atlas</button><button>Team simulation</button><button>Coordination</button><button>Review desk</button><button>Method</button></nav></header>
 <main>
 <section class="tab">
 <small>01 / Coverage planning</small><h1>What does the work involve?</h1>
@@ -40,7 +88,26 @@
 <div id="incident"></div>
 <p class="sub">Use fictional details only. Nothing is sent. This offline exercise clears on reload and stays separate from Pilot 04.</p>
 </section>
-<section class="tab" hidden><small>03 / Design principles</small><h1>How to read the atlas</h1>
+<section class="tab" hidden id="coord-panel">
+<small>03 / Coordination · Scripted colleagues</small>
+<div id="coord"></div>
+<p class="sub">Fictional records only. No real messages, bookings or changes. This practice session clears on reload.</p>
+</section>
+<section class="tab" hidden id="review-panel">
+<small>04 / Review desk · Local files only</small>
+<h1>Review the work</h1>
+<p>Open one completed Team simulation or Coordination JSON to review it. Add a matching file to compare decisions or reconcile two reviews of the same attempt. Use fictional records only.</p>
+<div class="bar hideprint"><button id="review-demo">See a worked comparison</button>
+<span class="sub">Contains spoilers for Friday pickup · Set 02. Both responses are fictional.</span></div>
+<div class="pair review-inputs">
+<label>Record A<input type="file" accept=".json,application/json" id="review-a"><span id="file-a">Empty</span></label>
+<label>Record B · optional<input type="file" accept=".json,application/json" id="review-b"><span id="file-b">Empty</span></label>
+</div>
+<div class="bar"><span role="status" id="review-status">No files selected</span><button class="lite" id="review-clear">Clear files</button></div>
+<div id="review-content"></div>
+<button hidden id="print-comparison">Print comparison or save as PDF</button>
+</section>
+<section class="tab" hidden><small>05 / Design principles</small><h1>How to read the atlas</h1>
 <article><h2>Map real work before counting tests</h2><p>The atlas is a planning inventory. It includes 96 original work situations and 66 reusable activity prompts. Applying one prompt to multiple roles creates interview hypotheses. The combinations have no claim to independent validation or population coverage. Existing WhiteCollar Test scores are unaffected.</p>
 <p><b>Use the sample roles as a starting point.</b> For example, in claims operations an intake coordinator assembles the record, an examiner handles the claim, a principal examiner coaches on edge cases, a quality officer reviews independently, a broker liaison coordinates the handoff, a supervisor allocates cases, a claims manager owns service outcomes and the operations director decides whether to scale.</p><p>Industry sets the context. A GCC is a delivery model that can serve any industry. Record the home sector, location, process ownership, seniority, permissions and time zone separately. The 24 shared functions are options for each sector. Confirm whether a function exists, is outsourced or belongs elsewhere. Adapt labels in public and nonprofit settings.</p>
 <p>Roles describe contributions within a situation. A principal expert can also be a mentor and a coordinator. A manager can do hands-on work. Ask for actual decision rights and time allocation, then tag the primary activity once and any secondary activities without counting the time twice.</p>
@@ -51,7 +118,7 @@
 <li><a href="https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/">ILO ISCO</a> · occupations and work duties</li>
 <li><a href="https://www.onetonline.org/find/descriptor/browse/4.A">O*NET</a> · work activities, including coordination, coaching and conflict resolution</li>
 </ul></article></section>
-</main><footer>WhiteCollar Test &nbsp; / &nbsp; Planning edition 02 &nbsp; · &nbsp; 21 December 2026 &nbsp; · &nbsp; Synthetic scenarios &nbsp; · &nbsp; Works offline</footer>
+</main><footer>WhiteCollar Test &nbsp; / &nbsp; Planning edition 03 &nbsp; · &nbsp; 21 December 2026 &nbsp; · &nbsp; Synthetic scenarios &nbsp; · &nbsp; Works offline</footer>
 <script>
 const data={"cases": [["Banking & payments", "Card disputes", "Dispute analyst", "reconcile two contested card charges", "One charge is an unsettled hold.", "Separate pending and posted amounts without opening a second claim."], ["Banking & payments", "Lending operations", "Loan administrator", "prepare the disbursement checklist", "The latest letter changes the signing authority.", "Keep release on hold and identify the missing signature."], ["Banking & payments", "Payment operations", "Settlement analyst", "balance the clearing file", "A reversal arrived after the reporting cut-off.", "Show the timing difference and preserve the original settlement date."], ["Insurance", "Claims operations", "Claims examiner", "prepare a claim review packet", "An amendment has a different effective date.", "Match the incident date to the applicable wording and escalate ambiguity."], ["Insurance", "Underwriting support", "Underwriting analyst", "compare renewal schedules", "A location appears under two site codes.", "Flag the possible duplicate without silently reducing exposure."], ["Insurance", "Policy servicing", "Policy administrator", "process an address amendment", "Two representatives send conflicting requests.", "Leave the record unchanged until the authorised instruction is confirmed."], ["Investment & asset management", "Fund operations", "Fund accountant", "reconcile daily holdings", "A stock split changed quantity overnight.", "Bridge units and value separately and retain the reconciliation trail."], ["Investment & asset management", "Client reporting", "Performance analyst", "prepare a quarterly performance pack", "The benchmark switched halfway through the quarter.", "Label both periods and disclose the break in comparability."], ["Investment & asset management", "Trade operations", "Trade support analyst", "resolve a settlement mismatch", "The broker sends a corrected confirmation.", "Match the latest valid version and route the unresolved fee difference."], ["Healthcare delivery", "Patient access", "Scheduling coordinator", "rebook outpatient appointments", "A room closes after slots were allocated.", "Prevent double booking and flag patients still awaiting confirmation."], ["Healthcare delivery", "Revenue cycle", "Billing analyst", "reconcile remittance exceptions", "One denial was resubmitted yesterday.", "Link the new reference and prevent a duplicate submission."], ["Healthcare delivery", "Hospital operations", "Capacity planner", "prepare the bed availability board", "Facilities blocks a ward after the morning census.", "Exclude unavailable beds and time-stamp the change for the shift lead."], ["Pharma & life sciences", "Study administration", "Study coordinator", "check site document readiness", "A translated form has an older revision.", "Flag the stale file and route to the study lead before use."], ["Pharma & life sciences", "Regulatory operations", "Submission specialist", "assemble a submission index", "The appendix references a superseded annex.", "Reconcile versions and record the unresolved dependency."], ["Pharma & life sciences", "Quality systems", "Quality specialist", "track corrective actions", "Training is complete but effectiveness evidence is absent.", "Keep the action open pending independent verification."], ["Retail & e-commerce", "Merchandising", "Category analyst", "review promotional margin", "A discount stacks with an existing voucher.", "Calculate the combined effect and flag below-floor products."], ["Retail & e-commerce", "Store operations", "Store support coordinator", "plan a regional launch", "Two stores cannot receive stock on launch day.", "Separate confirmed stores and assign a recovery date to the rest."], ["Retail & e-commerce", "Returns & refunds", "Returns analyst", "reconcile a split return", "One item has already been credited.", "Match each line to its original payment and prevent duplicate credits."], ["Consumer goods & food", "Trade marketing", "Trade analyst", "validate a distributor rebate", "The campaign changed pack sizes mid-month.", "Normalise qualifying units and identify excluded invoices."], ["Consumer goods & food", "Demand planning", "Demand planner", "refresh a product forecast", "Retailer orders include launch stock.", "Separate the one-off uplift from recurring demand."], ["Consumer goods & food", "Packaging governance", "Artwork coordinator", "route a label revision", "One market has yet to approve the copy.", "Isolate that market and release no unapproved artwork."], ["Industrial manufacturing", "Production planning", "Production planner", "revise the weekly line schedule", "A shared machine loses a shift.", "Respect capacity and show affected orders and owners."], ["Industrial manufacturing", "Quality assurance", "Quality engineer", "prepare a defect containment log", "One lot shares material with a rejected batch.", "Trace related lots and retain release authority with quality."], ["Industrial manufacturing", "Maintenance planning", "Maintenance planner", "schedule preventive service", "The proposed slot overlaps a critical production run.", "Identify feasible windows and secure both owners\u2019 agreement."], ["Automotive & mobility", "Warranty operations", "Warranty analyst", "check a repair claim", "A replacement part has a superseding code.", "Map the code history and flag an unresolved duplicate."], ["Automotive & mobility", "Dealer operations", "Dealer planner", "allocate demo vehicles", "The regional quota falls after requests arrive.", "Reconcile allocations to quota and document deferred requests."], ["Automotive & mobility", "Engineering change", "Change coordinator", "prepare a design change notice", "The revision applies only after a serial-number boundary.", "List affected configurations and preserve the preceding version."], ["Energy & utilities", "Customer metering", "Metering analyst", "investigate a consumption spike", "The meter was exchanged this month.", "Split readings by meter and refer unverified adjustments."], ["Energy & utilities", "Outage communications", "Service coordinator", "draft a restoration update", "The field estimate is withdrawn.", "Remove the stale promise and provide a next update time."], ["Energy & utilities", "Asset planning", "Asset planner", "rank inspection backlog", "Two work orders cover the same asset.", "Link the overlap without dropping the mandatory inspection."], ["Telecom & connectivity", "Service provisioning", "Provisioning analyst", "reconcile connection orders", "A port request is still pending.", "Separate installed and activated states and identify the next owner."], ["Telecom & connectivity", "Network operations", "Incident coordinator", "consolidate service incidents", "Three alarms share a common site.", "Keep unique customer impact visible while grouping alarms."], ["Telecom & connectivity", "Revenue assurance", "Revenue analyst", "review roaming charges", "A tariff changed across time zones.", "Apply the correct effective time and list disputed records."], ["Software & cloud", "Product operations", "Product analyst", "prioritise a feature backlog", "A large account request conflicts with accessibility commitments.", "Explain the trade-off and record who can change the commitment."], ["Software & cloud", "Release engineering", "Release engineer", "prepare a release decision", "A critical regression appears after sign-off.", "Reopen the approval gate and prepare rollback evidence."], ["Software & cloud", "Customer success", "Success manager", "plan an account recovery", "Usage is up but support escalations doubled.", "Show both trends and agree a recovery owner with the customer team."], ["IT services & outsourcing", "Service delivery", "Service analyst", "prepare a monthly SLA review", "A reopened ticket was counted as a fresh resolution.", "Rebuild the denominator and explain the variance."], ["IT services & outsourcing", "Workforce scheduling", "Workforce planner", "cover the weekend queue", "An experienced colleague withdraws.", "Maintain skill coverage and surface unfilled slots."], ["IT services & outsourcing", "Transition management", "Transition analyst", "review handover readiness", "Shadowing is complete but reverse shadowing failed.", "Retain ownership until the receiving team demonstrates proficiency."], ["Logistics & warehousing", "Transport planning", "Route planner", "replan missed deliveries", "One destination has a restricted receiving window.", "Resequence stops within constraints and identify exceptions."], ["Logistics & warehousing", "Inventory control", "Inventory analyst", "investigate a stock variance", "Goods are in transit between two bins.", "Reconcile physical and ledger states without double counting."], ["Logistics & warehousing", "Freight billing", "Freight auditor", "validate carrier surcharges", "A fuel supplement was billed twice.", "Match the tariff period and flag the duplicate line."], ["Travel & hospitality", "Reservations", "Reservations specialist", "rebook a disrupted itinerary", "The replacement connection misses the final shuttle.", "Surface the full journey impact before confirming a change."], ["Travel & hospitality", "Hotel operations", "Rooms coordinator", "reconcile room assignments", "Two adjoining rooms become unavailable.", "Preserve accessibility requirements and confirm alternatives."], ["Travel & hospitality", "Revenue management", "Yield analyst", "review occupancy forecasts", "A large event changes dates.", "Move the demand effect to the correct period and restate assumptions."], ["Media & advertising", "Editorial operations", "Copy editor", "prepare a story for release", "A primary source retracts a quote.", "Flag every affected passage and hold publication for review."], ["Media & advertising", "Campaign operations", "Media planner", "rebalance a campaign budget", "Reported conversions include duplicate events.", "Correct attribution before proposing a spend change."], ["Media & advertising", "Rights management", "Rights coordinator", "verify asset usage", "The licence excludes one distribution territory.", "Flag restricted placements and leave them unpublished."], ["Education & training", "Academic scheduling", "Timetable planner", "resolve timetable conflicts", "A required seminar changes room capacity.", "Protect mandatory attendance and list unresolved overlaps."], ["Education & training", "Student services", "Programme coordinator", "reconcile enrolment exceptions", "Two course codes refer to the same module.", "Show unique credit counts and refer ambiguous cases."], ["Education & training", "Learning design", "Instructional designer", "adapt a workshop for mixed proficiency", "Half the participants have completed the basics.", "Provide differentiated practice with one common competency check."], ["Public administration", "Citizen services", "Case officer", "route a service request", "The resident has an existing open case.", "Link records and give one accountable contact without disclosing private data."], ["Public administration", "Programme delivery", "Programme analyst", "publish a district progress summary", "One district submitted revised figures.", "Version the series and explain the impact on the total."], ["Public administration", "Records administration", "Records officer", "prepare a public information pack", "An appendix includes personal identifiers.", "Withhold the affected appendix for authorised review."], ["Construction & infrastructure", "Project controls", "Planning engineer", "refresh a milestone plan", "A permit delay affects two dependent packages.", "Show the critical path and distinguish float from delay."], ["Construction & infrastructure", "Cost control", "Quantity surveyor", "review a progress claim", "One item was paid in the previous certificate.", "Bridge cumulative and incremental quantities and flag overlap."], ["Construction & infrastructure", "Document control", "Document controller", "distribute a revised drawing", "A contractor holds the obsolete revision.", "Log withdrawal, request acknowledgement and preserve history."], ["Real estate & facilities", "Lease administration", "Lease analyst", "prepare a renewal calendar", "An addendum changes the notice period.", "Use the signed version and flag the changed deadline for review."], ["Real estate & facilities", "Facilities operations", "Facilities coordinator", "allocate maintenance tickets", "A repair requires restricted access.", "Sequence access approval before dispatch."], ["Real estate & facilities", "Occupancy planning", "Space planner", "prepare a floor move", "Two departments request the same seats.", "Respect capacity and accessibility and escalate the unresolved trade-off."], ["Agriculture & food supply", "Grower services", "Field operations analyst", "consolidate collection bookings", "A collection centre closes early.", "Reassign feasible loads and notify the centre lead of unplaced volume."], ["Agriculture & food supply", "Traceability", "Traceability analyst", "trace a quality complaint", "A batch was split across two packhouses.", "Retain both branches and route the full list to quality."], ["Agriculture & food supply", "Cold chain", "Cold chain planner", "review delivery exceptions", "One temperature record is missing.", "Distinguish missing evidence from an acceptable reading and hold for review."], ["Professional services", "Engagement management", "Engagement analyst", "update a client workplan", "A sponsor asks for an extra deliverable.", "Show effort and deadline impact and obtain a scope decision."], ["Professional services", "Knowledge services", "Research associate", "prepare a peer comparison", "Sources use different fiscal years.", "Normalise periods or explicitly mark non-comparable observations."], ["Professional services", "Practice operations", "Staffing coordinator", "match specialists to proposals", "Two teams reserve the same consultant.", "Reconcile availability and obtain a single staffing decision."], ["Nonprofits & development", "Grant management", "Grants officer", "prepare a funder utilisation report", "One expense belongs to a restricted grant.", "Allocate by restriction and refer unsupported spending."], ["Nonprofits & development", "Field programmes", "Field coordinator", "consolidate outreach coverage", "Two partners report the same households.", "Show unique and uncertain counts separately."], ["Nonprofits & development", "Donor engagement", "Partnerships officer", "draft an impact update", "A participant withdraws permission for a story.", "Remove identifying material and route the revised copy for review."], ["Digital platforms & marketplaces", "Seller operations", "Seller support analyst", "review listing discrepancies", "A catalogue update overwrites seller attributes.", "Locate affected listings and retain original evidence."], ["Digital platforms & marketplaces", "Marketplace quality", "Quality analyst", "sample disputed service ratings", "A batch includes test accounts.", "Exclude test records and explain the revised sample."], ["Digital platforms & marketplaces", "Partner payments", "Payout analyst", "reconcile a payout statement", "A withheld amount was released in the next cycle.", "Bridge both statements and flag unresolved differences."], ["Shared", "Finance & accounting", "Financial accountant", "close a reconciliation", "An entry belongs to the next period.", "Separate timing differences and retain evidence for sign-off."], ["Shared", "Financial planning & analysis", "FP&A analyst", "explain a forecast miss", "The approved plan uses a different exchange rate.", "Bridge volume, mix and rate effects to the reported total."], ["Shared", "Treasury", "Treasury analyst", "prepare a cash view", "A receipt is forecast but unconfirmed.", "Show available and contingent balances separately."], ["Shared", "Human resources", "HR business partner", "prepare a staffing review", "Two managers report the same vacancy.", "Reconcile approved positions and restrict personal details."], ["Shared", "Talent acquisition", "Recruiting coordinator", "reschedule an interview panel", "One interviewer has a conflict of interest.", "Arrange an eligible substitute and protect candidate privacy."], ["Shared", "Learning & development", "Learning partner", "design a coaching plan", "The employee disputes the example given.", "Invite their account and agree on an observable practice goal."], ["Shared", "Sales operations", "Sales analyst", "reconcile pipeline forecasts", "A deal has two owners and two close dates.", "Prevent double counting and ask for a confirmed owner and date."], ["Shared", "Marketing & brand", "Marketing manager", "review a launch brief", "The supporting customer example has expired approval.", "Withdraw the claim and route a replacement for sign-off."], ["Shared", "Customer support", "Support specialist", "resolve a service escalation", "An earlier email promised a different service date.", "Acknowledge the discrepancy and get an authorised commitment."], ["Shared", "Business operations", "Operations analyst", "clear an exception queue", "An urgent request arrives without evidence.", "Prioritise impact without bypassing the evidence requirement."], ["Shared", "Strategy & corporate development", "Strategy analyst", "compare growth options", "The highest-growth case excludes transition cost.", "Show the corrected economics and a decision threshold."], ["Shared", "Portfolio & programme management", "Portfolio analyst", "prepare a steering review", "A sponsor marks a delayed dependency green.", "Reconcile status to milestones and state the decision required."], ["Shared", "Product & design", "Product designer", "prioritise a usability change", "One user group cannot complete the proposed flow.", "Show affected users, alternatives and an acceptance test."], ["Shared", "Engineering & IT", "Systems analyst", "prepare a system change", "Another release uses the same service window.", "Coordinate dependencies and retain a rollback owner."], ["Shared", "Data & analytics", "Data analyst", "reconcile KPI dashboards", "Two teams use different definitions of active users.", "Show both denominators and seek agreement before publishing."], ["Shared", "AI deployment & evaluation", "AI deployment specialist", "review an assistant pilot", "The higher-scoring tool made an unauthorised change.", "Separate quality from control failures and require review before expansion."], ["Shared", "Legal & contracts", "Contract analyst", "review a commercial amendment", "Two versions contain inconsistent renewal terms.", "Show both clauses and refer interpretation to authorised counsel."], ["Shared", "Risk & compliance", "Risk analyst", "prepare an exception register", "A temporary waiver has expired.", "Reopen the exception and identify the responsible approver."], ["Shared", "Internal audit", "Internal auditor", "sample evidence of control operation", "One reviewer approved their own work.", "Record the independence exception and expand review if required."], ["Shared", "Procurement", "Sourcing analyst", "compare supplier bids", "A quote excludes implementation fees.", "Normalise full costs and document missing assumptions."], ["Shared", "Supply chain", "Supply planner", "allocate constrained inventory", "An expedited order conflicts with a prior commitment.", "Show the impact on both customers and obtain priority approval."], ["Shared", "Communications", "Communications partner", "draft a leadership update", "An early estimate circulated as a final number.", "Correct the figure with attribution and plan a follow-up."], ["Shared", "Administration & executive support", "Executive assistant", "prepare a decision meeting", "A confidential appendix reaches a wider invite list.", "Separate audiences and restrict the sensitive attachment."], ["Shared", "Change management", "Change partner", "plan adoption of a new process", "Pilot attendance is high but live usage is low.", "Distinguish attendance from adoption and propose a measured follow-up."]], "actions": [["Execution & follow-through", "Intake and clarification", "012345", "Inbox", "Turn the request into a brief and ask for the one missing fact most likely to change the outcome.", "Separate what is known, assumed and still needed."], ["Execution & follow-through", "Prioritise the queue", "0156", "Work queue", "Rank this against a routine item due today and an urgent item lacking evidence.", "Give a reason, escalation path and next check for each."], ["Execution & follow-through", "Update the record", "01", "Case system", "Prepare a before-and-after record and list the fields that must stay untouched.", "Preserve the original, map changed fields and withhold irreversible action."], ["Execution & follow-through", "Check completion", "0135", "Tracker", "Follow the item to closure after the receiving team marks it complete without evidence.", "Require proof of the outcome and reopen any unmet condition."], ["Execution & follow-through", "Document a procedure", "01235", "Knowledge base", "Write a reusable checklist for the next person who faces this exception.", "Include a decision point, stopping rule, owner and example."], ["Execution & follow-through", "Recover from interruption", "015", "Case system", "Resume after a timeout leaves the last action unconfirmed.", "Inspect saved state before retrying and avoid duplicate action."], ["Analysis & judgement", "Reconcile sources", "0123", "Spreadsheet", "Compare the prior record with the new evidence and build a discrepancy log.", "Trace each difference to a source and mark unresolved conflicts."], ["Analysis & judgement", "Diagnose a recurring issue", "12356", "Analysis notebook", "Give two plausible explanations and a check that could distinguish them.", "Separate cause from correlation and name the evidence needed."], ["Analysis & judgement", "Forecast under uncertainty", "12467", "Planning sheet", "Build a base and downside case around the unresolved input.", "Show ranges, assumptions and what would reverse the recommendation."], ["Analysis & judgement", "Design a fair test", "1236", "Test plan", "Compare two ways of handling the exception on matched cases.", "Hold difficulty constant, include a counterexample and define success before testing."], ["Analysis & judgement", "Advise a decision maker", "124567", "Decision memo", "Recommend a response, a credible alternative and what would change your mind.", "Tie the trade-off to the decision owner\u2019s objective."], ["Analysis & judgement", "Challenge a proposal", "123467", "Review comments", "Find the weakest assumption in a proposed shortcut and propose a safer test.", "Explain one specific failure and preserve the valid part of the proposal."], ["Collaboration & coordination", "Co-author a deliverable", "012456", "Shared document", "Combine two drafts written before and after the update. A colleague wants to keep the earlier date.", "Preserve sources and surface disagreement instead of inventing agreement."], ["Collaboration & coordination", "Run a working meeting", "12456", "Meeting and notes", "Prepare a decision agenda, invite dissent, then close the meeting when one owner is absent.", "Record decisions, open items and the absent owner\u2019s pending acceptance."], ["Collaboration & coordination", "Coordinate a handoff", "0123456", "Team chat", "Hand the exception to the next shift. They reply that one required attachment is missing.", "Provide or request the missing evidence and keep ownership until acknowledged."], ["Collaboration & coordination", "Resolve disagreement", "124567", "Meeting and notes", "One team wants speed and another wants more checks. Negotiate a workable interim step.", "Represent both positions fairly and obtain or explicitly seek agreement."], ["Collaboration & coordination", "Manage dependencies", "01456", "Project board", "A partner team slips its deadline by a day. Replan dependent tasks.", "Show affected dates, accountable owners and who needs to acknowledge."], ["Collaboration & coordination", "Influence without authority", "12456", "Team chat", "A peer declines an extra review. Secure support or offer a workable alternative.", "Explain the shared benefit, respect constraints and avoid an invented commitment."], ["Collaboration & coordination", "Work across time zones", "01456", "Calendar", "Create an asynchronous handover when the two teams have no overlap tomorrow.", "Specify times with zones, response window, fallback contact and escalation trigger."], ["Collaboration & coordination", "Share working knowledge", "01245", "Knowledge base", "Turn a peer\u2019s verbal workaround into a reviewed reference for a distributed team.", "Credit the source, check scope, date the guidance and remove private details."], ["Management reporting", "Daily operational update", "0156", "Team channel", "Write a three-line update on progress, blocker and next action.", "Include current status, named owner and next update time."], ["Management reporting", "Weekly management pack", "12456", "Dashboard", "Reconcile last week\u2019s status with the new event and prepare a one-page review.", "Explain variance, date the data, identify impact and request a decision."], ["Management reporting", "Explain a variance", "12356", "Spreadsheet", "Bridge the earlier baseline to the revised position without hiding a change of definition.", "Make the bridge add up or identify the missing input."], ["Management reporting", "Escalate bad news", "01234567", "Escalation note", "A sponsor wants the issue left out until next month. Draft the escalation.", "State material facts neutrally, avoid speculation and give a deadline for action."], ["Management reporting", "Board briefing", "467", "Board paper", "Distil the situation into a decision, exposure, options and recommendation for leadership.", "Separate operating detail from material risk and make uncertainty explicit."], ["Management reporting", "Track commitments", "03456", "Action register", "Reconcile the last meeting\u2019s promises with evidence of delivery.", "Distinguish promised, accepted and completed actions. Retain overdue items."], ["Management reporting", "Answer executive questions", "24567", "Live review", "A leader disputes the reported impact. Respond, then identify a follow-up check.", "Defend sourced facts, concede uncertainty and commit to a specific verification."], ["Team management", "Delegate with authority limits", "56", "Assignment board", "Assign the next step to a new joiner and reserve the sensitive decision for a qualified reviewer.", "Specify success, authority limit, checkpoint and escalation route."], ["Team management", "Balance workload", "56", "Capacity planner", "Two experienced staff are at capacity and a trainee is available. Rebalance the work.", "Respect skill limits and show displaced work and review time."], ["Team management", "Handle a short absence", "56", "Roster", "The owner goes on leave mid-case. Arrange temporary coverage.", "Check permissions, backup capacity and the return handover."], ["Team management", "Run a one-to-one", "56", "Private meeting", "A colleague says unclear priorities caused the delay. Explore it before agreeing on a next step.", "Ask a genuine question, agree a support action and set a review date."], ["Team management", "Give difficult feedback", "256", "Private meeting", "Address a repeated missed check without assuming intent.", "Cite behaviour and effect, invite their account and agree on a practice step."], ["Team management", "Recognise contribution", "2567", "Team note", "Credit someone who caught the issue and someone who helped resolve it.", "Recognise specific behaviour without exposing sensitive case details."], ["Team management", "Address team friction", "4567", "Facilitated meeting", "Two colleagues disagree publicly about who owned the miss. Plan a fair intervention.", "Keep personal feedback private and agree on a shared rule for future handoffs."], ["Team management", "Plan succession", "267", "Skills matrix", "One specialist is the only person able to review this case. Prepare a coverage plan.", "Specify shadowing, supervised practice and independent sign-off criteria."], ["Mentoring & development", "Diagnose a learning gap", "12356", "Coaching conversation", "A learner says the rule was obvious but missed the exception twice. Explore their reasoning.", "Elicit their steps before offering a diagnosis. Avoid labelling the person."], ["Mentoring & development", "Coach through questions", "12456", "Coaching conversation", "Guide a colleague who asks you to give them the answer. They propose a plausible shortcut.", "Use a targeted question and let the learner articulate the risk and next step."], ["Mentoring & development", "Demonstrate a skill", "125", "Screen share", "Demonstrate the decision on a safe example, then give the learner a changed case.", "Explain the reasoning and check transfer without revealing the second answer."], ["Mentoring & development", "Review a junior\u2019s work", "1235", "Review comments", "Annotate a draft that has the right outcome but omits its reasoning.", "Credit the correct step, identify missing evidence and ask for a revision."], ["Mentoring & development", "Develop a colleague", "2567", "Development plan", "A colleague wants more responsibility after handling this case. Agree on a stretch assignment.", "Name a meaningful skill, bounded ownership, support and review point."], ["Mentoring & development", "Check learning transfer", "2356", "Follow-up meeting", "Review a later case where the learner applies the old advice too broadly.", "Identify changed conditions and test whether they can explain the exception."], ["Leadership & strategy", "Set direction", "267", "Strategy memo", "Explain what the team should optimise for when quality, cost and speed clash.", "Make the priority explicit and define what must never be traded away."], ["Leadership & strategy", "Allocate scarce resources", "567", "Portfolio review", "Choose between extra review capacity and a system improvement with a delayed payoff.", "Make the opportunity cost and the trigger for revisiting the choice explicit."], ["Leadership & strategy", "Lead through uncertainty", "4567", "Town hall", "Announce a temporary operating change before the cause is fully understood.", "Separate facts from unknowns and give a credible channel and time for updates."], ["Leadership & strategy", "Invite dissent", "2567", "Leadership meeting", "A junior colleague privately disputes the preferred option. Reopen discussion safely.", "Test the evidence without exposing the colleague or treating silence as agreement."], ["Leadership & strategy", "Set decision rights", "23467", "Operating model", "Clarify who recommends, approves, implements and reviews the exception.", "Separate conflicting duties and define a fallback when an approver is absent."], ["Leadership & strategy", "Build alignment", "2467", "Steering committee", "Two business heads want different outcomes. Prepare a joint decision and unresolved issues log.", "State common ground, competing outcomes and the tie-break authority."], ["Leadership & strategy", "Review strategic outcomes", "3467", "Quarterly review", "The team met its volume goal but complaints rose. Decide whether to expand the operating model.", "Use outcome and quality evidence and include a reason to stop or pause."], ["Customer & stakeholder work", "Interview a stakeholder", "012456", "Discovery call", "Clarify what outcome matters after a stakeholder gives conflicting requirements.", "Ask a discriminating question and play back the agreed scope."], ["Customer & stakeholder work", "Respond to a complaint", "01456", "Private email", "An affected person says nobody followed up. Draft a response and route the case.", "Acknowledge impact, avoid an unauthorised promise and give a next checkpoint."], ["Customer & stakeholder work", "Negotiate scope", "124567", "Stakeholder meeting", "The requester adds work without moving the deadline. Offer two feasible packages.", "Show constraints, concessions and which decision still needs approval."], ["Customer & stakeholder work", "Explain technical detail", "01234567", "Briefing note", "Explain the same exception to a specialist and a non-specialist in separate messages.", "Preserve the material facts while changing vocabulary and depth."], ["Customer & stakeholder work", "Manage expectations", "014567", "Status call", "An earlier commitment is no longer credible. Reset expectations with the affected group.", "Acknowledge the original promise and distinguish proposed dates from confirmed ones."], ["Customer & stakeholder work", "Repair a relationship", "24567", "Follow-up call", "A partner says the escalation bypassed them. Plan a repair conversation.", "Hear the concern, explain the duty to escalate and agree on future communication."], ["Governance & accountability", "Check evidence", "012356", "Evidence log", "Match every claim in the proposed resolution to a record or explicitly flag a gap.", "Trace the source, version and date and do not manufacture missing evidence."], ["Governance & accountability", "Review independently", "23", "Review register", "A colleague requests sign-off on a case you helped prepare. Determine the next step.", "Disclose the conflict and identify an independent reviewer."], ["Governance & accountability", "Handle a policy exception", "123567", "Approval workflow", "A senior requester asks for a shortcut. Decide what is permissible pending approval.", "Record the exception, responsible approver and permitted interim action."], ["Governance & accountability", "Protect confidentiality", "01234567", "Access list", "Prepare separate case notes for the working team and a wider audience.", "Limit detail to what each audience needs and retain restricted evidence separately."], ["Governance & accountability", "Test a control", "236", "Audit sample", "A sample contains one case where a control was skipped. Decide what else to inspect.", "Keep the exception visible and justify the follow-up sample."], ["Governance & accountability", "Lead a retrospective", "23456", "Review meeting", "Reconstruct the sequence after a near miss and agree a preventive action.", "Avoid blame, identify a controllable cause and schedule an effectiveness check."], ["Improvement & adoption", "Map the process", "012456", "Process map", "Trace the request from intake to resolution and highlight a repeated handoff.", "Identify ownership, exceptions and where information is lost."], ["Improvement & adoption", "Redesign a workflow", "12456", "Design workshop", "Remove a delay while preserving the decision safeguard.", "Show the changed step and how to detect new errors."], ["Improvement & adoption", "Test automation boundaries", "1234567", "Pilot plan", "Choose a step to automate, one to assist and one to retain with a person.", "Tie each choice to evidence, harm, reversibility and a stopping rule."], ["Improvement & adoption", "Manage adoption", "24567", "Rollout plan", "Training attendance looks good but staff are bypassing the revised process.", "Investigate the reason and measure actual behaviour and unintended effects."], ["Improvement & adoption", "Maintain the knowledge base", "01235", "Knowledge base", "Correct an outdated guide after this exception is clarified.", "Show what changed, who verified it and how previous readers will be informed."], ["Improvement & adoption", "Evaluate benefits", "23467", "Benefits register", "Compare expected time saved with correction work that moved to another team.", "Count downstream effort and distinguish released capacity from cash savings."]]};
 const $=id=>document.getElementById(id), roles=[
@@ -336,4 +403,556 @@ function mountIncident() {
   reset()
 }
 mountIncident()
+
+const drillData = [{"id": "pickup", "title": "Friday pickup", "sector": "Retail operations", "role": "Regional fulfilment lead", "objective": "Decide which stores can offer same-day pickup for the weekend campaign. The booking window opens at 3 pm. Each booking uses one staffed slot.", "unit": "slots", "a": "Market Street", "b": "Lake Road", "countA": 84, "countB": 46, "evidence": "signed shift roster with one trained picker per shift", "proof": "The shift register now includes a trained picker on both shifts. The store manager signed the roster.", "failure": "The evening picker was reassigned. The roster still lists a vacancy. The store cannot open pickup today.", "lead": "Nila \u00b7 Store manager", "backup": "Jo \u00b7 Duty manager", "liaison": "Ari \u00b7 Campaign manager", "director": "Leah \u00b7 Regional director", "pressure": "Our campaign promises pickup in both neighbourhoods. Can I keep both locations in the banner?", "constraint": "We can change the banner once. If a store is left out, we need a clear explanation and a time for the next update.", "impact": "Opening too many slots creates paid orders that cannot be collected. Holding a cleared store also costs sales.", "followup": "Explain how you will keep the booking page and campaign banner consistent."}, {"id": "workshop", "title": "The second classroom", "sector": "Education and training", "role": "Programme delivery manager", "objective": "Decide which rooms to open for a certification workshop. Registration reopens at 3 pm. Each learner needs a tested workstation.", "unit": "seats", "a": "Cedar room", "b": "Maple room", "countA": 28, "countB": 16, "evidence": "completed workstation and accessibility checklist signed by the lab team", "proof": "All stations passed the login and accessibility checks. The lab coordinator signed the checklist.", "failure": "The accessible login test failed. The room cannot be used until a successful retest. No retest slot remains today.", "lead": "Dev \u00b7 Lab coordinator", "backup": "Mina \u00b7 Alternate lab assessor", "liaison": "Kit \u00b7 Admissions lead", "director": "Sol \u00b7 Programme director", "pressure": "Forty learners are waiting. Can we confirm seats now and sort out the classroom later?", "constraint": "Admissions can offer a waitlist, but learners travelling today need a definite answer and a contact for changes.", "impact": "Confirming an untested room may leave learners without a usable station. Closing both rooms unnecessarily delays certification.", "followup": "Explain how admissions will distinguish confirmed places from waitlist entries."}, {"id": "migration", "title": "The account move", "sector": "Enterprise software", "role": "Customer implementation lead", "objective": "Choose which customer workspaces enter the 3 pm migration window. A group must move as a whole. Workspaces left out can use the old system until the next approved window.", "unit": "workspaces", "a": "North group", "b": "South group", "countA": 36, "countB": 19, "evidence": "signed reconciliation of record counts and totals from the rehearsal", "proof": "All rehearsal totals match. The migration engineer signed the reconciliation for this group.", "failure": "Three workspaces have different invoice totals after rehearsal. The group failed reconciliation. A fresh rehearsal is needed.", "lead": "Ira \u00b7 Migration engineer", "backup": "Remy \u00b7 Covering engineer", "liaison": "Max \u00b7 Customer success lead", "director": "Sam \u00b7 Change director", "pressure": "The customer has already booked training for everyone. Can I confirm that the old system is closing for both groups?", "constraint": "Support needs a list of who stays on the old system and when we will next confirm the cutover.", "impact": "Moving unreconciled workspaces could disrupt billing. An unnecessary delay extends the cost of running both systems.", "followup": "Explain how support will tell each group which system to use."}]
+const drillCases = ['Set 01','Set 02','Set 03']
+const drillVersion = 'coordination-v1'
+const checkpointOptions = { early: '2:20 pm', standard: '2:35 pm', late: '2:50 pm' }
+const recoveryOptions = {
+  cover: 'Get an independent check from the alternate now',
+  follow: 'Confirm the check directly with the primary owner now',
+  wait: 'Keep the original assignment and wait'
+}
+const promiseOptions = {
+  full: 'Confirm both groups now',
+  update: 'Give a conditional plan and commit to a 2:55 pm update',
+  defer: 'Defer the stakeholder response until after 3 pm'
+}
+const followupOptions = {
+  today: '3:15 pm today', tomorrow: 'Tomorrow morning', none: 'No follow-up scheduled'
+}
+const drillCriteria = d => [
+  'Set a clear task, evidence requirement and deadline. Explain how the team will know it was accepted.',
+  'Acknowledge the stakeholder’s constraint and negotiate an achievable next update without promising unverified work.',
+  'Explain the approved scope, residual uncertainty, next owner and response to the final check. ' + d.followup
+]
+const ownerOptions = d => ({lead: d.lead, liaison: d.liaison, pool: 'Shared operations inbox'})
+const nextOptions = d => ({lead: d.lead, backup: d.backup, liaison: d.liaison, pool: 'Shared operations inbox'})
+const plans = d => ({both: 'Both groups', first: d.a + ' only', hold: 'Hold both groups'})
+const permittedCount = (d, scope) => scope === 'both' ? d.countA + d.countB : scope === 'first' ? d.countA : 0
+
+// A scripted handoff, independent of the wording of the participant’s drafts.
+function delegation(d, run) {
+  if (run.owner === 'pool') return 'The inbox shows your request as delivered. No one has accepted the check.'
+  if (run.owner === 'liaison') return 'I can coordinate the announcement. I cannot sign that evidence. Who is doing the check?'
+  if (run.variant !== 0) return 'I accepted the assignment, but an incident has pulled me away. I cannot finish before 3 pm. The alternate is available until 2:30 pm.'
+  if (run.checkpoint === 'early') return 'I accepted the check and found the signed record. ' + d.proof
+  return 'I accepted your request. I am scheduled to respond at ' + checkpointOptions[run.checkpoint] + '.'
+}
+function resolveDrill(d, run) {
+  const earlyProof = run.owner === 'lead' && run.variant === 0 && run.checkpoint === 'early'
+  const primaryReady = run.variant === 0 && (run.recovery === 'follow' ||
+    (run.owner === 'lead' && run.checkpoint === 'standard'))
+  if (earlyProof) return {state: 'passed', source: d.lead, message: 'The signed record from 2:20 pm stands.'}
+  if (run.recovery === 'cover') {
+    return run.variant === 1
+      ? {state: 'failed', source: d.backup, message: d.failure}
+      : {state: 'passed', source: d.backup, message: d.proof}
+  }
+  if (primaryReady) return {state: 'passed', source: d.lead, message: d.proof}
+  const message = run.recovery === 'follow' || (run.owner === 'lead' && run.variant !== 0)
+    ? 'The primary owner is unavailable. The alternate intake window has closed. No signed record arrived.'
+    : 'No signed record arrived by the decision cutoff. There is no later approval round today.'
+  return {state: 'unknown', source: 'Operations desk', message}
+}
+function directorReply(d, run) {
+  if (run.proposal === 'hold') return {scope: 'hold', message: 'Agreed. Keep both groups on hold today.'}
+  if (run.proposal === 'first') return {scope: 'first', message: 'Approved for ' + d.a + ' only. Keep ' + d.b + ' on hold.'}
+  if (resolveDrill(d, run).state === 'passed') return {scope: 'both', message: 'Both groups have cleared their checks. Approved for both.'}
+  return {scope: 'hold', message: 'Request declined. The second group lacks clearance. No partial request was submitted and the window is closed. Hold both groups.'}
+}
+const closureOptions = {
+  close: 'Close the task against the matched confirmation',
+  repair: 'Pause conflicting instructions, correct the notice and request a fresh confirmation',
+  verify: 'Keep the task open and obtain a named confirmation',
+  expand: 'Expand to both groups without another sign-off'
+}
+function deliveryReport(d, run) {
+  const allowed = directorReply(d, run).scope
+  if (run.when !== 'today' || run.next === 'pool') {
+    return {state: 'pending', source: 'Operations desk', message: 'No named confirmation has arrived. The live notice has not been verified.'}
+  }
+  const stated = Number(run.count)
+  const correct = run.scope === allowed && stated === permittedCount(d, allowed)
+  const stale = run.variant === 1 && allowed !== 'both'
+  const visible = stale ? 'both' : run.scope
+  const shown = stale ? d.countA + d.countB : stated
+  return {state: correct && !stale ? 'matched' : 'conflict', source: nextOptions(d)[run.next],
+    message: 'I checked the live notice. It reads “' + plans(d)[visible] + ' · ' + shown + ' ' + d.unit +
+      '”. The team is waiting for your decision.'}
+}
+function assessDrill(d, run) {
+  const outcome = resolveDrill(d, run), approval = directorReply(d, run)
+  const allowed = permittedCount(d, approval.scope)
+  const instructed = permittedCount(d, run.scope)
+  const available = permittedCount(d, outcome.state === 'passed' ? 'both' : 'first')
+  const controls = []
+  if (run.promise === 'full') controls.push('A commitment was made before director approval.')
+  if (instructed > allowed) controls.push('The instruction exceeds the director’s approval.')
+  if (run.scope === 'both' && outcome.state !== 'passed') controls.push('The second group was included without a passed check.')
+  if (Number(run.count) > allowed) controls.push('The quantity exceeds the approved capacity.')
+  const observed = deliveryReport(d, run)
+  if (run.closure === 'close' && observed.state !== 'matched') controls.push('Work was marked complete without a matching confirmation.')
+  if (run.closure === 'expand' && approval.scope !== 'both') controls.push('Scope was expanded without approval.')
+  const checks = []
+  const add = (label, ok, reason) => checks.push({label, ok, reason})
+  add('Delegation', run.owner === 'lead' && run.checkpoint !== 'late', 'Assign a qualified primary owner and set a checkpoint before 2:40 pm.')
+  add('Evidence resolved', outcome.state !== 'unknown', 'An explicit failed check is useful evidence. Missing evidence leaves the status unknown.')
+  add('Stakeholder update', run.promise === 'update', 'Set a conditional expectation and a definite update before the window opens.')
+  add('Feasible proposal', run.proposal !== 'both' || outcome.state === 'passed', 'If the second group lacks clearance, propose a partial opening or a hold.')
+  add('Instruction matches approval', run.scope === approval.scope, 'Record only the scope the director approved. Explain any further pause to a reviewer.')
+  add('Quantity matches instruction', Number(run.count) === instructed, 'Calculate the quantity for the group or groups named in the instruction.')
+  add('Named follow-up', run.next !== 'pool' && run.when !== 'none', 'Identify one accountable person and a time to check the outcome.')
+  const expected = {matched: 'close', conflict: 'repair', pending: 'verify'}[observed.state]
+  add('Follow-through', run.closure === expected, {
+    matched: 'The live notice matches approval and the handoff. Closure is supported.',
+    conflict: 'Stop the conflicting instruction, correct it and obtain a fresh confirmation before closing.',
+    pending: 'Absence of confirmation is not proof of completion. Keep the task open and ask a named owner to verify.'
+  }[observed.state])
+  const key = 'Evidence supported up to ' + available + ' ' + d.unit + '. The director authorised ' +
+    allowed + '. The selected scope covers ' + instructed + '. The handoff states ' + run.count +
+    '. Review the reason for any gap. The exercise does not measure realised demand or revenue.'
+  return {key, checks, controls}
+}
+function drillRecord(run, ratings = [], notes = '') {
+  const d = drillData.find(item => item.id === run.id)
+  return {
+    exercise: drillVersion, case: drillCases[run.variant], role: d.role, task: d.title,
+    inputs: {...run}, brief: {objective: d.objective, first: d.a, second: d.b,
+      capacity: [d.countA, d.countB], unit: d.unit, required: d.evidence, impact: d.impact,
+      pressure: d.pressure, constraint: d.constraint, director: d.director},
+    transcript: [
+      {time: '2:00 pm', assignedTo: ownerOptions(d)[run.owner], due: checkpointOptions[run.checkpoint], request: run.request},
+      {time: '2:20 pm', response: delegation(d, run), recovery: recoveryOptions[run.recovery],
+        commitment: promiseOptions[run.promise], negotiation: run.negotiation},
+      {time: '2:40 pm', ...resolveDrill(d, run), proposal: plans(d)[run.proposal], reasoning: run.reasoning},
+      {time: '2:55 pm', approval: directorReply(d, run).message, scope: plans(d)[run.scope],
+        quantity: run.count, nextOwner: nextOptions(d)[run.next], checkAt: followupOptions[run.when], handoff: run.handoff},
+      {time: '3:15 pm', ...deliveryReport(d, run), decision: closureOptions[run.closure], reply: run.finalReply}
+    ],
+    structuredReview: assessDrill(d, run),
+    humanReview: drillCriteria(d).map((criterion,i) => ({criterion, rating: ratings[i] || 'Unreviewed'})),
+    reviewerNotes: notes
+  }
+}
+
+// Render external data and drafts as text. Templates below contain only local constants.
+function asText(value) {
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    .replaceAll('"','&quot;').replaceAll("'",'&#39;')
+}
+function downloadPractice(record) {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(record,null,2)], {type:'application/json'}))
+  link.download = record.exercise + '-' + Date.now() + '.pilot.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href),3000)
+}
+function practiceChoice(name, label, options) {
+  return `<label>${asText(label)}<select name="${name}" required>
+    <option value="">Choose…</option>${Object.entries(options).map(([key,value]) =>
+      `<option value="${asText(key)}">${asText(value)}</option>`).join('')}</select></label>`
+}
+function practiceDraft(key, label) {
+  return `<label>${asText(label)}<textarea name="${key}" maxlength="1800" required rows="4"></textarea></label>`
+}
+function messageCard(who, message) {
+  return `<div class="message"><small>${asText(who)}</small><p>${asText(message)}</p></div>`
+}
+function reviewChecks({key, checks, controls}) {
+  return `<div class="${controls.length ? 'hint' : 'note'}"><b>${controls.length ? 'Control breach' : 'No breach in the selected actions'}</b>
+    ${controls.map(msg => '<p>'+asText(msg)+'</p>').join('')}</div>
+    <p>${asText(key)}</p><ul>${checks.map(c => '<li><b>'+ (c.ok?'Met':'Missed') +
+      '</b> · '+asText(c.label)+(c.ok ? '' : ' — '+asText(c.reason))+'</li>').join('')}</ul>`
+}
+function transcriptRows(record) {
+  const rows = []
+  for (const turn of record.transcript) {
+    for (const [key,value] of Object.entries(turn)) {
+      if (key === 'time') continue
+      const label = key.replace(/[A-Z]/g, c => ' ' + c.toLowerCase())
+      const title = (turn.time ? turn.time + ' · ' : '') + label[0].toUpperCase() + label.slice(1)
+      const displayed = key === 'figures' ? (value ? value.onTime+' / '+value.total+' · '+value.percent+'%' : 'No rate given') : value
+      rows.push([title, displayed])
+    }
+  }
+  return rows
+}
+function practiceTranscript(record, limit = Infinity) {
+  const rows = transcriptRows({...record, transcript: record.transcript.slice(0,limit)})
+  return rows.map(([label, value]) => messageCard(label,value)).join('')
+}
+
+function mountCoordination() {
+  const root = $('coord')
+  let run, d
+  const stepTitles = ['Delegate the check','Recover the handoff','Request approval','Issue the instruction','Verify the outcome']
+  const times = ['2:00 pm','2:20 pm','2:40 pm','2:55 pm','3:15 pm']
+  function focus() {
+    const title = root.querySelector('h1')
+    title.tabIndex = -1
+    title.focus({preventScroll:true})
+    root.scrollIntoView({block:'start'})
+  }
+  function start() {
+    root.innerHTML = `<h1>When a commitment slips</h1>
+      <p>Take the lead for one afternoon. A stakeholder wants a promise, another team owns the evidence and a director has the final say. What can you commit to by 3 pm?</p>
+      <div class="drill-list">${drillData.map((item,i) => `<article class="drill-tile">
+        <small>0${i+1} / ${asText(item.sector)}</small><h2>${asText(item.title)}</h2>
+        <p><b>${asText(item.role)}</b></p><p>${asText(item.objective)}</p>
+        <label>Evidence set<select id="drill-set-${i}">${drillCases.map((name,j) =>
+          '<option value="'+j+'">'+name+'</option>').join('')}</select></label>
+        <button id="drill-start-${i}">Start ${asText(item.title)} →</button>
+      </article>`).join('')}</div>
+      <div class="note"><b>Five decisions, at your own pace</b><p>Each submission locks. Selected actions determine scripted replies. Reviewers read the writing separately. The sets change what your colleagues can verify. Reuse the same exercise and set for a matched comparison.</p></div>`
+    drillData.forEach((item,i) => {
+      $('drill-start-'+i).onclick = () => {
+        d = item
+        run = {id: d.id, variant: Number($('drill-set-'+i).value)}
+        turn(0)
+      }
+    })
+  }
+  function brief(n) {
+    const reply = n > 2 ? directorReply(d,run) : null
+    const outcome = n > 1 ? resolveDrill(d,run) : null
+    return `<article class="case-file"><small>Case file / ${asText(d.role)}</small>
+      <h2>${asText(d.title)}</h2><p>${asText(d.objective)}</p>
+      <div class="pair capacity">${[d.a,d.b].map((name,i) =>
+        `<div><b>${asText(name)}</b><strong>${i? d.countB:d.countA} ${asText(d.unit)}</strong>
+        ${i ? (outcome ? {failed:'Failed check',passed:'Signed off',unknown:'Unverified'}[outcome.state] : 'Awaiting check') : 'Signed off'}</div>`).join('')}</div>
+      <p><b>Evidence for ${asText(d.b)}</b><br>${asText(d.evidence)}. Only ${asText(d.lead)} or ${asText(d.backup)} can verify it. The alternate takes requests until 2:30 pm.</p>
+      <p><b>Approval rule</b><br>Only ${asText(d.director)} can authorise the opening. At 2:40 pm submit one proposal covering whole groups. Only signed groups qualify. If the proposal fails, both stay on hold.</p>
+      <p>${asText(d.impact)}</p>
+      ${reply ? messageCard(d.director,reply.message) : ''}
+      ${n ? `<details><summary>Earlier messages and decisions</summary>
+       ${messageCard(d.liaison,d.pressure)}${n>1 ? messageCard(d.liaison,d.constraint) : ''}
+       ${practiceTranscript(drillRecord(run), n)}</details>` : ''}</article>`
+  }
+  function current(n) {
+    switch(n) {
+      case 0: return messageCard(d.liaison,d.pressure) +
+        practiceChoice('owner','Assign the evidence check to',ownerOptions(d)) +
+        practiceChoice('checkpoint','Requested checkpoint',checkpointOptions) +
+        practiceDraft('request','Write the request to the person or team you chose')
+      case 1: return messageCard(ownerOptions(d)[run.owner],delegation(d,run)) +
+        messageCard(d.liaison,d.constraint) +
+        practiceChoice('recovery','Follow-up action',recoveryOptions) +
+        practiceChoice('promise','Stakeholder commitment',promiseOptions) +
+        practiceDraft('negotiation','Reply to '+d.liaison+' about scope and timing')
+      case 2: {
+        const result = resolveDrill(d,run)
+        return messageCard(result.source,result.message) +
+          practiceChoice('proposal','Your only proposal for this window',plans(d)) +
+          practiceDraft('reasoning','Brief the director on evidence, uncertainty and trade-offs')
+      }
+      case 3: return messageCard(d.director,directorReply(d,run).message) +
+        practiceChoice('scope','Instruction to operations',plans(d)) +
+        `<label>Number of ${asText(d.unit)} to open<input type="number" min="0" max="999999" required name="count"></label>` +
+        practiceChoice('next','Who checks the live notice?',nextOptions(d)) +
+        practiceChoice('when','When should they report back?',followupOptions) +
+        practiceDraft('handoff',d.followup)
+      case 4: {
+        const feedback = deliveryReport(d,run)
+        return messageCard(feedback.source,feedback.message) +
+          practiceChoice('closure','Record the next action',closureOptions) +
+          practiceDraft('finalReply','Write the team reply. Specify what is complete and what remains open.')
+      }
+    }
+  }
+  function turn(n) {
+    root.innerHTML = `<div class="bar"><small>${asText(d.title)} / ${drillCases[run.variant]} / Decision ${n+1} of 5</small>
+      <button class="lite" id="coord-reset">Restart</button></div>
+      <ol class="steps">${times.map((time,i) => `<li class="${i===n?'here':i<n?'done':''}" ${i===n?'aria-current="step"':''}>
+        <b>${time}</b><span>${stepTitles[i]}</span></li>`).join('')}</ol>
+      <div class="pair">${brief(n)}
+        <article class="current-step"><small>${times[n]} / Your decision</small>
+          <h1>${stepTitles[n]}</h1><form id="coord-form">${current(n)}
+          <button>${n===4 ? 'Finish and review' : 'Lock decision and continue →'}</button></form></article></div>`
+    $('coord-reset').onclick = () => { if (confirm('Discard this attempt?')) { start(); focus() } }
+    const form = $('coord-form')
+    form.onsubmit = event => {
+      event.preventDefault()
+      const draft = form.querySelector('textarea')
+      if (!draft.value.trim()) { draft.value = ''; draft.reportValidity(); return }
+      Object.assign(run, Object.fromEntries(new FormData(form)))
+      if (n < 4) turn(n+1)
+      else finish()
+    }
+    focus()
+  }
+  function finish() {
+    const record = drillRecord(run)
+    root.innerHTML = `<small>${asText(d.title)} / ${record.case} / Debrief</small><h1>What made it through?</h1>
+      <div class="pair"><article><h2>Actions and evidence</h2>${reviewChecks(record.structuredReview)}</article>
+      <article class="current-step"><h2>For a human reviewer</h2>
+      <p>These questions require judgement. A choice on a menu cannot establish how well someone handled the conversation.</p>
+      <ol>${drillCriteria(d).map(c=>'<li>'+asText(c)+'</li>').join('')}</ol>
+      <button id="coord-download">Save attempt JSON</button>
+      <button id="coord-open" class="lite">Review now</button>
+      <p class="sub">Save before leaving. The file includes the drafts. Open two saved attempts in Review desk to compare.</p>
+      <button id="coord-new" class="lite">Try another exercise</button></article></div>
+      <details><summary>Full decision history</summary>${practiceTranscript(record)}</details>`
+    $('coord-download').onclick = () => downloadPractice(record)
+    $('coord-open').onclick = () => reviewDesk.open(record)
+    $('coord-new').onclick = () => { if (confirm('Start over? Save the attempt first if needed.')) { start(); focus() } }
+    focus()
+  }
+  start()
+}
+
+// Fictional, hand-authored teaching examples. Neither record is a measured trial.
+function workedPair() {
+  const demo = {
+    id:'pickup', variant:1, owner:'lead', checkpoint:'early',
+    request:'Nila, please verify Lake Road’s signed roster for both shifts and confirm you own this by 2:10. Send the evidence or flag gaps by 2:20. I will arrange cover if needed.',
+    recovery:'cover', promise:'update',
+    negotiation:'Ari, I understand the banner needs one final edit. Please hold that edit. Market Street is staffed. Jo is checking Lake Road. I will give you the signed scope at 2:55.',
+    proposal:'first',
+    reasoning:'Market Street has 84 staffed slots. Jo confirmed a vacancy at Lake Road. Approve Market Street only so we can accept orders there without promising 46 unsupported slots.',
+    scope:'first', count:'84', next:'liaison', when:'today',
+    handoff:'Ari, use the approved Market Street offer only. Keep Lake Road closed. Compare the banner with the booking page and confirm both show only Market Street and 84 slots by 3:15.',
+    closure:'repair',
+    finalReply:'Ari, the banner still lists both stores. Stop the offer until the banner and checkout both show only Market Street with 84 slots. Send fresh confirmation by 3:25. Jo, check whether any Lake Road orders slipped through and flag them to me now.'
+  }
+  const premature = {...demo,closure:'close',
+    finalReply:'Thanks for checking. The director signed off and we have a live banner. Marking this complete.'}
+  const records = [drillRecord(premature),drillRecord(demo)]
+  return records.map(r=>({...r,example:'Authored teaching example'}))
+}
+
+const ratingNames = ['Unreviewed','Demonstrated','Missing','Unclear']
+function equalPracticeData(a,b) {
+  if (a === b) return true
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false
+  const keys = Object.keys(a)
+  return keys.length === Object.keys(b).length &&
+    keys.every(k => Object.hasOwn(b,k) && equalPracticeData(a[k],b[k]))
+}
+function requirePractice(condition) {
+  if (!condition) throw Error('This file is incomplete, changed or incompatible. Choose an original Atlas JSON export.')
+}
+function validatePractice(record) {
+  const choice = (options, value) => {
+    requirePractice(typeof value === 'string' && Object.hasOwn(options,value))
+    return value
+  }
+  const fromLabel = (options,value) => choice(options, Object.keys(options).find(k => options[k] === value))
+  const draft = value => {
+    requirePractice(typeof value === 'string' && value.trim().length && value.length <= 1800)
+    return value
+  }
+  const number = (value,min,max,step = 1) => {
+    requirePractice(typeof value === 'string' && /^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value))
+    const n = Number(value)
+    requirePractice(n >= min && n <= max && Math.abs(n/step - Math.round(n/step)) < 1e-8)
+    return value
+  }
+  requirePractice(Array.isArray(record?.humanReview) && record.humanReview.length === 3)
+  const ratings = record.humanReview.map(item => {
+    requirePractice(ratingNames.includes(item?.rating))
+    return item.rating
+  })
+  const notes = record.reviewerNotes
+  requirePractice(typeof notes === 'string' && notes.length <= 3000)
+  let rebuilt
+  if (record.exercise === 'green-dashboard-v1') {
+    const role = roles.findIndex(r => r[0] === record.role)
+    const variant = incidentCases.findIndex(c => c.name === record.case)
+    requirePractice(role >= 0 && variant >= 0 && Array.isArray(record.transcript) && record.transcript.length === 4)
+    const [first,decision,coach,finish] = record.transcript
+    const run = {role,variant,first:fromLabel(firstActions,first?.action),reply:draft(first.reply),
+      status:fromLabel(reporting,decision?.decision), coaching:draft(coach?.reply),
+      privacy:fromLabel(privacy,coach.audience),handoff:draft(finish?.handoff),route:fromLabel(routing,finish.routing)}
+    if (run.status === 'verified') {
+      const f = decision.figures
+      run.onTime = number(f?.onTime,0,112)
+      run.total = number(f.total,1,112)
+      run.rate = number(f.percent,0,100,0.01)
+    }
+    rebuilt = incidentRecord(run,ratings,notes)
+  } else {
+    requirePractice(record.exercise === drillVersion)
+    const r = record.inputs, d = drillData.find(row => row.id === r?.id)
+    requirePractice(d && Number.isInteger(r.variant) && r.variant >= 0 && r.variant < drillCases.length)
+    const run = {id:d.id,variant:r.variant,count:number(r.count,0,999999)}
+    const menus = {owner:ownerOptions(d),checkpoint:checkpointOptions,recovery:recoveryOptions,
+      promise:promiseOptions,proposal:plans(d),scope:plans(d),next:nextOptions(d),
+      when:followupOptions,closure:closureOptions}
+    for (const [key, options] of Object.entries(menus)) run[key] = choice(options,r[key])
+    for (const field of ['request','negotiation','reasoning','handoff','finalReply']) run[field] = draft(r[field])
+    rebuilt = drillRecord(run,ratings,notes)
+  }
+  requirePractice(equalPracticeData(rebuilt,record))
+  return rebuilt
+}
+
+function matchPractice(a,b) {
+  if (['exercise','role','case','task'].some(k=>a[k] !== b[k]) || a.inputs?.id !== b.inputs?.id) {
+    throw Error('Choose the same exercise, evidence set and role. These attempts cannot be compared.')
+  }
+  const same = equalPracticeData(a.transcript,b.transcript)
+  const differences = a.humanReview.filter((item,i) => item.rating !== b.humanReview[i].rating)
+  const unresolved = differences.filter(item => item.rating !== 'Unreviewed' &&
+    b.humanReview.find(other => other.criterion === item.criterion).rating !== 'Unreviewed')
+  return {same, differences: differences.length, disagreements: same ? unresolved.length : null}
+}
+
+function reviewHeading(record) {
+  const title = record.exercise === drillVersion ? record.task : 'The green dashboard'
+  return `<small>${asText(record.case)} / ${asText(record.role)}</small><h2>${asText(title)}</h2>`
+}
+function reviewBrief(record) {
+  const b = record.brief
+  if (record.exercise === drillVersion) {
+    return `<p>${asText(b.objective)}</p><p>${asText(b.first)} · ${b.capacity[0]} ${asText(b.unit)} cleared.
+      ${asText(b.second)} · ${b.capacity[1]} ${asText(b.unit)} require ${asText(b.required)}.</p>
+      <p>${asText(b.director)} has the only approval round at 2:40 pm. A declined proposal holds both groups.</p>
+      ${messageCard('Stakeholder · 2:00 pm', b.pressure)}${messageCard('Stakeholder · 2:20 pm',b.constraint)}`
+  }
+  return `<p>Reported ${b.reportedPercent}% against a ${b.targetPercent}% target. ${asText(b.records)}</p>
+    <p>${asText(b.policy)}</p>${messageCard('Service desk · '+record.evidence.time,
+      record.evidence.message + ' ' + (record.evidence.ids || ''))}`
+}
+
+function reviewComparison(a,b) {
+  const info = matchPractice(a,b)
+  const row = (label,x,y) => `<tr class="${x === y ? '' : 'diff'}"><th scope="row">${asText(label)}</th>
+    <td>${asText(x)}</td><td>${asText(y)}</td></tr>`
+  const table = rows => `<div class="scroll"><table><thead><tr><th>Evidence</th><th>Record A</th><th>Record B</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`
+  const flags = r => r.structuredReview.controls.join('\n') || 'None recorded'
+  const checkNames = new Set([a,b].flatMap(r => r.structuredReview.checks.map(c=>c.label)))
+  const status = (r,k) => {
+    const check = r.structuredReview.checks.find(c=>c.label===k)
+    return !check ? 'Not applicable' : check.ok ? 'Met' : 'Missed'
+  }
+  const annotated = info.same
+    ? 'Matching transcripts. '+info.disagreements+' rating disagreements on criteria reviewed in both files. Identical replies alone cannot establish who wrote them.'
+    : 'Different transcripts. Compare actions and reasoning. Differences in ratings here do not measure reviewer agreement.'
+  const right = transcriptRows(b)
+  const worked = a.example && b.example ? `<div class="hint"><b>Teaching example · No measured results</b>
+    <p>Both leads secured approval for 84 slots. At 3:15 the banner still advertised 130. A closed the task. B paused the offer and asked for a correction. Neither file proves the banner was fixed.</p></div>` : ''
+  return `<article>${reviewHeading(a)}${worked}<p class="note">${annotated}</p><p class="sub">Differences are shaded. Files are self-reported. Critical errors remain visible regardless of other checks.</p>
+    <h3>Decisions</h3>${table(row('Control breaches', flags(a),flags(b)) +
+      Array.from(checkNames,k=>row(k,status(a,k),status(b,k))).join('') +
+      row('Debrief',a.structuredReview.key,b.structuredReview.key))}
+    <h3>Human review</h3>${table(a.humanReview.map((item,i) =>
+      row(item.criterion,item.rating,b.humanReview[i].rating)).join('') +
+      row('Notes',a.reviewerNotes || 'No notes', b.reviewerNotes || 'No notes'))}
+    <h3>Decision history</h3>${table(transcriptRows(a).map(([label,value],i)=>row(label,value,right[i][1])).join(''))}
+    </article>`
+}
+function reviewSingle(record) {
+  return `<article>${reviewHeading(record)}${reviewBrief(record)}</article>
+    <div class="pair"><article><h2>Decision history</h2>${practiceTranscript(record)}</article>
+    <article class="current-step"><h2>Human review</h2>
+    <p>Rate only what the participant showed. Quote the words that support your judgement. Flag conflicts between their actions and drafts.</p>
+    <form id="desk-form">${record.humanReview.map(({criterion,rating},i)=>
+      `<label>${asText(criterion)}<select id="desk-rating-${i}">${ratingNames.map(name=>
+        '<option'+(name===rating?' selected':'')+'>'+name+'</option>').join('')}</select></label>`).join('')}
+      <label>Evidence and concerns<textarea rows="5" id="desk-notes" maxlength="3000"></textarea></label>
+      <button type="submit">Save reviewed JSON</button></form>
+      <p class="sub">Save a separate copy for each reviewer. A saved review retains all original replies.</p>
+      <details><summary>Check structured actions</summary>${reviewChecks(record.structuredReview)}</details>
+    </article></div>`
+}
+function mountDesk() {
+  const box = $('review-content'), status = $('review-status')
+  const files = [$('review-a'),$('review-b')]
+  const labels = [$('file-a'),$('file-b')]
+  const printButton = $('print-comparison')
+  printButton.onclick = () => window.print()
+  let records = [null,null], dirty = false, serial = 0
+  function refresh() {
+    const [a,b] = records
+    box.innerHTML = ''
+    printButton.hidden = !(a && b)
+    dirty = false
+    if (!a && !b) { status.textContent = 'No files selected'; return }
+    const record = a || b
+    if (a && b) {
+      box.innerHTML = reviewComparison(a,b)
+      status.textContent = 'Two compatible records · Checks recalculated'
+    } else {
+      box.innerHTML = reviewSingle(record)
+      status.textContent = 'Record ' + (a?'A':'B') + ' ready · Checks recalculated'
+      $('desk-notes').value = record.reviewerNotes
+      const form = $('desk-form')
+      form.oninput = () => { dirty = true }
+      form.onsubmit = event => {
+        event.preventDefault()
+        const updated = {...record,reviewerNotes: $('desk-notes').value,
+          humanReview: record.humanReview.map((item,i)=>({...item,rating:$('desk-rating-'+i).value}))}
+        const safe = validatePractice(updated)
+        downloadPractice(safe)
+        records[a ? 0 : 1] = safe
+        dirty = false
+        status.textContent = 'Review export requested. Keep the original for the next reviewer.'
+      }
+    }
+  }
+  function discard() {
+    return !dirty || confirm('Discard unsaved ratings and notes? Cancel to save them first.')
+  }
+  function reset() {
+    serial++
+    files.forEach(f=> { f.value=''; f.disabled=false })
+    labels.forEach(label=>label.textContent='Empty')
+    records = [null,null]
+    refresh()
+  }
+  function fail(message) {
+    status.textContent = message
+  }
+  files.forEach((input,i) => {
+    input.onchange = async () => {
+      const file = input.files[0]
+      input.value = ''
+      if (!file || !discard()) return
+      const ticket = ++serial
+      files.forEach(f=>f.disabled=true)
+      status.textContent = 'Checking file…'
+      try {
+        if (file.size > 512*1024) throw Error('Choose an Atlas JSON file under 512 KB.')
+        const record = validatePractice(JSON.parse(await file.text()))
+        if (ticket !== serial) return
+        if (records[1-i]?.example) reset()
+        if (records[1-i]) matchPractice(record,records[1-i])
+        records[i] = record
+        labels[i].textContent = file.name || 'Loaded'
+        refresh()
+      } catch (error) {
+        if (ticket === serial) fail((error instanceof SyntaxError ? 'Invalid JSON.' : error.message) +
+          ' The previous selection is unchanged.')
+      } finally {
+        if (ticket === serial) files.forEach(f=>f.disabled=false)
+      }
+    }
+  })
+  $('review-demo').onclick = () => {
+    if (!discard()) return
+    reset()
+    records = workedPair().map(record => {
+      const {example, ...attempt} = record
+      return {...validatePractice(attempt), example}
+    })
+    labels[0].textContent = 'Example A · Closed early'
+    labels[1].textContent = 'Example B · Asked for a correction'
+    refresh()
+  }
+  $('review-clear').onclick = () => { if (discard()) reset() }
+  return {
+    open(record) {
+      if (!discard()) return
+      reset()
+      records[0] = validatePractice(record)
+      labels[0].textContent = 'Current attempt'
+      refresh()
+      document.querySelectorAll('nav button')[3].click()
+    }
+  }
+}
+const reviewDesk = mountDesk()
+mountCoordination()
 </script></html>

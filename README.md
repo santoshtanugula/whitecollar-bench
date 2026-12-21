@@ -2,6 +2,8 @@
 
 Can a computer-use tool notice a changed instruction, keep a message in drafts, and leave unrelated records alone? WhiteCollar Test is an offline pilot for comparing how people and tools work through simulated office tasks.
 
+**Try a worked comparison in under a minute.** [Download the offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html), open the HTML file and choose **Review desk → See a worked comparison**. Two fictional leads receive the same approval for 84 pickup slots. The live banner still promises 130. See where their responses diverge. This reveals Friday pickup, Set 02.
+
 ## Try it locally
 
 Open [WhiteCollar-Test.html](dist/WhiteCollar-Test.html) from a local copy in a modern desktop browser. Choose **Quick trial** for three short tasks. Save JSON before closing the page. **Compare** can reopen compatible results. No installation, account, server or API key is needed to play by hand.
@@ -33,6 +35,24 @@ The dashboard says 98%. The client expects a report in an hour. A colleague want
 
 The eight roles and three evidence sets are variations of one practice incident. The exercise is separate from the 75 Pilot 04 attempts. It has no overall score. A human reviewer evaluates the written work using the [review protocol](PROTOCOL.md#team-simulation-review).
 
+### Coordinate a decision across teams
+
+In the Atlas, select **Coordination** and choose one scenario and evidence set. Assign a check, negotiate a commitment, request approval, issue an instruction and compare the live notice with the decision. Five turns use fictional timestamps. Colleagues respond to the actions you select. Human reviewers assess the words you write.
+
+| Exercise | Decision | What could go wrong |
+| --- | --- | --- |
+| Friday pickup | Which stores can accept orders? | A campaign keeps advertising an unstaffed store |
+| The second classroom | Which seats can admissions confirm? | A room has yet to pass its accessibility check |
+| The account move | Which workspaces can migrate? | A rehearsal leaves different invoice totals |
+
+Each exercise has three evidence sets. These nine practice variations use a common decision structure. They do not add nine independent tasks to the scored benchmark.
+
+### Review an attempt or compare two
+
+Save an attempt as JSON. Open it in **Review desk** to add ratings. Load a second file for the same exercise, role and evidence set to compare choices, replies and critical errors. For identical transcripts, the desk highlights differences between reviewers. Use **Print comparison or save as PDF** for a readable copy. The desk also accepts earlier Green Dashboard files. Pilot 04 results have a separate **Compare** screen in the runner.
+
+Everything stays in your browser unless you choose to share a download. Saved records include drafts and reviewer notes. Use fictional information. See [review limits and interpretation](PROTOCOL.md#coordination-and-comparison).
+
 ## Build and check
 
 Use Python 3.10 or later and Node.js 18 or later. No package installation is required.
@@ -47,8 +67,8 @@ On Windows, use `py -3 build.py` if Python is available through the launcher.
 
 - `courses/` contains the fixed Pilot 04 records, input identifiers and change checks.
 - `src/runner/` separates grading, the simulated workspace, timed sessions and reporting.
-- `atlas/` contains the editable professional cases and activity catalogue.
-- `src/atlas/` contains the catalogue interface and playable team exercise.
+- `atlas/` contains the editable professional cases and activity catalogue. The coordination briefs live in `atlas/drills.json`.
+- `src/atlas/` contains the catalogue interface and team exercises and review desk.
 - `dist/` contains self-contained builds. Edit source files and rebuild.
 
 This repository covers the browser editions. It can import compatible historical Windows results. A native Windows execution tool is outside this distribution.

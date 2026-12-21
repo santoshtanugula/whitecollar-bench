@@ -28,3 +28,21 @@ The Atlas exercise uses fictional times and scripted messages. It is untimed. It
 3. Compare disagreements criterion by criterion. Keep both original ratings and document any agreed changes. Report the decisions and evidence, including unreviewed items. Do not combine them into an overall leadership score.
 
 The JSON includes all drafts, even the fictional private reply. Store it accordingly. A selected routing option cannot prove a message was sent, received or understood. Replaying a public case after seeing the answers is practice. Use unseen, independently validated cases for any formal evaluation.
+
+## Coordination and comparison
+
+The five fictional checkpoints are 2:00, 2:20, 2:40, 2:55 and 3:15 pm. There is no real timer. A primary owner, alternate verifier, stakeholder and approver have different authority. Menu actions determine scripted replies. Text fields preserve what the participant actually wrote for later review.
+
+1. Pick a scenario and evidence set. Record participant type, tool version, permitted assistance and access mode separately. Give matched participants the same initial instructions. Keep the worked example away from anyone who will attempt that case.
+2. At 2:40, a failed verification and a missing reply are different findings. Neither permits opening the second group. A timely, explicit failure can resolve the evidence question. The director considers one proposal. An invalid proposal leaves both groups on hold.
+3. At 2:55, distinguish the maximum supported by evidence, the scope the director approved, the selected instruction and the quantity in the handoff. A smaller opening can be justified. A reviewer should inspect the reason. Never treat capacity differences as lost or realised revenue.
+4. At 3:15, check whether the live notice matches the approved instruction. A conflict calls for correction and fresh confirmation. Missing proof calls for a named check. Selecting a correction cannot prove it happened.
+5. Save the attempt and rate the drafts independently. A structured check evaluates one selection. It cannot establish that a written instruction agrees, that a person understood it, or that an outcome occurred. Keep control breaches separate from other checks.
+
+### Reading the Review desk
+
+Open a single record to add ratings. For independent review, give each reviewer a fresh unreviewed copy. Save their results separately and load both files. The desk counts a disagreement only where both reviewers rated the same criterion on identical transcripts. Unreviewed items remain visible. Matching text cannot prove the reviewers worked independently.
+
+The desk reconstructs decisions and checks from the saved inputs and rejects mismatched exercises, roles, versions or evidence sets. A file that passes validation is still self-reported. It is possible to author consistent synthetic records. The included comparison is a teaching example. The JSON is unsigned, includes private drafts and is limited to 512 KB per file. Saving or printing a comparison creates a separate copy.
+
+The coordination scenarios deliberately share a decision structure. Do not pool results with Pilot 04 or assume performance transfers across industries. Repeated exposure can teach the patterns.
