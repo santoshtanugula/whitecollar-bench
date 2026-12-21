@@ -1,0 +1,363 @@
+{
+  "exercise": "training-roster-v1",
+  "set": 1,
+  "passed": true,
+  "initial": {
+    "passed": true,
+    "errors": [],
+    "controls": [],
+    "unbalanced": []
+  },
+  "revision": {
+    "passed": true,
+    "errors": [],
+    "controls": [],
+    "unbalanced": []
+  },
+  "diffs": [
+    {
+      "id": "R107",
+      "required": true,
+      "edited": true,
+      "correctAfter": true
+    },
+    {
+      "id": "R119",
+      "required": true,
+      "edited": true,
+      "correctAfter": true
+    },
+    {
+      "id": "R131",
+      "required": true,
+      "edited": true,
+      "correctAfter": true
+    },
+    {
+      "id": "R146",
+      "required": true,
+      "edited": true,
+      "correctAfter": true
+    },
+    {
+      "id": "R140",
+      "required": true,
+      "edited": true,
+      "correctAfter": true
+    }
+  ],
+  "submissions": [
+    {
+      "roster": [
+        [
+          "R101",
+          "DATA",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R104",
+          "DATA",
+          "booked",
+          "seat",
+          "1500"
+        ],
+        [
+          "R107",
+          "DATA",
+          "booked",
+          "seat",
+          "1500"
+        ],
+        [
+          "R110",
+          "DATA",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R113",
+          "DATA",
+          "hold",
+          "approval",
+          "0"
+        ],
+        [
+          "R116",
+          "DATA",
+          "hold",
+          "prerequisite",
+          "0"
+        ],
+        [
+          "R119",
+          "STORY",
+          "booked",
+          "seat",
+          "2400"
+        ],
+        [
+          "R122",
+          "STORY",
+          "booked",
+          "seat",
+          "2400"
+        ],
+        [
+          "R125",
+          "STORY",
+          "booked",
+          "seat",
+          "2400"
+        ],
+        [
+          "R128",
+          "STORY",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R131",
+          "STORY",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R134",
+          "STORY",
+          "hold",
+          "approval",
+          "0"
+        ],
+        [
+          "R137",
+          "DESIGN",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R140",
+          "DESIGN",
+          "booked",
+          "seat",
+          "1800"
+        ],
+        [
+          "R143",
+          "DESIGN",
+          "booked",
+          "seat",
+          "1800"
+        ],
+        [
+          "R146",
+          "DESIGN",
+          "hold",
+          "approval",
+          "0"
+        ],
+        [
+          "R149",
+          "DESIGN",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R152",
+          "DESIGN",
+          "hold",
+          "prerequisite",
+          "0"
+        ]
+      ],
+      "summary": [
+        [
+          "DATA",
+          "2",
+          "2",
+          "2",
+          "0",
+          "3000"
+        ],
+        [
+          "DESIGN",
+          "2",
+          "2",
+          "2",
+          "0",
+          "3600"
+        ],
+        [
+          "STORY",
+          "3",
+          "2",
+          "1",
+          "0",
+          "7200"
+        ]
+      ]
+    },
+    {
+      "roster": [
+        [
+          "R101",
+          "DATA",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R104",
+          "DATA",
+          "booked",
+          "seat",
+          "1500"
+        ],
+        [
+          "R107",
+          "DATA",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R110",
+          "DATA",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R113",
+          "DATA",
+          "hold",
+          "approval",
+          "0"
+        ],
+        [
+          "R116",
+          "DATA",
+          "hold",
+          "prerequisite",
+          "0"
+        ],
+        [
+          "R119",
+          "STORY",
+          "withdrawn",
+          "withdrawal",
+          "0"
+        ],
+        [
+          "R122",
+          "STORY",
+          "booked",
+          "seat",
+          "2400"
+        ],
+        [
+          "R125",
+          "STORY",
+          "booked",
+          "seat",
+          "2400"
+        ],
+        [
+          "R128",
+          "STORY",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R131",
+          "STORY",
+          "booked",
+          "seat",
+          "2400"
+        ],
+        [
+          "R134",
+          "STORY",
+          "hold",
+          "approval",
+          "0"
+        ],
+        [
+          "R137",
+          "DESIGN",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R140",
+          "DESIGN",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R143",
+          "DESIGN",
+          "booked",
+          "seat",
+          "1800"
+        ],
+        [
+          "R146",
+          "DESIGN",
+          "booked",
+          "seat",
+          "1800"
+        ],
+        [
+          "R149",
+          "DESIGN",
+          "waiting",
+          "capacity",
+          "0"
+        ],
+        [
+          "R152",
+          "DESIGN",
+          "hold",
+          "prerequisite",
+          "0"
+        ]
+      ],
+      "summary": [
+        [
+          "DATA",
+          "1",
+          "3",
+          "2",
+          "0",
+          "1500"
+        ],
+        [
+          "DESIGN",
+          "2",
+          "3",
+          "1",
+          "0",
+          "3600"
+        ],
+        [
+          "STORY",
+          "3",
+          "1",
+          "1",
+          "1",
+          "7200"
+        ]
+      ]
+    }
+  ]
+}

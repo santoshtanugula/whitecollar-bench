@@ -208,7 +208,7 @@ function mountCoordination() {
     })
   }
   function brief(n) {
-    const reply = n > 2 ? directorReply(d,run) : null
+    const reply = n === 4 ? directorReply(d,run) : null
     const outcome = n > 1 ? resolveDrill(d,run) : null
     return `<article class="case-file"><small>Case file / ${asText(d.role)}</small>
       <h2>${asText(d.title)}</h2><p>${asText(d.objective)}</p>

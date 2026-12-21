@@ -2,6 +2,8 @@
 
 Can a computer-use tool notice a changed instruction, keep a message in drafts, and leave unrelated records alone? WhiteCollar Test is an offline pilot for comparing how people and tools work through simulated office tasks.
 
+[See the Chrome walkthrough, saved examples and independent SQL check](docs/VERIFICATION.md). These are software checks on known cases.
+
 **Try a worked comparison in under a minute.** [Download the offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html), open the HTML file and choose **Review desk → See a worked comparison**. Two fictional leads receive the same approval for 84 pickup slots. The live banner still promises 130. See where their responses diverge. This reveals Friday pickup, Set 02.
 
 ## Choose a starting point
@@ -68,6 +70,8 @@ The eight roles and three evidence sets are variations of one practice incident.
 
 ### Coordinate a decision across teams
 
+![Three coordination exercises in the Atlas](docs/coordination.jpg)
+
 In the Atlas, select **Coordination** and choose one scenario and evidence set. Assign a check, negotiate a commitment, request approval, issue an instruction and compare the live notice with the decision. Five turns use fictional timestamps. Colleagues respond to the actions you select. Human reviewers assess the words you write.
 
 | Exercise | Decision | What could go wrong |
@@ -105,6 +109,7 @@ Use Python 3.10 or later and Node.js 18 or later. No package installation is req
 ```sh
 python build.py
 node tests/check.cjs
+python tests/crosscheck.py
 git diff --exit-code -- dist
 ```
 

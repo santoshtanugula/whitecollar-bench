@@ -117,3 +117,14 @@ require('./files.cjs')(script('Files')).catch(error => {
   console.error(error)
   process.exitCode = 1
 })
+
+// Browser smoke records from the published, synthetic practice cases.
+const recordedQuick = JSON.parse(load('tests/evidence/quick-browser.json'))
+const recordedRoster = JSON.parse(load('tests/evidence/roster-browser.json'))
+const latestFiles = script('Files')
+const replaySaved = new Function(latestFiles.slice(0, latestFiles.indexOf('const byId ='))+
+  '\nreturn replayFileReport')()
+assert.equal(validate(recordedQuick).attempts.filter(a=>a.passed).length,3)
+assert.equal(replaySaved(recordedRoster).passed,true)
+assert.doesNotMatch(runner,/adds seven workflows and tests repeatability/)
+console.log('Rechecked the saved Chrome walkthrough records.')

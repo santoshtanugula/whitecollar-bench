@@ -73,6 +73,7 @@ module.exports = async function checkPractice(script) {
       submit({recovery,promise,negotiation})
       assert.ok(dom.coord.innerHTML.includes(v===1 ? d.failure : d.proof))
       submit({proposal,reasoning})
+      assert.equal(dom.coord.innerHTML.split(directorReply(d,r).message).length,2,'One approval message at handoff')
       assert.ok(dom.coord.innerHTML.includes(directorReply(d,r).message))
       submit({scope,count,next,when,handoff})
       assert.equal(deliveryReport(d,r).state,v===1?'conflict':'matched')

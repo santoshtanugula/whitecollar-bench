@@ -1,7 +1,7 @@
 const get = id => document.getElementById(id)
 const escapeStudy = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   .replaceAll('"','&quot;').replaceAll("'",'&#39;')
-const elapsedText = sec => Math.floor(sec/60)+'m '+Math.floor(sec%60)+'s'
+const elapsedText = sec => Math.floor(Math.round(sec)/60)+'m '+Math.round(sec)%60+'s'
 const tableHTML = (headers,lines) => '<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+
   '</tr></thead><tbody>'+lines.join('')+'</tbody></table></div>'
 const namedCourse = course => course==='pilot'?'Combined Pilot 04':studyCourses[course]
@@ -173,7 +173,7 @@ function mountStudy() {
       busy=false
       get('expenses').inert=false
       render()
-      note([loaded+' runs loaded. '+rows.length+' in study.',...warnings].join('\n'))
+      note([loaded+(loaded===1?' run':' runs')+' loaded. '+rows.length+' in study.',...warnings].join('\n'))
     }
   }
   function save(name,body,type) {

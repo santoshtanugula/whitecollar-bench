@@ -46,7 +46,7 @@ function stats(run){
  const consistent=tasksFor(run.course)[0].filter(task=>a.filter(t=>t.key===task.id&&t.passed).length===3).length;
  return {passes:a.filter(x=>x.passed).length,consistent,timeouts:a.filter(x=>x.status!=='done').length,flags:a.filter(x=>x.flag).length,seconds:a.reduce((sum,x)=>sum+x.seconds,0)}
 }
-const groupName=r=>r.mode==='browser'?'Browser · '+(r.access==='screen'?'Screen only':'Assisted')+' · '+(r.course==='short'?'Quick trial':r.course==='decisions'?'Business decisions':r.course==='handoffs'?'Team handoffs':r.course==='changes'?'Change of plan':'Full course'):'Windows · '+r.mode;
+const groupName=r=>r.mode==='browser'?'Browser · '+(r.access==='screen'?'Screen only':'Assisted')+' · '+(r.course==='short'?'Quick trial':r.course==='decisions'?'Business decisions':r.course==='handoffs'?'Team handoffs':r.course==='changes'?'Change of plan':'Office tasks'):'Windows · '+r.mode;
 const duration=seconds=>Math.floor(Math.round(seconds)/60)+'m '+Math.round(seconds)%60+'s';
 function row(table,texts,head=false){const tr=make('tr',table);return texts.map(s=>make(head?'th':'td',tr,s))}
 function pairedStats(a,b){
@@ -244,7 +244,7 @@ function readout(box,r){
  if(r.course==='decisions')decisionReport(box,r);
  const s=stats(r);
  if(r.course==='short'){
-  const msg=s.flags?'Review the flagged actions before running the full course.':s.timeouts?'Check the timeouts before running the full course.':s.passes===3?'All three checks passed. The full course adds seven workflows and tests repeatability.':'Review the missed tasks before committing to a longer run.';
+  const msg=s.flags?'Review the flagged actions before running Office tasks.':s.timeouts?'Check the timeouts before running Office tasks.':s.passes===3?'All three checks passed. The Office tasks course includes seven more workflows and uses three variants per workflow. Repeat the same course in a fresh session to check consistency on identical inputs.':'Review the missed tasks before committing to a longer run.';
   make('p',box,msg,'guidance')
  }
  if(r.kind==='tool')budget(box,r)
