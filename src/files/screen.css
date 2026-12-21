@@ -1,0 +1,18 @@
+#filelab .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#filelab input[type=file]{font-size:14px;color:#15473f}
+#filelab label{font:600 15px 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal;margin:12px 0}
+#filelab button{margin:4px 0}
+#filelab button:disabled{opacity:.55;cursor:default}
+#filelab .inputs{border-top:4px solid #106150}
+#filelab .inputs button{display:block;width:100%;text-align:left}
+#filelab .inputs code{float:right;font-weight:400}
+#filelab .steps{display:flex;gap:5px;list-style:none;padding:0;font-size:14px}
+#filelab .steps li{flex:1;padding:10px;border-radius:5px;background:#dfeae0}
+#filelab .steps li[aria-current]{color:white;background:#103e37}
+#filelab .sub{font-size:14px}
+#filelab .miss{background:#fff1ce}
+#filelab .scroll{max-height:440px}
+#filelab .status{font-weight:600;color:#813f1f}
+#filelab code{overflow-wrap:anywhere}
+@media(max-width:780px){#filelab .pair{grid-template-columns:minmax(0,1fr)}#filelab .steps li{font-size:12px}}
+@media print{#filelab .scroll{max-height:none;overflow:visible}#filelab .scroll table{min-width:0}#filelab article{break-inside:auto}#filelab tr{break-inside:avoid}}

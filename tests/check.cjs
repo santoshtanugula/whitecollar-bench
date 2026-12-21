@@ -113,3 +113,7 @@ require('./study.cjs')(script('Study')).catch(error => {
   console.error(error)
   process.exitCode = 1
 })
+require('./files.cjs')(script('Files')).catch(error => {
+  console.error(error)
+  process.exitCode = 1
+})

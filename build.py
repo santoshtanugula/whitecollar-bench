@@ -86,9 +86,10 @@ def build():
     out.mkdir(exist_ok=True)
     starter_cases(out)
     for app, file, js in [("runner", "WhiteCollar-Test", runner()), ("atlas", "WhiteCollar-Atlas", atlas()),
-                          ("study", "WhiteCollar-Study", study())]:
+                          ("study", "WhiteCollar-Study", study()),
+                          ("files", "WhiteCollar-Files", read("src/files/grader.js") + read("src/files/desk.js"))]:
         css = read(f"src/{app}/screen.css")
-        if app == "study":
+        if app in ("study", "files"):
             css = read("src/atlas/screen.css").split("/* Team simulation */")[0] + css
         page = read(f"src/{app}/page.html").replace("@@CSS@@", css)
         result = page.replace("@@JS@@", js)

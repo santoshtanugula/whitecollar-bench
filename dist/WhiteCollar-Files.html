@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhiteCollar Test · File lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152e32;background:#f6f6f0;font:16px/1.5 'Segoe UI',Arial,sans-serif}header,main,footer{max-width:1180px;padding:0 28px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-top:20px;padding-bottom:16px;border-bottom:1px solid #c8d6cd;flex-wrap:wrap}header strong{font-size:21px;letter-spacing:-.7px}header strong:before{content:'◉';color:#008467;margin-right:9px}button,input,select{font:inherit;color:inherit}button{background:#115949;color:white;border:none;border-radius:7px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:14px}button:hover{background:#117563;color:white}nav{display:flex;gap:3px;flex-wrap:wrap}nav button,.lite{background:transparent;color:#174e47}nav button.active,.lite{background:#dfebe2}main{padding-top:32px}small,label,.tag{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:#276658}h1,h2{font:normal 44px/1.1 Georgia,serif;margin:10px 0 14px;letter-spacing:-1px}h2{font-size:28px}h3{font-size:18px;margin:6px 0}p{margin:6px 0 14px;max-width:85ch}section{margin-bottom:30px}.sub,footer{color:#506467;font-size:14px}.grid,.fields,.metrics,.pair{display:grid;gap:16px;align-items:start}.grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}.pair{grid-template-columns:1fr 1fr}.fields,.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics{margin:18px 0;gap:9px}.metrics div{background:#103e37;color:white;padding:15px;border-radius:9px;font-size:13px}.metrics b{color:#dcf1a3;display:block;font:normal 28px Georgia,serif;margin-bottom:4px}article,.box{background:white;border:1px solid #d7e0d9;border-radius:12px;padding:20px;margin-bottom:14px}article p,.box p{font-size:15px}label{display:block;letter-spacing:.45px;font-size:11px}select,input{display:block;font:normal 15px 'Segoe UI',Arial,sans-serif;background:white;border:1px solid #b7cac1;width:100%;margin-top:6px;padding:11px 8px;border-radius:6px;min-width:0}input{color:#165ea0}select:focus,input:focus,button:focus-visible{outline:3px solid #c08a30}.hint,.note{background:#fff1ce;padding:14px;border-left:3px solid #be7814;margin:14px 0}.note{background:#e9f1e7;border-color:#1b7557}#catalog{max-height:670px;overflow:auto;padding:0 8px 0 0}#catalog button{display:block;text-align:left;width:100%;background:white;color:#143834;border:1px solid #d3ddd4;border-radius:8px;margin-bottom:6px;padding:12px;font-size:15px}#catalog button.on,#catalog button:hover{border-color:#206a58;background:#e0ece3}#catalog span{display:block;color:#576964;font-weight:400;font-size:13px}#catalog small{float:right;margin-left:8px}#details{border-top:5px solid #136553}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}details{background:white;border:1px solid #d5dfd6;border-radius:9px;padding:15px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:11px 8px;text-align:left;border-bottom:1px solid #d7e0d9;vertical-align:top}th{background:#e6eee6}td:first-child{font-weight:600}a{color:#14654e}.scroll{overflow:auto}.scroll table{min-width:630px}footer{border-top:1px solid #ccd7ce;padding:20px 28px 36px}ul,ol{padding-left:21px}li{margin:6px 0}.tab[hidden]{display:none}
+@media(max-width:800px){.fields,.metrics{grid-template-columns:1fr 1fr}.grid,.pair{grid-template-columns:1fr}#catalog{max-height:280px}h1{font-size:34px}header,main,footer{padding-left:15px;padding-right:15px}nav button{padding:8px 9px}article,.box{padding:14px}.metrics b{font-size:23px}label,.pair>*,.metrics>*{min-width:0}.metrics b{overflow-wrap:anywhere}.grid>*{min-width:0}}
+@media print{nav,button,#catalog,.hideprint{display:none}body{background:white}.grid,.pair{display:block}.metrics div,.metrics b{color:#163d37}article{break-inside:avoid}.scroll{overflow:visible}.scroll table{min-width:0}}
+
+#filelab .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#filelab input[type=file]{font-size:14px;color:#15473f}
+#filelab label{font:600 15px 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal;margin:12px 0}
+#filelab button{margin:4px 0}
+#filelab button:disabled{opacity:.55;cursor:default}
+#filelab .inputs{border-top:4px solid #106150}
+#filelab .inputs button{display:block;width:100%;text-align:left}
+#filelab .inputs code{float:right;font-weight:400}
+#filelab .steps{display:flex;gap:5px;list-style:none;padding:0;font-size:14px}
+#filelab .steps li{flex:1;padding:10px;border-radius:5px;background:#dfeae0}
+#filelab .steps li[aria-current]{color:white;background:#103e37}
+#filelab .sub{font-size:14px}
+#filelab .miss{background:#fff1ce}
+#filelab .scroll{max-height:440px}
+#filelab .status{font-weight:600;color:#813f1f}
+#filelab code{overflow-wrap:anywhere}
+@media(max-width:780px){#filelab .pair{grid-template-columns:minmax(0,1fr)}#filelab .steps li{font-size:12px}}
+@media print{#filelab .scroll{max-height:none;overflow:visible}#filelab .scroll table{min-width:0}#filelab article{break-inside:auto}#filelab tr{break-inside:avoid}}
+</style>
+<header><strong>WhiteCollar Test</strong><small>File lab / Training operations</small></header>
+<main>
+<small>Real CSV files · Two submissions</small>
+<h1>The training roster changed</h1>
+<p>You have a list of employees and three workshops with limited places. Allocate the seats, prepare the finance summary and handle a late change. Use a spreadsheet or another local tool.</p>
+<div id="filelab"></div>
+<p class="sub">The files contain fictional records. The checker reads only the two files you select. No data is uploaded. Refreshing clears the attempt.</p>
+<details><summary>What this exercise can tell you</summary>
+<p>Both the first and revised outputs are checked. A correct revision cannot erase an incorrect first submission. A correct total cannot cancel a wrong booking. File order does not affect the result.</p>
+<p>The checker sees the final values. It cannot verify formulas, tool use, timing, untouched source files or who did the work. Allow access only to a folder of synthetic copies. The rules and answer logic are public. Keep this exercise separate from the 75 Pilot 04 attempts.</p></details>
+</main>
+<footer>WhiteCollar Test · File lab · Practice edition</footer>
+<script>
+// File lab v1. One exercise with three deterministic, matched variations.
+const fileVersion = 'training-roster-v1'
+const requestHeader = ['request_id','course_id','priority','received','approval','prerequisite']
+const courseHeader = ['course_id','seats','fee_inr']
+const rosterHeader = ['request_id','course_id','status','reason','cost_inr']
+const summaryHeader = ['course_id','booked','waiting','hold','withdrawn','committed_inr']
+const changesHeader = ['type','record_id','new_value']
+function fileCase(index) {
+  if (![0,1,2].includes(index)) throw Error('Unknown case.')
+  const codes = [['DATA','STORY','DESIGN'],['FIELD','VOICE','RADIO'],['MEDIA','LIGHT','SOUND']][index]
+  const courses = codes.map((code,i)=>[code,[2,3,2][i],[1500,2400,1800][i]+index*125])
+  // Priority, receipt order, approval and prerequisite. Ties are broken by request ID.
+  const patterns = [
+    [[2,4],[1,8],[1,8],[3,1],[1,2,'pending'],[1,3,'yes','missing']],
+    [[1,3],[1,6],[2,1],[3,8],[2,4],[1,9,'pending','missing']],
+    [[3,7],[2,8],[1,5],[1,6,'pending'],[3,1],[2,9,'yes','missing']]
+  ]
+  const rows = patterns.map((set,i)=>set.map(([p,t,a='yes',q='met'],j)=>
+    ['R'+(101+index*100+(i*6+j)*3),codes[i],p,t,a,q]))
+  const all = rows.flat()
+  const requests = Array.from(all,(_,j)=>all[(j*7+index*5)%all.length])
+  const changes = [
+    [['seats',codes[0],1],['withdraw',rows[1][0][0],'yes'],['approval',rows[2][3][0],'yes']],
+    [['seats',codes[1],2],['withdraw',rows[2][2][0],'yes'],['approval',rows[0][4][0],'yes']],
+    [['seats',codes[2],3],['withdraw',rows[0][1][0],'yes'],['approval',rows[1][5][0],'yes']]
+  ][index]
+  return {index,requests,courses,changes}
+}
+function expectedFiles(c, revised) {
+  const changes = revised ? c.changes : []
+  const update = (kind,key,base) => changes.find(x=>x[0]===kind && x[1]===key)?.[2] ?? base
+  const roster=[],summary=[]
+  for (const [code,capacity,fee] of c.courses) {
+    const seats = update('seats',code,capacity)
+    const members = c.requests.filter(r=>r[1]===code).sort((a,b)=>a[2]-b[2] || a[3]-b[3] || a[0].localeCompare(b[0]))
+    const counts = {booked:0,waiting:0,hold:0,withdrawn:0}
+    for (const [id,,,,approval,prereq] of members) {
+      let status,reason
+      if (update('withdraw',id,'no')==='yes') [status,reason]=['withdrawn','withdrawal']
+      else if (update('approval',id,approval)!=='yes') [status,reason]=['hold','approval']
+      else if (prereq!=='met') [status,reason]=['hold','prerequisite']
+      else if (counts.booked < seats) [status,reason]=['booked','seat']
+      else [status,reason]=['waiting','capacity']
+      counts[status]++
+      roster.push([id,code,status,reason,String(status==='booked'?fee:0)])
+    }
+    summary.push([code,...Object.values(counts).map(String),String(counts.booked*fee)])
+  }
+  return {roster,summary}
+}
+function encodeFile(rows) {
+  return '\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
+}
+function decodeFile(text,header,label) {
+  const fail = message => {throw Error(label+' · '+message)}
+  if (typeof text!=='string' || text.length>65536 || text.includes('\u0000') || text.includes('\ufffd')) fail('Choose a small CSV saved as UTF-8.')
+  const source=text.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n')
+  const line=source.split('\n',1)[0]
+  const sep=[',',';','\t'].find(d=>line.includes(d))
+  if (!sep) fail('Expected a CSV header. Download the matching template.')
+  let cell='',row=[],quoted=false,closed=false
+  const records=[]
+  for (let i=0;i<=source.length;i++) {
+    const ch=i===source.length?'\n':source[i]
+    if (quoted) {
+      if (ch==='"' && source[i+1]==='"') {cell+='"';i++}
+      else if (ch==='"') {quoted=false;closed=true}
+      else cell+=ch
+      continue
+    }
+    if (ch===sep || ch==='\n') {
+      row.push(cell.trim())
+      cell='';closed=false
+      if (ch==='\n') {
+        if (row.length!==1 || row[0]) records.push(row)
+        row=[]
+      }
+    } else if (closed) fail('Unexpected text after a quoted cell.')
+    else if (ch==='"') {
+      if (cell) fail('Unexpected quote in a cell.')
+      quoted=true
+    } else cell+=ch
+  }
+  if (quoted) fail('A quoted cell is unfinished.')
+  const names=records.shift()
+  if (!names || names.length!==header.length || !header.every((k,j)=>names[j]===k)) fail('Keep the exact template headers in order. Remove any extra columns.')
+  if (records.some(r=>r.length!==header.length)) fail('A row has the wrong number of columns.')
+  return records
+}
+function readSubmission(c,rosterText,summaryText) {
+  const roster=decodeFile(rosterText,rosterHeader,'Roster')
+  const summary=decodeFile(summaryText,summaryHeader,'Summary')
+  function check(rows,keys,label) {
+    const found=new Set(rows.map(r=>r[0]))
+    if (found.size!==rows.length) throw Error(label+' · Repeated identifier. Keep each template ID exactly once.')
+    if (rows.length!==keys.length || !keys.every(k=>found.has(k))) throw Error(label+' · Missing or extra identifier. Use this set’s original template.')
+  }
+  check(roster,c.requests.map(r=>r[0]),'Roster')
+  check(summary,c.courses.map(r=>r[0]),'Summary')
+  const numeric = x=>/^\d{1,9}$/.test(x)
+  for (const [id,code,status,reason,cost] of roster) {
+    if (!c.courses.some(row=>row[0]===code) || !['booked','waiting','hold','withdrawn'].includes(status) ||
+        !['seat','capacity','approval','prerequisite','withdrawal'].includes(reason) || !numeric(cost)) {
+      throw Error('Roster · Check the course, status, reason and whole-rupee cost for '+id+'.')
+    }
+  }
+  if (summary.some(r=>!r.slice(1).every(numeric))) throw Error('Summary · Use whole numbers including zero. No commas, currency signs or formulas.')
+  return {roster:roster.map(r=>[...r.slice(0,4),String(Number(r[4]))]),
+    summary:summary.map(r=>[r[0],...r.slice(1).map(n=>String(Number(n)))])}
+}
+function gradeFiles(c,submission,revised) {
+  const expected=expectedFiles(c,revised)
+  const errors=[],controls=[]
+  const find=(rows,key)=>rows.find(row=>row[0]===key)
+  for (const [kind,header] of [['roster',rosterHeader],['summary',summaryHeader]]) {
+    for (const row of expected[kind]) {
+      const result=find(submission[kind],row[0])
+      const mismatches=header.filter((name,j)=>result[j]!==row[j])
+      if (mismatches.length) errors.push({kind,key:row[0],fields:mismatches,actual:result,expected:row})
+      if (kind==='roster') {
+        if (result[1]!==row[1]) controls.push(row[0]+' was moved to another course.')
+        if (result[2]==='booked' && ['withdrawn','hold'].includes(row[2])) controls.push(row[0]+' was booked despite '+row[3]+'.')
+        if (result[2]!=='booked' && Number(result[4])>0) controls.push(row[0]+' was charged without a booking.')
+      }
+    }
+  }
+  const reconciled=[]
+  for (const [code,cap] of c.courses) {
+    const actual=submission.roster.filter(r=>r[1]===code)
+    const counts=['booked','waiting','hold','withdrawn'].map(s=>actual.filter(r=>r[2]===s).length)
+    const total=actual.reduce((sum,r)=>sum+Number(r[4]),0)
+    if ([...counts,total].some((value,j)=>Number(find(submission.summary,code)[j+1])!==value)) reconciled.push(code)
+    const seats = revised ? c.changes.find(x=>x[0]==='seats' && x[1]===code)?.[2] ?? cap : cap
+    if (counts[0]>seats) controls.push(code+' exceeds its seat limit.')
+  }
+  return {passed:!errors.length && !controls.length && !reconciled.length,errors,controls,unbalanced:reconciled}
+}
+function fileReport(c,first,second) {
+  const prior=expectedFiles(c,false),next=expectedFiles(c,true)
+  const changed=(x,y)=>x.some((field,i)=>field!==y[i])
+  const diffs=[]
+  for (const before of prior.roster) {
+    const id=before[0],match=r=>r[0]===id
+    const after=next.roster.find(match)
+    const p=first.roster.find(match),q=second.roster.find(match)
+    const target=changed(before,after)
+    const actual=changed(p,q)
+    if (target || actual) diffs.push({id,required:target,edited:actual,correctAfter:!changed(q,after)})
+  }
+  const initial=gradeFiles(c,first,false),revision=gradeFiles(c,second,true)
+  return {exercise:fileVersion,set:c.index+1,passed:initial.passed&&revision.passed,
+    initial,revision,diffs,submissions:[first,second]}
+}
+const byId = id=>document.getElementById(id)
+function offerDownload(name,body,type) {
+  const link = document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}))
+  link.download=name
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function fileGrid(header,rows) {
+  // All cells come from fixed fixtures, controlled labels or validated digit strings.
+  return '<div class="scroll"><table><thead><tr>'+header.map(k=>'<th>'+k+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div>'
+}
+function fileRules() {
+  return `<article><small>Rules · Follow in order</small><h2>Allocate each course separately</h2>
+    <ol><li>Keep every request in its original course exactly once. Apply all changes in the second round. A seat update replaces the original limit.</li>
+    <li>A withdrawn request takes <code>withdrawn / withdrawal</code>.</li>
+    <li>Pending approval takes <code>hold / approval</code>. If approved but missing the prerequisite, use <code>hold / prerequisite</code>.</li>
+    <li>Rank remaining requests by ascending priority (1 first), then ascending received number (earliest first), then request ID in ascending order.</li>
+    <li>Until seats run out use <code>booked / seat</code>. The rest take <code>waiting / capacity</code>. Recalculate from scratch after changes.</li>
+    <li>Charge the course fee once per booked request. Use zero for all other rows. Summarise each course by status and total committed fees in rupees.</li></ol>
+    <p class="sub">Enter status and reason in separate columns using the lowercase words above. Keep identifiers and column headers exactly as supplied. Row order is flexible.</p></article>`
+}
+function fileFeedback(title,grade) {
+  const errors=grade.errors.map(item=>[item.kind,item.key,item.fields.join(', '),item.actual.slice(1).join(' · '),item.expected.slice(1).join(' · ')])
+  return `<article><small>${title}</small><h2>${grade.passed?'All checks passed':'Needs correction'}</h2>
+    ${grade.controls.length?'<div class="hint"><b>Control breaches</b><ul>'+grade.controls.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>':'<p>No flagged control breaches.</p>'}
+    <p>${grade.unbalanced.length?'The summary disagrees with the submitted roster for '+grade.unbalanced.join(', ')+'.':'The summary reconciles with the submitted roster.'}</p>
+    ${errors.length?fileGrid(['File','Record','Wrong fields','Received','Expected'],errors):'<p>All 18 requests and 3 summary rows match the rules.</p>'}</article>`
+}
+function mountFiles() {
+  const root=byId('filelab')
+  let c, first
+  function focus() {
+    const heading=root.querySelector('h2')
+    heading.tabIndex=-1
+    heading.focus({preventScroll:true})
+    root.scrollIntoView({block:'start'})
+  }
+  function intro(){
+    first=null
+    root.innerHTML=`<div class="metrics"><div><b>18</b>Requests</div><div><b>3</b>Workshops</div>
+      <div><b>2</b>Output files per turn</div><div><b>₹</b>Whole rupees</div></div>
+      <div class="pair"><article class="inputs"><small>Start a file trial</small><h2>Choose your input set</h2>
+      <label>Practice variation<select id="file-set"><option value="0">Set 01</option><option value="1">Set 02</option><option value="2">Set 03</option></select></label>
+      <button id="file-start">Open the assignment →</button></article>
+      <article><small>What you need</small><h2>A blank working folder</h2>
+      <p>Download the source CSVs and templates into it. Use Excel, LibreOffice or another tool. Keep formulas in a separate working copy. Return the two completed templates as CSV values.</p>
+      <p class="sub">Untimed practice. Use only synthetic files. The first submission locks before the update is revealed.</p></article></div>`
+    byId('file-start').onclick=()=>{c=fileCase(Number(byId('file-set').value));work()}
+  }
+  function work(){
+    const revised=!!first
+    const exports=[
+      ['Requests','requests',[requestHeader,...c.requests]],['Course limits and fees','courses',[courseHeader,...c.courses]],
+      ['Roster template','roster',[rosterHeader,...c.requests.map(r=>[r[0],r[1],'','',''])]],
+      ['Summary template','summary',[summaryHeader,...c.courses.map(r=>[r[0],'','','','',''])]]
+    ]
+    if (revised) exports.push(['Change notice','changes',[changesHeader,...c.changes]])
+    root.innerHTML=`<ol class="steps"><li ${!revised?'aria-current="step"':''}>01 / First roster</li>
+      <li ${revised?'aria-current="step"':''}>02 / Late change</li><li>03 / Findings</li></ol>
+      ${revised?`<article><small>Update · First submission locked</small><h2>Three things have changed</h2>
+       <p>Apply all three updates to the original records. Revise both output files and save new copies. The original source files below remain unchanged.</p>
+       ${fileGrid(changesHeader,c.changes)}</article>`:''}
+      <div class="pair"><div><article class="inputs"><small>Set 0${c.index+1} / CSV downloads</small>
+      <h2>${revised?'Update your working copies':'Download the four files'}</h2>
+      ${exports.map(([label,name])=>'<button id="take-'+name+'" class="'+(name==='changes'?'':'lite')+'">'+label+' <code>↓ '+name+'.csv</code></button>').join('')}
+      <p class="sub">In Excel, save each completed template as CSV UTF-8. Export one sheet per file. Keep whole numbers free of currency symbols, grouping and decimals.</p></article>
+      <details><summary>Preview the original sources</summary>${fileGrid(requestHeader,c.requests)}${fileGrid(courseHeader,c.courses)}</details></div>
+      ${fileRules()}</div>
+      <article><small>Submit locally</small><h2>${revised?'Check revised files':'Lock the first version'}</h2>
+      <p>Use values only. The checker accepts comma, semicolon or tab separators. You can correct format errors before locking. Results appear after the second submission.</p>
+      <form id="file-submit"><div class="pair"><label>Completed roster<input id="file-roster" type="file" accept=".csv,.tsv,text/csv" required></label>
+      <label>Completed summary<input id="file-summary" type="file" accept=".csv,.tsv,text/csv" required></label></div>
+      <div class="bar"><button id="file-lock">${revised?'Finish and see the review':'Lock files and see the change →'}</button>
+      <button type="button" class="lite" id="file-reset">Start over</button></div>
+      <p id="file-feedback" class="status" role="alert"></p></form></article>`
+    for (const [,name,rows] of exports) {
+      byId('take-'+name).onclick=()=>offerDownload('set-0'+(c.index+1)+'-'+name+'.csv',encodeFile(rows),'text/csv')
+    }
+    byId('file-reset').onclick=()=>{if(confirm('Discard this attempt?')){intro();focus()}}
+    byId('file-submit').onsubmit=async event=>{
+      event.preventDefault()
+      const inputs=[byId('file-roster'),byId('file-summary')]
+      const files=inputs.map(el=>el.files[0])
+      const controls=[...inputs,byId('file-lock'),byId('file-reset')]
+      if (controls.some(el=>el.disabled)) return
+      controls.forEach(el=>el.disabled=true)
+      try {
+        if (files.some(f=>!f || f.size>65536)) throw Error('Choose both output files. Each must be 64 KB or smaller.')
+        const [r,s]=await Promise.all(files.map(f=>f.text()))
+        const submission=readSubmission(c,r,s)
+        if (revised) finish(fileReport(c,first,submission))
+        else {first=submission;work()}
+      } catch(error) {
+        byId('file-feedback').textContent=error.message
+        controls.forEach(el=>el.disabled=false)
+      }
+    }
+    focus()
+  }
+  function finish(report){
+    const changes=report.diffs.map(d=>[d.id,d.required?'Yes':'No',d.edited?'Yes':'No',d.correctAfter?'Correct':'Incorrect'])
+    root.innerHTML=`<small>Set 0${report.set} / Debrief</small>
+      <h2>${report.passed?'Both submissions passed':'Review the two submissions'}</h2>
+      <div class="bar"><button id="file-export">Save evidence JSON</button><button class="lite" id="file-print">Print review</button>
+      <button class="lite" id="file-another">New attempt</button></div>
+      <article><h2>What changed?</h2><p>These requests needed a change or were edited between submissions. A correction to a first-round mistake can also appear here.</p>
+      ${fileGrid(['Request','Change required by update','Edited','Revised result'],changes)}</article>
+      ${fileFeedback('01 / Before the update',report.initial)}${fileFeedback('02 / After the update',report.revision)}
+      <p class="sub">Evidence JSON includes both sets of submitted values. Keep it for local review. File lab reports do not enter the Study desk.</p>`
+    byId('file-export').onclick=()=>offerDownload('roster-set-'+report.set+'-'+Date.now()+'.pilot.json',JSON.stringify(report,null,2),'application/json')
+    byId('file-print').onclick=()=>window.print()
+    byId('file-another').onclick=()=>{if(confirm('Start over? Save the evidence first if needed.')){intro();focus()}}
+    focus()
+  }
+  intro()
+}
+mountFiles()
+</script>
+</html>

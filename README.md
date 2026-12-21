@@ -12,6 +12,7 @@ Download one HTML file below and open it locally. Everything needed for that act
 | --- | --- | --- |
 | Try computer-use tasks | [Workbook](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Test.html) | Choose Quick trial |
 | Explore a role or build an exercise | [Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html) | Choose Case workshop or Coordination |
+| Work in a real spreadsheet | [File lab](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Files.html) | Download the source records and two templates |
 | Compare repeatability and cost | [Study desk](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Study.html) | Choose Explore fictional data or load completed workbook JSON files |
 
 ## Try it locally
@@ -29,6 +30,17 @@ The workbook does not install or run an AI system. For supervised trials, give a
 | Total | 25 | 75 | Three variants of each workflow |
 
 The quick trial is separate. A four-minute timer covers each timed attempt. Read the [evaluation protocol](PROTOCOL.md) before comparing tools. No AI performance results are claimed here.
+
+## Work with real files
+
+[Download the File lab](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Files.html) to try a training coordinator’s assignment in Excel, LibreOffice or another local tool.
+
+1. Pick an input set. Save the 18 requests, course limits, roster template and finance template in a fresh folder.
+2. Fill both templates. Keep the original sources and any formulas in your working copy. Save the two output sheets separately as CSV UTF-8.
+3. Select both CSVs in the lab. Lock the first submission, apply the late update to the original records, then submit revised copies.
+4. Review which requests changed, whether the fees reconcile and whether anyone was booked without clearance. Save evidence JSON if needed.
+
+One exercise has three input variations. The checker grades submitted values only. The [file exercise protocol](PROTOCOL.md#file-lab) explains what that evidence can establish. Results are separate from Pilot 04.
 
 ## Check reliability and cost
 
@@ -99,6 +111,7 @@ On Windows, use `py -3 build.py` if Python is available through the launcher.
 
 - `courses/` contains the fixed Pilot 04 records, input identifiers and change checks.
 - `src/runner/` separates grading, the simulated workspace, timed sessions and reporting.
+- `src/files/` contains the training roster inputs, CSV reader and two-stage checker.
 - `src/study/` contains the repeatability and cost analysis. The build reuses the workbook’s validation functions.
 - `atlas/` contains the editable professional cases and activity catalogue. The coordination briefs live in `atlas/drills.json`.
 - `src/atlas/` contains the catalogue interface and team exercises and review desk.
