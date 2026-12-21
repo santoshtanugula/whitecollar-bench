@@ -1,16 +1,15 @@
 const data=@@ATLAS@@;
 const $=id=>document.getElementById(id), roles=[
 ['Coordinator','Organise incoming work and keep ownership visible.','Prepare the evidence handoff.','Link case IDs to their sources|Track who will check overlap and by when|Identify the approval owner before routing'],
-['Practitioner','Own the work product and resolve routine cases.','Correct the working sheet.','Remove four duplicate on-time records|Add ten unique overdue records after confirmation|Show 94 of 106 and preserve the old sheet'],
+['Practitioner','Own the work product and resolve routine cases.','Draft a revision note for the working sheet.','Explain which dashboard rows to remove|Count only confirmed unique overdue cases or identify missing records|Document the calculation or its limits and preserve the old sheet'],
 ['Senior specialist / mentor','Guide judgement and help peers become more capable.','Coach the junior through a second example.','Ask how the template selected records|Help the learner discover the missing denominator|Ask them to explain a changed case independently'],
 ['Independent reviewer','Check evidence, challenge assumptions and protect controls.','Review the proposed correction.','Reconcile both sources independently|Reject the stale metric with evidence|Keep the release decision with the authorised director'],
-['Cross-functional partner','Align teams and clarify competing needs without line authority.','Agree a common definition with service and reporting teams.','Represent both concerns accurately|Agree or explicitly seek a reconciliation owner|Document any disagreement and the next check'],
+['Cross-functional partner','Align teams and clarify competing needs without line authority.','Propose a common definition to service and reporting teams.','Represent both concerns accurately|Request a reconciliation owner|Document any disagreement and the next check'],
 ['Team lead','Allocate work, support colleagues and close the loop.','Run the 3 pm response and a private check-in.','Delegate a check with a deadline before 4 pm|Answer the junior without blame or false reassurance|Request confirmation of both the correction and review'],
-['Function manager','Own team outcomes, reporting and operating decisions.','Prepare the management update.','Explain the 6.32 point miss and uncertainty about its cause|Identify an owner and prevention check|Seek client communication approval before 4 pm'],
+['Function manager','Own team outcomes, reporting and operating decisions.','Prepare the management update.','Explain the target gap or why it is uncertain, without assuming a cause|Identify an owner and prevention check|Seek client communication approval before 4 pm'],
 ['Executive sponsor','Set priorities, resolve trade-offs and retain accountability.','Decide whether to expand the dashboard rollout.','State a reasoned decision with residual risk|Protect accurate reporting despite deadline pressure|Set a measurable condition for resuming or revisiting rollout']
 ];
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('.tab').forEach((p,j)=>p.hidden=i!==j);document.querySelectorAll('nav button').forEach((c,j)=>c.classList.toggle('active',i===j));window.scrollTo(0,0)});
-$('lenses').innerHTML=roles.map(([r,_,task,criteria],j)=>'<details '+(j===5?'open':'')+'><summary>'+r+' · '+task+'</summary><ul>'+criteria.split('|').map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
 const sources=data.cases,acts=data.actions,industries=[...new Set(sources.map(x=>x[0]))].slice(0,-1);
 const options=(id,arr)=>{$(id).replaceChildren(...arr.map(x=>new Option(x,x)))};
 options('industry',industries);options('role',roles.map(x=>x[0]));

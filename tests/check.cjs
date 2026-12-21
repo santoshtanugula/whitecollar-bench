@@ -99,3 +99,5 @@ assert.equal(validate(run).attempts.length,15)
 attempts[0].responses[1]='1'
 assert.throws(()=>validate(run))
 console.log('Passed 75 course fixtures, 3 quick trials, negative controls, import validation and atlas checks.')
+
+require('./incident.cjs')(atlas)

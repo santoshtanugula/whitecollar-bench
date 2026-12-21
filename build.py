@@ -34,7 +34,8 @@ def atlas():
             raise ValueError(f"Invalid row in {key}")
         if len({row[1] for row in rows}) != len(rows):
             raise ValueError(f"Duplicate label in {key}")
-    return read("src/atlas/catalog.js").replace("@@ATLAS@@", inline(data))
+    catalog = read("src/atlas/catalog.js").replace("@@ATLAS@@", inline(data))
+    return catalog + "\n" + read("src/atlas/incident.js")
 
 
 def build():
