@@ -1,0 +1,37 @@
+#notice{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;color:#245048}
+#analysis .group{margin-top:18px}
+#analysis .group h2{margin:6px 0}
+#analysis .scroll table,#expenses table,#detail table{min-width:820px}
+#analysis td:first-child,#expenses td:first-child,#detail td{overflow-wrap:anywhere;max-width:280px}
+#analysis td strong{font-size:19px;color:#15584f}
+#analysis .warn{background:#fff1ce;color:#79450c}
+#expenses input{width:108px;padding:7px;margin:0}
+#expenses input:invalid{border-color:#af501e;background:#fff1ce}
+#expenses td{vertical-align:middle}
+#detail{margin-top:24px}
+#detail .failed{border-left:3px solid #bd8019;padding-left:14px}
+#detail .issue{background:#fff3d7}
+#detail .good{color:#14654e}
+#detail .bar select{max-width:100%}
+.imports label:first-child{flex:1 1 330px}
+#imports,.bar label{min-width:0}
+[hidden]{display:none!important}
+@media print{
+  .imports,#notice,.method,#costs{display:none}
+  #analysis .scroll table,#detail table{min-width:0;width:100%;font-size:10px}
+  th,td{padding:5px}
+  article{break-inside:auto}
+  tr{break-inside:avoid}
+}
+#analysis h2{overflow-wrap:anywhere}
+.repeat{background:#f2f5ee;padding:15px;border-radius:9px;margin:12px 0 18px;font-size:14px}
+.strip,.legend{display:flex}
+.strip{height:19px;overflow:hidden;border-radius:4px;margin:9px 0}
+.legend{flex-wrap:wrap;column-gap:24px;row-gap:4px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px}
+.consistent{background:#136951}
+.variable{background:#d69622}
+.missed{background:#88413b}
+#currency-lock{display:block;margin-top:4px}
+button:disabled{opacity:.55;cursor:default}
+@media print{.repeat{break-inside:avoid}.strip,.legend i{print-color-adjust:exact}}

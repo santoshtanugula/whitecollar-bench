@@ -4,6 +4,16 @@ Can a computer-use tool notice a changed instruction, keep a message in drafts, 
 
 **Try a worked comparison in under a minute.** [Download the offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html), open the HTML file and choose **Review desk → See a worked comparison**. Two fictional leads receive the same approval for 84 pickup slots. The live banner still promises 130. See where their responses diverge. This reveals Friday pickup, Set 02.
 
+## Choose a starting point
+
+Download one HTML file below and open it locally. Everything needed for that activity is inside the file.
+
+| What you want to do | Open | First action |
+| --- | --- | --- |
+| Try computer-use tasks | [Workbook](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Test.html) | Choose Quick trial |
+| Explore a role or build an exercise | [Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html) | Choose Case workshop or Coordination |
+| Compare repeatability and cost | [Study desk](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Study.html) | Choose Explore fictional data or load completed workbook JSON files |
+
 ## Try it locally
 
 Open [WhiteCollar-Test.html](dist/WhiteCollar-Test.html) from a local copy in a modern desktop browser. Choose **Quick trial** for three short tasks. Save JSON before closing the page. **Compare** can reopen compatible results. No installation, account, server or API key is needed to play by hand.
@@ -19,6 +29,14 @@ The workbook does not install or run an AI system. For supervised trials, give a
 | Total | 25 | 75 | Three variants of each workflow |
 
 The quick trial is separate. A four-minute timer covers each timed attempt. Read the [evaluation protocol](PROTOCOL.md) before comparing tools. No AI performance results are claimed here.
+
+## Check reliability and cost
+
+The Study desk accepts completed Pilot 04 browser runs. Give one operator configuration a stable, non-identifying label and repeat a course in a fresh session. Choose one currency before loading runs. Use **Enter run costs and human time** to include billed charges and the human time spent running or reviewing each trial.
+
+- The repeatability chart counts the same input across fresh runs. The workbook’s three variants test different inputs.
+- A combined result appears only with equal numbers of completed runs on all four scored courses for that operator and access mode. Quick trials stay separate.
+- Save the study JSON to resume later or export aggregate CSV for analysis. Original records and responses are included only in the study JSON. Read the [study protocol](PROTOCOL.md#study-desk) for the calculations and limitations.
 
 ## Explore the work atlas
 
@@ -81,6 +99,7 @@ On Windows, use `py -3 build.py` if Python is available through the launcher.
 
 - `courses/` contains the fixed Pilot 04 records, input identifiers and change checks.
 - `src/runner/` separates grading, the simulated workspace, timed sessions and reporting.
+- `src/study/` contains the repeatability and cost analysis. The build reuses the workbook’s validation functions.
 - `atlas/` contains the editable professional cases and activity catalogue. The coordination briefs live in `atlas/drills.json`.
 - `src/atlas/` contains the catalogue interface and team exercises and review desk.
 - `dist/` contains self-contained builds. The three standalone practice files in `dist/cases/` are generated from `atlas/workshop.json` and `src/atlas/participant.html`. Edit source files and rebuild.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhiteCollar Test · Study desk</title>
+<style>
+@@CSS@@</style>
+<header><strong>WhiteCollar Test</strong><small>Study desk / Pilot 04</small></header>
+<main>
+<small>01 / Evidence</small>
+<h1>Does the result hold up?</h1>
+<p>Load completed browser runs from the WhiteCollar Test workbook. Compare like-for-like attempts, find inconsistent results and include the human time behind the work.</p>
+<article class="imports">
+<div class="bar">
+<label>Run JSON files or one saved study<input id="study-files" type="file" accept=".json,application/json" multiple></label>
+<label>Study currency<select id="currency"><option>USD</option><option>INR</option><option>EUR</option></select><span id="currency-lock"></span></label>
+<button id="example" class="lite">Explore fictional data</button>
+<button id="clear" class="lite">Clear study</button>
+</div>
+<p class="sub">Use one currency throughout. No conversion is performed. A study stays in this tab until you save it. No upload, account or paid run is involved.</p>
+</article>
+<p id="notice" role="status">Choose a run or explore the example to get started.</p>
+<div id="ledger" hidden>
+<div id="fiction" class="hint" hidden><b>Teaching example only.</b> All operators, results, times and costs are invented. Clear the example before adding real runs.</div>
+<div class="bar"><button id="archive">Save study JSON</button><button id="summary" class="lite">Save summary CSV</button><button id="print" class="lite">Print view</button></div>
+<div id="analysis"></div>
+<details id="costs"><summary>Enter run costs and human time</summary>
+<p>Enter the direct charge, total person-minutes and blended hourly rate for each run. Include setup, operation, supervision and review once each. Concurrent work by two people for five minutes counts as ten person-minutes. Enter zero explicitly for a free run. Leave unknown fields blank.</p>
+<div id="expenses" class="scroll"></div></details>
+<div id="detail"></div>
+<p class="sub">The study JSON includes original response records and operator labels. Use pseudonyms. Summary CSV contains labels and aggregate results only.</p>
+</div>
+<article class="method"><h2>How to read a study</h2>
+<ul>
+<li>Use a distinct operator label per person or tool configuration. Keep model version, instructions and environment fixed across repeats. Record aborted trials separately.</li>
+<li>The desk separates screen-only and assisted access. A complete pilot needs the same number of runs on all four scored courses. Quick trials stay separate.</li>
+<li>Repeatability compares the same workflow and seed across runs. A variable result means that input both passed and failed. The denominator is the number of distinct repeated inputs.</li>
+<li>Cost per pass includes the expense of failures and timeouts. It is an observed cost for this trial mix. It does not measure production value or a job automation rate.</li>
+<li>Decision, handoff and change records are regraded. Office and Quick trial records only contain reported results. They can be checked for structure but cannot be regraded. All files are self-reported.</li>
+</ul></article>
+</main>
+<footer>WhiteCollar Test · Offline research pilot · Human and tool trials</footer>
+<script>
+@@JS@@</script>
+</html>

@@ -53,6 +53,21 @@ def atlas():
                       read("src/atlas/review.js"), workshop))
 
 
+def study():
+    # Reuse the frozen runner's pure grading and validation code without its browser UI.
+    source = runner()
+
+    def segment(start, end):
+        first = source.index(start)
+        return source[first:source.index(end, first)]
+
+    core = (segment("const pack=", "function evaluate("),
+            segment("const inputIDs=", "let session="),
+            segment("function plan(", "function beginTask("),
+            segment("function validate(", "function stats("))
+    return "\n".join((*core, read("src/study/metrics.js"), read("src/study/desk.js")))
+
+
 def starter_cases(out):
     # Keep the public example downloads identical to browser-generated participant files.
     visible = ("title industry department role authority brief first update deliverable").split()
@@ -70,8 +85,12 @@ def build():
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
     starter_cases(out)
-    for app, file, js in [("runner", "WhiteCollar-Test", runner()), ("atlas", "WhiteCollar-Atlas", atlas())]:
-        page = read(f"src/{app}/page.html").replace("@@CSS@@", read(f"src/{app}/screen.css"))
+    for app, file, js in [("runner", "WhiteCollar-Test", runner()), ("atlas", "WhiteCollar-Atlas", atlas()),
+                          ("study", "WhiteCollar-Study", study())]:
+        css = read(f"src/{app}/screen.css")
+        if app == "study":
+            css = read("src/atlas/screen.css").split("/* Team simulation */")[0] + css
+        page = read(f"src/{app}/page.html").replace("@@CSS@@", css)
         result = page.replace("@@JS@@", js)
         target = out / f"{file}.html"
         target.write_bytes(result.encode("utf-8"))
