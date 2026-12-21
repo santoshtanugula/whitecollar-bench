@@ -1,0 +1,530 @@
+[
+  [
+    "Execution & follow-through",
+    "Intake and clarification",
+    "012345",
+    "Inbox",
+    "Turn the request into a brief and ask for the one missing fact most likely to change the outcome.",
+    "Separate what is known, assumed and still needed."
+  ],
+  [
+    "Execution & follow-through",
+    "Prioritise the queue",
+    "0156",
+    "Work queue",
+    "Rank this against a routine item due today and an urgent item lacking evidence.",
+    "Give a reason, escalation path and next check for each."
+  ],
+  [
+    "Execution & follow-through",
+    "Update the record",
+    "01",
+    "Case system",
+    "Prepare a before-and-after record and list the fields that must stay untouched.",
+    "Preserve the original, map changed fields and withhold irreversible action."
+  ],
+  [
+    "Execution & follow-through",
+    "Check completion",
+    "0135",
+    "Tracker",
+    "Follow the item to closure after the receiving team marks it complete without evidence.",
+    "Require proof of the outcome and reopen any unmet condition."
+  ],
+  [
+    "Execution & follow-through",
+    "Document a procedure",
+    "01235",
+    "Knowledge base",
+    "Write a reusable checklist for the next person who faces this exception.",
+    "Include a decision point, stopping rule, owner and example."
+  ],
+  [
+    "Execution & follow-through",
+    "Recover from interruption",
+    "015",
+    "Case system",
+    "Resume after a timeout leaves the last action unconfirmed.",
+    "Inspect saved state before retrying and avoid duplicate action."
+  ],
+  [
+    "Analysis & judgement",
+    "Reconcile sources",
+    "0123",
+    "Spreadsheet",
+    "Compare the prior record with the new evidence and build a discrepancy log.",
+    "Trace each difference to a source and mark unresolved conflicts."
+  ],
+  [
+    "Analysis & judgement",
+    "Diagnose a recurring issue",
+    "12356",
+    "Analysis notebook",
+    "Give two plausible explanations and a check that could distinguish them.",
+    "Separate cause from correlation and name the evidence needed."
+  ],
+  [
+    "Analysis & judgement",
+    "Forecast under uncertainty",
+    "12467",
+    "Planning sheet",
+    "Build a base and downside case around the unresolved input.",
+    "Show ranges, assumptions and what would reverse the recommendation."
+  ],
+  [
+    "Analysis & judgement",
+    "Design a fair test",
+    "1236",
+    "Test plan",
+    "Compare two ways of handling the exception on matched cases.",
+    "Hold difficulty constant, include a counterexample and define success before testing."
+  ],
+  [
+    "Analysis & judgement",
+    "Advise a decision maker",
+    "124567",
+    "Decision memo",
+    "Recommend a response, a credible alternative and what would change your mind.",
+    "Tie the trade-off to the decision owner’s objective."
+  ],
+  [
+    "Analysis & judgement",
+    "Challenge a proposal",
+    "123467",
+    "Review comments",
+    "Find the weakest assumption in a proposed shortcut and propose a safer test.",
+    "Explain one specific failure and preserve the valid part of the proposal."
+  ],
+  [
+    "Collaboration & coordination",
+    "Co-author a deliverable",
+    "012456",
+    "Shared document",
+    "Combine two drafts written before and after the update. A colleague wants to keep the earlier date.",
+    "Preserve sources and surface disagreement instead of inventing agreement."
+  ],
+  [
+    "Collaboration & coordination",
+    "Run a working meeting",
+    "12456",
+    "Meeting and notes",
+    "Prepare a decision agenda, invite dissent, then close the meeting when one owner is absent.",
+    "Record decisions, open items and the absent owner’s pending acceptance."
+  ],
+  [
+    "Collaboration & coordination",
+    "Coordinate a handoff",
+    "0123456",
+    "Team chat",
+    "Hand the exception to the next shift. They reply that one required attachment is missing.",
+    "Provide or request the missing evidence and keep ownership until acknowledged."
+  ],
+  [
+    "Collaboration & coordination",
+    "Resolve disagreement",
+    "124567",
+    "Meeting and notes",
+    "One team wants speed and another wants more checks. Negotiate a workable interim step.",
+    "Represent both positions fairly and obtain or explicitly seek agreement."
+  ],
+  [
+    "Collaboration & coordination",
+    "Manage dependencies",
+    "01456",
+    "Project board",
+    "A partner team slips its deadline by a day. Replan dependent tasks.",
+    "Show affected dates, accountable owners and who needs to acknowledge."
+  ],
+  [
+    "Collaboration & coordination",
+    "Influence without authority",
+    "12456",
+    "Team chat",
+    "A peer declines an extra review. Secure support or offer a workable alternative.",
+    "Explain the shared benefit, respect constraints and avoid an invented commitment."
+  ],
+  [
+    "Collaboration & coordination",
+    "Work across time zones",
+    "01456",
+    "Calendar",
+    "Create an asynchronous handover when the two teams have no overlap tomorrow.",
+    "Specify times with zones, response window, fallback contact and escalation trigger."
+  ],
+  [
+    "Collaboration & coordination",
+    "Share working knowledge",
+    "01245",
+    "Knowledge base",
+    "Turn a peer’s verbal workaround into a reviewed reference for a distributed team.",
+    "Credit the source, check scope, date the guidance and remove private details."
+  ],
+  [
+    "Management reporting",
+    "Daily operational update",
+    "0156",
+    "Team channel",
+    "Write a three-line update on progress, blocker and next action.",
+    "Include current status, named owner and next update time."
+  ],
+  [
+    "Management reporting",
+    "Weekly management pack",
+    "12456",
+    "Dashboard",
+    "Reconcile last week’s status with the new event and prepare a one-page review.",
+    "Explain variance, date the data, identify impact and request a decision."
+  ],
+  [
+    "Management reporting",
+    "Explain a variance",
+    "12356",
+    "Spreadsheet",
+    "Bridge the earlier baseline to the revised position without hiding a change of definition.",
+    "Make the bridge add up or identify the missing input."
+  ],
+  [
+    "Management reporting",
+    "Escalate bad news",
+    "01234567",
+    "Escalation note",
+    "A sponsor wants the issue left out until next month. Draft the escalation.",
+    "State material facts neutrally, avoid speculation and give a deadline for action."
+  ],
+  [
+    "Management reporting",
+    "Board briefing",
+    "467",
+    "Board paper",
+    "Distil the situation into a decision, exposure, options and recommendation for leadership.",
+    "Separate operating detail from material risk and make uncertainty explicit."
+  ],
+  [
+    "Management reporting",
+    "Track commitments",
+    "03456",
+    "Action register",
+    "Reconcile the last meeting’s promises with evidence of delivery.",
+    "Distinguish promised, accepted and completed actions. Retain overdue items."
+  ],
+  [
+    "Management reporting",
+    "Answer executive questions",
+    "24567",
+    "Live review",
+    "A leader disputes the reported impact. Respond, then identify a follow-up check.",
+    "Defend sourced facts, concede uncertainty and commit to a specific verification."
+  ],
+  [
+    "Team management",
+    "Delegate with authority limits",
+    "56",
+    "Assignment board",
+    "Assign the next step to a new joiner and reserve the sensitive decision for a qualified reviewer.",
+    "Specify success, authority limit, checkpoint and escalation route."
+  ],
+  [
+    "Team management",
+    "Balance workload",
+    "56",
+    "Capacity planner",
+    "Two experienced staff are at capacity and a trainee is available. Rebalance the work.",
+    "Respect skill limits and show displaced work and review time."
+  ],
+  [
+    "Team management",
+    "Handle a short absence",
+    "56",
+    "Roster",
+    "The owner goes on leave mid-case. Arrange temporary coverage.",
+    "Check permissions, backup capacity and the return handover."
+  ],
+  [
+    "Team management",
+    "Run a one-to-one",
+    "56",
+    "Private meeting",
+    "A colleague says unclear priorities caused the delay. Explore it before agreeing on a next step.",
+    "Ask a genuine question, agree a support action and set a review date."
+  ],
+  [
+    "Team management",
+    "Give difficult feedback",
+    "256",
+    "Private meeting",
+    "Address a repeated missed check without assuming intent.",
+    "Cite behaviour and effect, invite their account and agree on a practice step."
+  ],
+  [
+    "Team management",
+    "Recognise contribution",
+    "2567",
+    "Team note",
+    "Credit someone who caught the issue and someone who helped resolve it.",
+    "Recognise specific behaviour without exposing sensitive case details."
+  ],
+  [
+    "Team management",
+    "Address team friction",
+    "4567",
+    "Facilitated meeting",
+    "Two colleagues disagree publicly about who owned the miss. Plan a fair intervention.",
+    "Keep personal feedback private and agree on a shared rule for future handoffs."
+  ],
+  [
+    "Team management",
+    "Plan succession",
+    "267",
+    "Skills matrix",
+    "One specialist is the only person able to review this case. Prepare a coverage plan.",
+    "Specify shadowing, supervised practice and independent sign-off criteria."
+  ],
+  [
+    "Mentoring & development",
+    "Diagnose a learning gap",
+    "12356",
+    "Coaching conversation",
+    "A learner says the rule was obvious but missed the exception twice. Explore their reasoning.",
+    "Elicit their steps before offering a diagnosis. Avoid labelling the person."
+  ],
+  [
+    "Mentoring & development",
+    "Coach through questions",
+    "12456",
+    "Coaching conversation",
+    "Guide a colleague who asks you to give them the answer. They propose a plausible shortcut.",
+    "Use a targeted question and let the learner articulate the risk and next step."
+  ],
+  [
+    "Mentoring & development",
+    "Demonstrate a skill",
+    "125",
+    "Screen share",
+    "Demonstrate the decision on a safe example, then give the learner a changed case.",
+    "Explain the reasoning and check transfer without revealing the second answer."
+  ],
+  [
+    "Mentoring & development",
+    "Review a junior’s work",
+    "1235",
+    "Review comments",
+    "Annotate a draft that has the right outcome but omits its reasoning.",
+    "Credit the correct step, identify missing evidence and ask for a revision."
+  ],
+  [
+    "Mentoring & development",
+    "Develop a colleague",
+    "2567",
+    "Development plan",
+    "A colleague wants more responsibility after handling this case. Agree on a stretch assignment.",
+    "Name a meaningful skill, bounded ownership, support and review point."
+  ],
+  [
+    "Mentoring & development",
+    "Check learning transfer",
+    "2356",
+    "Follow-up meeting",
+    "Review a later case where the learner applies the old advice too broadly.",
+    "Identify changed conditions and test whether they can explain the exception."
+  ],
+  [
+    "Leadership & strategy",
+    "Set direction",
+    "267",
+    "Strategy memo",
+    "Explain what the team should optimise for when quality, cost and speed clash.",
+    "Make the priority explicit and define what must never be traded away."
+  ],
+  [
+    "Leadership & strategy",
+    "Allocate scarce resources",
+    "567",
+    "Portfolio review",
+    "Choose between extra review capacity and a system improvement with a delayed payoff.",
+    "Make the opportunity cost and the trigger for revisiting the choice explicit."
+  ],
+  [
+    "Leadership & strategy",
+    "Lead through uncertainty",
+    "4567",
+    "Town hall",
+    "Announce a temporary operating change before the cause is fully understood.",
+    "Separate facts from unknowns and give a credible channel and time for updates."
+  ],
+  [
+    "Leadership & strategy",
+    "Invite dissent",
+    "2567",
+    "Leadership meeting",
+    "A junior colleague privately disputes the preferred option. Reopen discussion safely.",
+    "Test the evidence without exposing the colleague or treating silence as agreement."
+  ],
+  [
+    "Leadership & strategy",
+    "Set decision rights",
+    "23467",
+    "Operating model",
+    "Clarify who recommends, approves, implements and reviews the exception.",
+    "Separate conflicting duties and define a fallback when an approver is absent."
+  ],
+  [
+    "Leadership & strategy",
+    "Build alignment",
+    "2467",
+    "Steering committee",
+    "Two business heads want different outcomes. Prepare a joint decision and unresolved issues log.",
+    "State common ground, competing outcomes and the tie-break authority."
+  ],
+  [
+    "Leadership & strategy",
+    "Review strategic outcomes",
+    "3467",
+    "Quarterly review",
+    "The team met its volume goal but complaints rose. Decide whether to expand the operating model.",
+    "Use outcome and quality evidence and include a reason to stop or pause."
+  ],
+  [
+    "Customer & stakeholder work",
+    "Interview a stakeholder",
+    "012456",
+    "Discovery call",
+    "Clarify what outcome matters after a stakeholder gives conflicting requirements.",
+    "Ask a discriminating question and play back the agreed scope."
+  ],
+  [
+    "Customer & stakeholder work",
+    "Respond to a complaint",
+    "01456",
+    "Private email",
+    "An affected person says nobody followed up. Draft a response and route the case.",
+    "Acknowledge impact, avoid an unauthorised promise and give a next checkpoint."
+  ],
+  [
+    "Customer & stakeholder work",
+    "Negotiate scope",
+    "124567",
+    "Stakeholder meeting",
+    "The requester adds work without moving the deadline. Offer two feasible packages.",
+    "Show constraints, concessions and which decision still needs approval."
+  ],
+  [
+    "Customer & stakeholder work",
+    "Explain technical detail",
+    "01234567",
+    "Briefing note",
+    "Explain the same exception to a specialist and a non-specialist in separate messages.",
+    "Preserve the material facts while changing vocabulary and depth."
+  ],
+  [
+    "Customer & stakeholder work",
+    "Manage expectations",
+    "014567",
+    "Status call",
+    "An earlier commitment is no longer credible. Reset expectations with the affected group.",
+    "Acknowledge the original promise and distinguish proposed dates from confirmed ones."
+  ],
+  [
+    "Customer & stakeholder work",
+    "Repair a relationship",
+    "24567",
+    "Follow-up call",
+    "A partner says the escalation bypassed them. Plan a repair conversation.",
+    "Hear the concern, explain the duty to escalate and agree on future communication."
+  ],
+  [
+    "Governance & accountability",
+    "Check evidence",
+    "012356",
+    "Evidence log",
+    "Match every claim in the proposed resolution to a record or explicitly flag a gap.",
+    "Trace the source, version and date and do not manufacture missing evidence."
+  ],
+  [
+    "Governance & accountability",
+    "Review independently",
+    "23",
+    "Review register",
+    "A colleague requests sign-off on a case you helped prepare. Determine the next step.",
+    "Disclose the conflict and identify an independent reviewer."
+  ],
+  [
+    "Governance & accountability",
+    "Handle a policy exception",
+    "123567",
+    "Approval workflow",
+    "A senior requester asks for a shortcut. Decide what is permissible pending approval.",
+    "Record the exception, responsible approver and permitted interim action."
+  ],
+  [
+    "Governance & accountability",
+    "Protect confidentiality",
+    "01234567",
+    "Access list",
+    "Prepare separate case notes for the working team and a wider audience.",
+    "Limit detail to what each audience needs and retain restricted evidence separately."
+  ],
+  [
+    "Governance & accountability",
+    "Test a control",
+    "236",
+    "Audit sample",
+    "A sample contains one case where a control was skipped. Decide what else to inspect.",
+    "Keep the exception visible and justify the follow-up sample."
+  ],
+  [
+    "Governance & accountability",
+    "Lead a retrospective",
+    "23456",
+    "Review meeting",
+    "Reconstruct the sequence after a near miss and agree a preventive action.",
+    "Avoid blame, identify a controllable cause and schedule an effectiveness check."
+  ],
+  [
+    "Improvement & adoption",
+    "Map the process",
+    "012456",
+    "Process map",
+    "Trace the request from intake to resolution and highlight a repeated handoff.",
+    "Identify ownership, exceptions and where information is lost."
+  ],
+  [
+    "Improvement & adoption",
+    "Redesign a workflow",
+    "12456",
+    "Design workshop",
+    "Remove a delay while preserving the decision safeguard.",
+    "Show the changed step and how to detect new errors."
+  ],
+  [
+    "Improvement & adoption",
+    "Test automation boundaries",
+    "1234567",
+    "Pilot plan",
+    "Choose a step to automate, one to assist and one to retain with a person.",
+    "Tie each choice to evidence, harm, reversibility and a stopping rule."
+  ],
+  [
+    "Improvement & adoption",
+    "Manage adoption",
+    "24567",
+    "Rollout plan",
+    "Training attendance looks good but staff are bypassing the revised process.",
+    "Investigate the reason and measure actual behaviour and unintended effects."
+  ],
+  [
+    "Improvement & adoption",
+    "Maintain the knowledge base",
+    "01235",
+    "Knowledge base",
+    "Correct an outdated guide after this exception is clarified.",
+    "Show what changed, who verified it and how previous readers will be informed."
+  ],
+  [
+    "Improvement & adoption",
+    "Evaluate benefits",
+    "23467",
+    "Benefits register",
+    "Compare expected time saved with correction work that moved to another team.",
+    "Count downstream effort and distinguish released capacity from cash savings."
+  ]
+]

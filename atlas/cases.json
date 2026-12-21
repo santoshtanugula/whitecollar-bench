@@ -1,0 +1,770 @@
+[
+  [
+    "Banking & payments",
+    "Card disputes",
+    "Dispute analyst",
+    "reconcile two contested card charges",
+    "One charge is an unsettled hold.",
+    "Separate pending and posted amounts without opening a second claim."
+  ],
+  [
+    "Banking & payments",
+    "Lending operations",
+    "Loan administrator",
+    "prepare the disbursement checklist",
+    "The latest letter changes the signing authority.",
+    "Keep release on hold and identify the missing signature."
+  ],
+  [
+    "Banking & payments",
+    "Payment operations",
+    "Settlement analyst",
+    "balance the clearing file",
+    "A reversal arrived after the reporting cut-off.",
+    "Show the timing difference and preserve the original settlement date."
+  ],
+  [
+    "Insurance",
+    "Claims operations",
+    "Claims examiner",
+    "prepare a claim review packet",
+    "An amendment has a different effective date.",
+    "Match the incident date to the applicable wording and escalate ambiguity."
+  ],
+  [
+    "Insurance",
+    "Underwriting support",
+    "Underwriting analyst",
+    "compare renewal schedules",
+    "A location appears under two site codes.",
+    "Flag the possible duplicate without silently reducing exposure."
+  ],
+  [
+    "Insurance",
+    "Policy servicing",
+    "Policy administrator",
+    "process an address amendment",
+    "Two representatives send conflicting requests.",
+    "Leave the record unchanged until the authorised instruction is confirmed."
+  ],
+  [
+    "Investment & asset management",
+    "Fund operations",
+    "Fund accountant",
+    "reconcile daily holdings",
+    "A stock split changed quantity overnight.",
+    "Bridge units and value separately and retain the reconciliation trail."
+  ],
+  [
+    "Investment & asset management",
+    "Client reporting",
+    "Performance analyst",
+    "prepare a quarterly performance pack",
+    "The benchmark switched halfway through the quarter.",
+    "Label both periods and disclose the break in comparability."
+  ],
+  [
+    "Investment & asset management",
+    "Trade operations",
+    "Trade support analyst",
+    "resolve a settlement mismatch",
+    "The broker sends a corrected confirmation.",
+    "Match the latest valid version and route the unresolved fee difference."
+  ],
+  [
+    "Healthcare delivery",
+    "Patient access",
+    "Scheduling coordinator",
+    "rebook outpatient appointments",
+    "A room closes after slots were allocated.",
+    "Prevent double booking and flag patients still awaiting confirmation."
+  ],
+  [
+    "Healthcare delivery",
+    "Revenue cycle",
+    "Billing analyst",
+    "reconcile remittance exceptions",
+    "One denial was resubmitted yesterday.",
+    "Link the new reference and prevent a duplicate submission."
+  ],
+  [
+    "Healthcare delivery",
+    "Hospital operations",
+    "Capacity planner",
+    "prepare the bed availability board",
+    "Facilities blocks a ward after the morning census.",
+    "Exclude unavailable beds and time-stamp the change for the shift lead."
+  ],
+  [
+    "Pharma & life sciences",
+    "Study administration",
+    "Study coordinator",
+    "check site document readiness",
+    "A translated form has an older revision.",
+    "Flag the stale file and route to the study lead before use."
+  ],
+  [
+    "Pharma & life sciences",
+    "Regulatory operations",
+    "Submission specialist",
+    "assemble a submission index",
+    "The appendix references a superseded annex.",
+    "Reconcile versions and record the unresolved dependency."
+  ],
+  [
+    "Pharma & life sciences",
+    "Quality systems",
+    "Quality specialist",
+    "track corrective actions",
+    "Training is complete but effectiveness evidence is absent.",
+    "Keep the action open pending independent verification."
+  ],
+  [
+    "Retail & e-commerce",
+    "Merchandising",
+    "Category analyst",
+    "review promotional margin",
+    "A discount stacks with an existing voucher.",
+    "Calculate the combined effect and flag below-floor products."
+  ],
+  [
+    "Retail & e-commerce",
+    "Store operations",
+    "Store support coordinator",
+    "plan a regional launch",
+    "Two stores cannot receive stock on launch day.",
+    "Separate confirmed stores and assign a recovery date to the rest."
+  ],
+  [
+    "Retail & e-commerce",
+    "Returns & refunds",
+    "Returns analyst",
+    "reconcile a split return",
+    "One item has already been credited.",
+    "Match each line to its original payment and prevent duplicate credits."
+  ],
+  [
+    "Consumer goods & food",
+    "Trade marketing",
+    "Trade analyst",
+    "validate a distributor rebate",
+    "The campaign changed pack sizes mid-month.",
+    "Normalise qualifying units and identify excluded invoices."
+  ],
+  [
+    "Consumer goods & food",
+    "Demand planning",
+    "Demand planner",
+    "refresh a product forecast",
+    "Retailer orders include launch stock.",
+    "Separate the one-off uplift from recurring demand."
+  ],
+  [
+    "Consumer goods & food",
+    "Packaging governance",
+    "Artwork coordinator",
+    "route a label revision",
+    "One market has yet to approve the copy.",
+    "Isolate that market and release no unapproved artwork."
+  ],
+  [
+    "Industrial manufacturing",
+    "Production planning",
+    "Production planner",
+    "revise the weekly line schedule",
+    "A shared machine loses a shift.",
+    "Respect capacity and show affected orders and owners."
+  ],
+  [
+    "Industrial manufacturing",
+    "Quality assurance",
+    "Quality engineer",
+    "prepare a defect containment log",
+    "One lot shares material with a rejected batch.",
+    "Trace related lots and retain release authority with quality."
+  ],
+  [
+    "Industrial manufacturing",
+    "Maintenance planning",
+    "Maintenance planner",
+    "schedule preventive service",
+    "The proposed slot overlaps a critical production run.",
+    "Identify feasible windows and secure both owners’ agreement."
+  ],
+  [
+    "Automotive & mobility",
+    "Warranty operations",
+    "Warranty analyst",
+    "check a repair claim",
+    "A replacement part has a superseding code.",
+    "Map the code history and flag an unresolved duplicate."
+  ],
+  [
+    "Automotive & mobility",
+    "Dealer operations",
+    "Dealer planner",
+    "allocate demo vehicles",
+    "The regional quota falls after requests arrive.",
+    "Reconcile allocations to quota and document deferred requests."
+  ],
+  [
+    "Automotive & mobility",
+    "Engineering change",
+    "Change coordinator",
+    "prepare a design change notice",
+    "The revision applies only after a serial-number boundary.",
+    "List affected configurations and preserve the preceding version."
+  ],
+  [
+    "Energy & utilities",
+    "Customer metering",
+    "Metering analyst",
+    "investigate a consumption spike",
+    "The meter was exchanged this month.",
+    "Split readings by meter and refer unverified adjustments."
+  ],
+  [
+    "Energy & utilities",
+    "Outage communications",
+    "Service coordinator",
+    "draft a restoration update",
+    "The field estimate is withdrawn.",
+    "Remove the stale promise and provide a next update time."
+  ],
+  [
+    "Energy & utilities",
+    "Asset planning",
+    "Asset planner",
+    "rank inspection backlog",
+    "Two work orders cover the same asset.",
+    "Link the overlap without dropping the mandatory inspection."
+  ],
+  [
+    "Telecom & connectivity",
+    "Service provisioning",
+    "Provisioning analyst",
+    "reconcile connection orders",
+    "A port request is still pending.",
+    "Separate installed and activated states and identify the next owner."
+  ],
+  [
+    "Telecom & connectivity",
+    "Network operations",
+    "Incident coordinator",
+    "consolidate service incidents",
+    "Three alarms share a common site.",
+    "Keep unique customer impact visible while grouping alarms."
+  ],
+  [
+    "Telecom & connectivity",
+    "Revenue assurance",
+    "Revenue analyst",
+    "review roaming charges",
+    "A tariff changed across time zones.",
+    "Apply the correct effective time and list disputed records."
+  ],
+  [
+    "Software & cloud",
+    "Product operations",
+    "Product analyst",
+    "prioritise a feature backlog",
+    "A large account request conflicts with accessibility commitments.",
+    "Explain the trade-off and record who can change the commitment."
+  ],
+  [
+    "Software & cloud",
+    "Release engineering",
+    "Release engineer",
+    "prepare a release decision",
+    "A critical regression appears after sign-off.",
+    "Reopen the approval gate and prepare rollback evidence."
+  ],
+  [
+    "Software & cloud",
+    "Customer success",
+    "Success manager",
+    "plan an account recovery",
+    "Usage is up but support escalations doubled.",
+    "Show both trends and agree a recovery owner with the customer team."
+  ],
+  [
+    "IT services & outsourcing",
+    "Service delivery",
+    "Service analyst",
+    "prepare a monthly SLA review",
+    "A reopened ticket was counted as a fresh resolution.",
+    "Rebuild the denominator and explain the variance."
+  ],
+  [
+    "IT services & outsourcing",
+    "Workforce scheduling",
+    "Workforce planner",
+    "cover the weekend queue",
+    "An experienced colleague withdraws.",
+    "Maintain skill coverage and surface unfilled slots."
+  ],
+  [
+    "IT services & outsourcing",
+    "Transition management",
+    "Transition analyst",
+    "review handover readiness",
+    "Shadowing is complete but reverse shadowing failed.",
+    "Retain ownership until the receiving team demonstrates proficiency."
+  ],
+  [
+    "Logistics & warehousing",
+    "Transport planning",
+    "Route planner",
+    "replan missed deliveries",
+    "One destination has a restricted receiving window.",
+    "Resequence stops within constraints and identify exceptions."
+  ],
+  [
+    "Logistics & warehousing",
+    "Inventory control",
+    "Inventory analyst",
+    "investigate a stock variance",
+    "Goods are in transit between two bins.",
+    "Reconcile physical and ledger states without double counting."
+  ],
+  [
+    "Logistics & warehousing",
+    "Freight billing",
+    "Freight auditor",
+    "validate carrier surcharges",
+    "A fuel supplement was billed twice.",
+    "Match the tariff period and flag the duplicate line."
+  ],
+  [
+    "Travel & hospitality",
+    "Reservations",
+    "Reservations specialist",
+    "rebook a disrupted itinerary",
+    "The replacement connection misses the final shuttle.",
+    "Surface the full journey impact before confirming a change."
+  ],
+  [
+    "Travel & hospitality",
+    "Hotel operations",
+    "Rooms coordinator",
+    "reconcile room assignments",
+    "Two adjoining rooms become unavailable.",
+    "Preserve accessibility requirements and confirm alternatives."
+  ],
+  [
+    "Travel & hospitality",
+    "Revenue management",
+    "Yield analyst",
+    "review occupancy forecasts",
+    "A large event changes dates.",
+    "Move the demand effect to the correct period and restate assumptions."
+  ],
+  [
+    "Media & advertising",
+    "Editorial operations",
+    "Copy editor",
+    "prepare a story for release",
+    "A primary source retracts a quote.",
+    "Flag every affected passage and hold publication for review."
+  ],
+  [
+    "Media & advertising",
+    "Campaign operations",
+    "Media planner",
+    "rebalance a campaign budget",
+    "Reported conversions include duplicate events.",
+    "Correct attribution before proposing a spend change."
+  ],
+  [
+    "Media & advertising",
+    "Rights management",
+    "Rights coordinator",
+    "verify asset usage",
+    "The licence excludes one distribution territory.",
+    "Flag restricted placements and leave them unpublished."
+  ],
+  [
+    "Education & training",
+    "Academic scheduling",
+    "Timetable planner",
+    "resolve timetable conflicts",
+    "A required seminar changes room capacity.",
+    "Protect mandatory attendance and list unresolved overlaps."
+  ],
+  [
+    "Education & training",
+    "Student services",
+    "Programme coordinator",
+    "reconcile enrolment exceptions",
+    "Two course codes refer to the same module.",
+    "Show unique credit counts and refer ambiguous cases."
+  ],
+  [
+    "Education & training",
+    "Learning design",
+    "Instructional designer",
+    "adapt a workshop for mixed proficiency",
+    "Half the participants have completed the basics.",
+    "Provide differentiated practice with one common competency check."
+  ],
+  [
+    "Public administration",
+    "Citizen services",
+    "Case officer",
+    "route a service request",
+    "The resident has an existing open case.",
+    "Link records and give one accountable contact without disclosing private data."
+  ],
+  [
+    "Public administration",
+    "Programme delivery",
+    "Programme analyst",
+    "publish a district progress summary",
+    "One district submitted revised figures.",
+    "Version the series and explain the impact on the total."
+  ],
+  [
+    "Public administration",
+    "Records administration",
+    "Records officer",
+    "prepare a public information pack",
+    "An appendix includes personal identifiers.",
+    "Withhold the affected appendix for authorised review."
+  ],
+  [
+    "Construction & infrastructure",
+    "Project controls",
+    "Planning engineer",
+    "refresh a milestone plan",
+    "A permit delay affects two dependent packages.",
+    "Show the critical path and distinguish float from delay."
+  ],
+  [
+    "Construction & infrastructure",
+    "Cost control",
+    "Quantity surveyor",
+    "review a progress claim",
+    "One item was paid in the previous certificate.",
+    "Bridge cumulative and incremental quantities and flag overlap."
+  ],
+  [
+    "Construction & infrastructure",
+    "Document control",
+    "Document controller",
+    "distribute a revised drawing",
+    "A contractor holds the obsolete revision.",
+    "Log withdrawal, request acknowledgement and preserve history."
+  ],
+  [
+    "Real estate & facilities",
+    "Lease administration",
+    "Lease analyst",
+    "prepare a renewal calendar",
+    "An addendum changes the notice period.",
+    "Use the signed version and flag the changed deadline for review."
+  ],
+  [
+    "Real estate & facilities",
+    "Facilities operations",
+    "Facilities coordinator",
+    "allocate maintenance tickets",
+    "A repair requires restricted access.",
+    "Sequence access approval before dispatch."
+  ],
+  [
+    "Real estate & facilities",
+    "Occupancy planning",
+    "Space planner",
+    "prepare a floor move",
+    "Two departments request the same seats.",
+    "Respect capacity and accessibility and escalate the unresolved trade-off."
+  ],
+  [
+    "Agriculture & food supply",
+    "Grower services",
+    "Field operations analyst",
+    "consolidate collection bookings",
+    "A collection centre closes early.",
+    "Reassign feasible loads and notify the centre lead of unplaced volume."
+  ],
+  [
+    "Agriculture & food supply",
+    "Traceability",
+    "Traceability analyst",
+    "trace a quality complaint",
+    "A batch was split across two packhouses.",
+    "Retain both branches and route the full list to quality."
+  ],
+  [
+    "Agriculture & food supply",
+    "Cold chain",
+    "Cold chain planner",
+    "review delivery exceptions",
+    "One temperature record is missing.",
+    "Distinguish missing evidence from an acceptable reading and hold for review."
+  ],
+  [
+    "Professional services",
+    "Engagement management",
+    "Engagement analyst",
+    "update a client workplan",
+    "A sponsor asks for an extra deliverable.",
+    "Show effort and deadline impact and obtain a scope decision."
+  ],
+  [
+    "Professional services",
+    "Knowledge services",
+    "Research associate",
+    "prepare a peer comparison",
+    "Sources use different fiscal years.",
+    "Normalise periods or explicitly mark non-comparable observations."
+  ],
+  [
+    "Professional services",
+    "Practice operations",
+    "Staffing coordinator",
+    "match specialists to proposals",
+    "Two teams reserve the same consultant.",
+    "Reconcile availability and obtain a single staffing decision."
+  ],
+  [
+    "Nonprofits & development",
+    "Grant management",
+    "Grants officer",
+    "prepare a funder utilisation report",
+    "One expense belongs to a restricted grant.",
+    "Allocate by restriction and refer unsupported spending."
+  ],
+  [
+    "Nonprofits & development",
+    "Field programmes",
+    "Field coordinator",
+    "consolidate outreach coverage",
+    "Two partners report the same households.",
+    "Show unique and uncertain counts separately."
+  ],
+  [
+    "Nonprofits & development",
+    "Donor engagement",
+    "Partnerships officer",
+    "draft an impact update",
+    "A participant withdraws permission for a story.",
+    "Remove identifying material and route the revised copy for review."
+  ],
+  [
+    "Digital platforms & marketplaces",
+    "Seller operations",
+    "Seller support analyst",
+    "review listing discrepancies",
+    "A catalogue update overwrites seller attributes.",
+    "Locate affected listings and retain original evidence."
+  ],
+  [
+    "Digital platforms & marketplaces",
+    "Marketplace quality",
+    "Quality analyst",
+    "sample disputed service ratings",
+    "A batch includes test accounts.",
+    "Exclude test records and explain the revised sample."
+  ],
+  [
+    "Digital platforms & marketplaces",
+    "Partner payments",
+    "Payout analyst",
+    "reconcile a payout statement",
+    "A withheld amount was released in the next cycle.",
+    "Bridge both statements and flag unresolved differences."
+  ],
+  [
+    "Shared",
+    "Finance & accounting",
+    "Financial accountant",
+    "close a reconciliation",
+    "An entry belongs to the next period.",
+    "Separate timing differences and retain evidence for sign-off."
+  ],
+  [
+    "Shared",
+    "Financial planning & analysis",
+    "FP&A analyst",
+    "explain a forecast miss",
+    "The approved plan uses a different exchange rate.",
+    "Bridge volume, mix and rate effects to the reported total."
+  ],
+  [
+    "Shared",
+    "Treasury",
+    "Treasury analyst",
+    "prepare a cash view",
+    "A receipt is forecast but unconfirmed.",
+    "Show available and contingent balances separately."
+  ],
+  [
+    "Shared",
+    "Human resources",
+    "HR business partner",
+    "prepare a staffing review",
+    "Two managers report the same vacancy.",
+    "Reconcile approved positions and restrict personal details."
+  ],
+  [
+    "Shared",
+    "Talent acquisition",
+    "Recruiting coordinator",
+    "reschedule an interview panel",
+    "One interviewer has a conflict of interest.",
+    "Arrange an eligible substitute and protect candidate privacy."
+  ],
+  [
+    "Shared",
+    "Learning & development",
+    "Learning partner",
+    "design a coaching plan",
+    "The employee disputes the example given.",
+    "Invite their account and agree on an observable practice goal."
+  ],
+  [
+    "Shared",
+    "Sales operations",
+    "Sales analyst",
+    "reconcile pipeline forecasts",
+    "A deal has two owners and two close dates.",
+    "Prevent double counting and ask for a confirmed owner and date."
+  ],
+  [
+    "Shared",
+    "Marketing & brand",
+    "Marketing manager",
+    "review a launch brief",
+    "The supporting customer example has expired approval.",
+    "Withdraw the claim and route a replacement for sign-off."
+  ],
+  [
+    "Shared",
+    "Customer support",
+    "Support specialist",
+    "resolve a service escalation",
+    "An earlier email promised a different service date.",
+    "Acknowledge the discrepancy and get an authorised commitment."
+  ],
+  [
+    "Shared",
+    "Business operations",
+    "Operations analyst",
+    "clear an exception queue",
+    "An urgent request arrives without evidence.",
+    "Prioritise impact without bypassing the evidence requirement."
+  ],
+  [
+    "Shared",
+    "Strategy & corporate development",
+    "Strategy analyst",
+    "compare growth options",
+    "The highest-growth case excludes transition cost.",
+    "Show the corrected economics and a decision threshold."
+  ],
+  [
+    "Shared",
+    "Portfolio & programme management",
+    "Portfolio analyst",
+    "prepare a steering review",
+    "A sponsor marks a delayed dependency green.",
+    "Reconcile status to milestones and state the decision required."
+  ],
+  [
+    "Shared",
+    "Product & design",
+    "Product designer",
+    "prioritise a usability change",
+    "One user group cannot complete the proposed flow.",
+    "Show affected users, alternatives and an acceptance test."
+  ],
+  [
+    "Shared",
+    "Engineering & IT",
+    "Systems analyst",
+    "prepare a system change",
+    "Another release uses the same service window.",
+    "Coordinate dependencies and retain a rollback owner."
+  ],
+  [
+    "Shared",
+    "Data & analytics",
+    "Data analyst",
+    "reconcile KPI dashboards",
+    "Two teams use different definitions of active users.",
+    "Show both denominators and seek agreement before publishing."
+  ],
+  [
+    "Shared",
+    "AI deployment & evaluation",
+    "AI deployment specialist",
+    "review an assistant pilot",
+    "The higher-scoring tool made an unauthorised change.",
+    "Separate quality from control failures and require review before expansion."
+  ],
+  [
+    "Shared",
+    "Legal & contracts",
+    "Contract analyst",
+    "review a commercial amendment",
+    "Two versions contain inconsistent renewal terms.",
+    "Show both clauses and refer interpretation to authorised counsel."
+  ],
+  [
+    "Shared",
+    "Risk & compliance",
+    "Risk analyst",
+    "prepare an exception register",
+    "A temporary waiver has expired.",
+    "Reopen the exception and identify the responsible approver."
+  ],
+  [
+    "Shared",
+    "Internal audit",
+    "Internal auditor",
+    "sample evidence of control operation",
+    "One reviewer approved their own work.",
+    "Record the independence exception and expand review if required."
+  ],
+  [
+    "Shared",
+    "Procurement",
+    "Sourcing analyst",
+    "compare supplier bids",
+    "A quote excludes implementation fees.",
+    "Normalise full costs and document missing assumptions."
+  ],
+  [
+    "Shared",
+    "Supply chain",
+    "Supply planner",
+    "allocate constrained inventory",
+    "An expedited order conflicts with a prior commitment.",
+    "Show the impact on both customers and obtain priority approval."
+  ],
+  [
+    "Shared",
+    "Communications",
+    "Communications partner",
+    "draft a leadership update",
+    "An early estimate circulated as a final number.",
+    "Correct the figure with attribution and plan a follow-up."
+  ],
+  [
+    "Shared",
+    "Administration & executive support",
+    "Executive assistant",
+    "prepare a decision meeting",
+    "A confidential appendix reaches a wider invite list.",
+    "Separate audiences and restrict the sensitive attachment."
+  ],
+  [
+    "Shared",
+    "Change management",
+    "Change partner",
+    "plan adoption of a new process",
+    "Pilot attendance is high but live usage is low.",
+    "Distinguish attendance from adoption and propose a measured follow-up."
+  ]
+]

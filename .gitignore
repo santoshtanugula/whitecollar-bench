@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pilot.json
+.env*
+private/
+*.csv

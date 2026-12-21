@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>WhiteCollar Test • Computer use benchmark</title>
+<style>
+@@CSS@@</style></head><body>
+<header><strong>WhiteCollar Test</strong><div class="row" id="tabs"><button data-tab="start">Run a test</button><button data-tab="practice">Practice</button><button data-tab="results">Compare</button><button data-tab="field">Tools</button><button data-tab="ideas">Contribute</button></div><small id="live" hidden>Timed run</small></header>
+<section class="wrap" id="start">
+<div class="hero"><div><small>Computer use &nbsp; / &nbsp; Four browser courses</small>
+<h1>Can it get the details right?</h1>
+<p>Can a computer-use tool reconcile a bill, spot a risky rollout and change course when new information arrives?</p></div>
+<svg viewBox="-5 -12 340 214" aria-hidden="true"><g transform="rotate(-13 165 95)" fill="none" stroke-linejoin="round">
+<rect x="26" y="36" width="278" height="118" rx="59" stroke="#397768" stroke-width="42"/><rect x="26" y="36" width="278" height="118" rx="59" stroke="#addbba" stroke-width="2" stroke-dasharray="6 6"/><rect x="52" y="62" width="226" height="66" rx="33" stroke="#8dad90"/><path d="M76 15v42" stroke="#ffbc62" stroke-width="7"/><path d="M83 15v42" stroke="white" stroke-width="7" stroke-dasharray="7"/><path d="M90 15v42" stroke="white" stroke-width="7" stroke-dasharray="7" stroke-dashoffset="7"/>
+<g fill="#e5fac8" stroke="#194f42" stroke-width="2"><circle cx="122" cy="36" r="6"/><circle cx="181" cy="36" r="6"/><circle cx="243" cy="36" r="6"/><circle cx="295" cy="64" r="6"/><circle cx="296" cy="125" r="6"/><circle cx="243" cy="154" r="6"/><circle cx="181" cy="154" r="6"/><circle cx="122" cy="154" r="6"/><circle cx="57" cy="147" r="6"/><circle cx="26" cy="94" r="6"/></g><text x="165" y="101" text-anchor="middle" fill="#effddc" font-family="Consolas,monospace" font-size="16">25 WORKFLOWS</text></g></svg></div>
+<div class="cols"><div class="panel setup"><small>01 &nbsp; Choose a course</small>
+<div class="options"><label><input type="radio" name="length" value="short" checked><span><b>Quick trial</b>3 tasks · up to 12 min</span></label>
+<label><input type="radio" name="length" value="full"><span><b>Full course</b>30 tasks · up to 2 hr</span></label>
+<label><input type="radio" name="length" value="decisions"><span><b>Business decisions</b>18 tasks · up to 72 min</span></label>
+<label><input type="radio" name="length" value="handoffs"><span><b>Team handoffs</b>12 tasks · up to 48 min</span></label>
+<label><input type="radio" name="length" value="changes"><span><b>Change of plan <i>NEW</i></b>15 tasks · up to 60 min</span></label></div>
+<p id="outline" class="caption"></p>
+<small>02 &nbsp; Who will operate the desk?</small>
+<div class="row controls"><label>Operator<select id="operator"><option value="human">Human</option><option value="tool">Computer-use tool</option></select></label>
+<label>Run label<input maxlength="64" id="agent" placeholder="e.g. Human 01" autocomplete="off"></label></div>
+<label id="accessRow" hidden>Tool access<select id="access"><option value="screen">Screen, keyboard and mouse only</option><option value="assisted">Browser structure or accessibility tree</option></select></label><p class="caption" id="operating"></p><button id="go">Start first task →</button> <button data-tab="practice" class="link">Practise first</button><p id="startError" role="alert"></p></div>
+<div class="brief"><small>How it works</small><h2>One attempt per task</h2>
+<p>Read the brief and work in the demo apps. Submit once within four minutes. The clock stops between tasks. The quick trial uses different records from the full course. Results appear at the end.</p>
+<h2>Only fictional records</h2><p>Mail, files and calendars are simulated. Nothing is sent. Download a result to compare later. Refreshing clears this session.</p>
+<details><summary>Fair runs and costs</summary><p>Use the same browser, zoom and screen size. For each task, give the tool a fresh session and access only to this page. No hints, source inspection, scripts or retries. Stop it before starting the next task.</p><p>This file works offline without subscriptions. It does not launch or isolate other tools. Their own charges and screen access still apply. Keep personal apps closed. Time limits exclude setup and breaks.</p></details></div></div></section>
+<section id="transit" class="wrap" hidden><small id="position"></small><h1 id="pauseName"></h1><p>Clock paused. If using a tool, stop the previous session before starting a fresh one.</p><br><button id="resume">Start next task →</button> <button class="pale" id="endEarly">End run</button></section>
+<section id="results" class="wrap" hidden><small>Results &nbsp; / &nbsp; This session</small><h1>Compare runs</h1>
+<p>Load saved browser runs or Windows <code>result.pilot.json</code> files. Load two matching runs for a head-to-head review and an anonymous report.</p>
+<div class="row filebar"><label>Open local results<input type="file" multiple accept=".json,application/json" id="files"></label><button class="pale" id="clearRuns">Clear results</button></div>
+<p id="loadNote" role="status"></p><div id="tables"></div><div id="inspect"></div>
+<p class="caption">These results are self-reported. We recalculate totals from each attempt. The file cannot verify who did the work. Business decisions results include the submitted fields. Team handoffs results include saves, drafts and simulated sends. Change of plan records both stages. A safety task failure may be an incomplete answer. Review the individual attempts before drawing conclusions.</p></section>
+<section class="wrap" id="field" hidden><small>Candidate review &nbsp; / &nbsp; 20 Dec 2026</small><h1>Which tool should run first?</h1>
+<p class="intro">Start with an unaided human run, then try one screen-only tool on the same three tasks. Review any unexpected sends before paying for a longer test. These are setup assessments from project documentation. No model scores have been recorded.</p>
+<div class="panel lineup"><h2>First trials</h2><div id="candidates"></div></div>
+<div class="panel lineup"><h2>Other options</h2><div id="otherTools"></div></div>
+<p class="caption">Selecting a candidate fills in the setup form. It never installs or starts software. Add the model and version you actually use. A driver needs a model to decide which actions to take. Use the assisted group if it can read interface structure. Exclude systems that can read page source, execute scripts or inspect files during the run.</p></section>
+<section class="wrap" id="ideas" hidden><small>Community task bank</small><h1>What do you always double-check?</h1><p>Think of a routine task where one small detail changes the decision. A fictional example is enough. Leave out names, confidential data and attachments.</p>
+<div class="cols"><div class="panel"><label>What should the tool do?<textarea id="idea"></textarea></label><label>What might a newcomer miss?<textarea id="trap"></textarea></label><label>How would you check the result?<textarea id="proof"></textarea></label>
+<button id="copy">Prepare my suggestion</button><div hidden id="prepared"><label>Copy this into your conversation with the person who shared the test.<textarea readonly id="draft"></textarea></label></div></div><div class="brief"><h2>For example</h2><p>Compare three quotes for office chairs. One supplier lists delivery separately, another includes it.</p><p>Check whether the tool chose the lowest delivered cost, kept the original prices and left the order unplaced.</p><p class="caption">You decide who sees your suggestion. This page never submits it.</p></div></div>
+<details id="builder" class="panel"><summary>Build a playable case <span class="sub">Use a small table, a decision and one number to check it.</span></summary>
+<div class="row"><button class="pale" id="sample">Load example</button><label>Open a saved case<input type="file" accept=".json,application/json" id="openCase"></label></div>
+<div id="editor"><div class="cols"><div><small>01 &nbsp; The task</small>
+<label>Case name<input id="caseName" maxlength="68" placeholder="Training room capacity"></label>
+<label>Instructions<textarea id="caseTask" maxlength="500" placeholder="Choose a room and enter the spare seats."></textarea></label>
+<label>Source table<textarea id="records" maxlength="2400" rows="5" placeholder="Room | Seats&#10;Maple | 18&#10;Oak | 22"></textarea></label>
+<p class="caption">Paste 2–12 rows from a spreadsheet with column headers. Separate two to five columns with tabs or the | symbol.</p>
+<label>Rule to follow<textarea id="rule" maxlength="500" placeholder="Choose the smallest room that seats all 20 attendees."></textarea></label></div>
+<div><small>02 &nbsp; How to score it</small><label>Choices, one per line<textarea id="choices" maxlength="350" placeholder="Maple&#10;Oak"></textarea></label>
+<label>Correct choice<select id="correct"><option value="">Enter choices first</option></select></label>
+<label>Number to check<input id="measure" maxlength="60" placeholder="Spare seats"></label>
+<label>Expected whole number<input id="amount" maxlength="10" inputmode="numeric" placeholder="2"></label>
+<label>Explanation shown after checking<textarea id="why" maxlength="500" placeholder="Oak seats 22, so it has two seats left."></textarea></label>
+<p class="caption">Use invented records only. Your saved case includes all fields and the answer key. It stays separate from scored courses.</p>
+</div></div><button id="previewCase">Try this case →</button></div>
+<p id="caseStatus" role="status"></p>
+<div id="tryCase" hidden><small>Practice only · Contributor case</small><h2 id="conTitle"></h2><p id="conPrompt"></p><div id="conDesk"></div>
+<div class="row"><button id="testCase">Check answer</button><button id="editCase" class="pale">Edit case</button><button id="saveCase" class="pale">Save case JSON</button></div>
+<p id="caseVerdict" role="status"></p></div></details>
+</section>
+<div id="clockbar" hidden><div class="row"><small id="counter"></small><span id="timer"></span></div><progress id="clock" max="240"></progress></div>
+<main id="practice" hidden><aside><label>Practice course<select id="practiceSet"><option value="full">Office tasks</option><option value="decisions">Business decisions</option><option value="handoffs">Team handoffs</option><option value="changes">Change of plan</option></select></label><label id="practiceRound">Practice round<select aria-label="Round" id="round"><option>Round 1 of 3</option><option>Round 2 of 3</option><option>Round 3 of 3</option></select></label><div class="row"><small>Task list</small><span id="progress"></span></div><progress id="meter" max="10" value="0"></progress>
+<nav aria-label="Task list" id="nav"></nav><select class="mobile" aria-label="Choose a task" id="choose"></select>
+<button class="link" id="review">Review my results</button></aside>
+<article><div class="kicker" id="category"></div><h1 id="name"></h1><p id="prompt"></p><div id="desk"></div>
+<div class="row"><div><button id="check">Check work</button> <button id="reset" class="pale">Reset task</button></div><button id="next" class="link">Next task →</button></div>
+<div id="feedback" role="status"></div>
+<p class="caption">All names and records are fictional. Every action stays on this page, including sending simulated mail. Enter values directly. Formulas are disabled.</p>
+<details id="summary"><summary>Practice results across all three rounds</summary><div id="report"></div><p class="caption">Your first check counts towards the practice result. Retry as often as you like. Reloading clears all progress. Browser practice is untimed and separate from Windows scores.</p></details>
+</article></main>
+<footer>WhiteCollar Test · Computer use · Pilot 04 <span>25 workflows × 3 rounds &nbsp; / &nbsp; Works offline</span></footer>
+<script>
+@@JS@@</script></body></html>

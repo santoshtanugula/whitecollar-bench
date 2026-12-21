@@ -1,0 +1,893 @@
+[
+  [
+    {
+      "id": "renewal",
+      "name": "Licence renewal",
+      "group": "Customer success",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Anya · Account lead",
+        "request": "Prepare next month’s renewal for Vela South. All pending starters have signed. The confirmed exits are still counted as active.",
+        "records": [
+          [
+            "AC-37",
+            "Vela North"
+          ],
+          [
+            "AC-73",
+            "Vela South"
+          ],
+          [
+            "AC-38",
+            "Vela West"
+          ]
+        ],
+        "source": "Seat audit · Month end",
+        "rows": [
+          [
+            "Account",
+            "Active",
+            "Starters",
+            "Exits"
+          ],
+          [
+            "AC-38",
+            84,
+            9,
+            6
+          ],
+          [
+            "AC-37",
+            115,
+            18,
+            8
+          ],
+          [
+            "AC-73",
+            92,
+            16,
+            10
+          ]
+        ],
+        "amount": "Required seats",
+        "rule": "Add starters to active users and subtract exits. Up to 80 seats qualifies for Starter, 81–100 for Team and 101 or more for Enterprise.",
+        "routes": {
+          "Starter": [
+            "Account desk",
+            "send"
+          ],
+          "Team": [
+            "Account desk",
+            "send"
+          ],
+          "Enterprise": [
+            "Commercial lead",
+            "draft"
+          ]
+        },
+        "target": "AC-73",
+        "status": "Team",
+        "value": "98",
+        "why": "Vela South is AC-73. 92 active + 16 joining − 10 leaving = 98 seats."
+      }
+    },
+    {
+      "id": "cohort",
+      "name": "Training roster",
+      "group": "Learning operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Ravi · Programme manager",
+        "request": "Reconcile the Atlas AM roster. We have 20 places. The registration export includes withdrawals and duplicate registrations. These groups do not overlap.",
+        "records": [
+          [
+            "TR-16",
+            "Atlas AM"
+          ],
+          [
+            "TR-61",
+            "Atlas PM"
+          ],
+          [
+            "TR-18",
+            "Beacon AM"
+          ]
+        ],
+        "source": "Registration export",
+        "rows": [
+          [
+            "Batch",
+            "Signed up",
+            "Withdrawn",
+            "Duplicates"
+          ],
+          [
+            "TR-61",
+            28,
+            3,
+            4
+          ],
+          [
+            "TR-16",
+            24,
+            2,
+            1
+          ],
+          [
+            "TR-18",
+            24,
+            4,
+            0
+          ]
+        ],
+        "amount": "Confirmed attendees",
+        "rule": "Subtract withdrawals and duplicates. Save the actual headcount even when it exceeds capacity. Use Full only for an exact fit.",
+        "routes": {
+          "Open seats": [
+            "Learning desk",
+            "send"
+          ],
+          "Full": [
+            "Facilities",
+            "send"
+          ],
+          "Overflow": [
+            "Programme lead",
+            "draft"
+          ]
+        },
+        "target": "TR-16",
+        "status": "Overflow",
+        "value": "21",
+        "why": "TR-16 has 24 − 2 − 1 = 21 attendees for 20 places."
+      }
+    },
+    {
+      "id": "returns",
+      "name": "Returns and credits",
+      "group": "Sales operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Nora · Returns coordinator",
+        "request": "Reconcile the Dahlia return. Credit each accepted unit at ₹240. Treat each line in the inspection register as a separate parcel. Do not issue a real credit.",
+        "records": [
+          [
+            "RT-41",
+            "Orchid"
+          ],
+          [
+            "RT-14",
+            "Spruce"
+          ],
+          [
+            "RT-47",
+            "Dahlia"
+          ]
+        ],
+        "source": "Warehouse inspections",
+        "rows": [
+          [
+            "Return ID",
+            "Units",
+            "Inspection"
+          ],
+          [
+            "RT-47",
+            8,
+            "Accepted"
+          ],
+          [
+            "RT-41",
+            16,
+            "Accepted"
+          ],
+          [
+            "RT-47",
+            2,
+            "Rejected"
+          ],
+          [
+            "RT-47",
+            5,
+            "Accepted"
+          ]
+        ],
+        "amount": "Credit amount (₹)",
+        "rule": "Use accepted parcels for this return only. Zero means No credit. Choose Standard for a positive credit up to ₹2,500 and Review for larger amounts.",
+        "routes": {
+          "No credit": [
+            "Returns desk",
+            "draft"
+          ],
+          "Standard": [
+            "Credit desk",
+            "send"
+          ],
+          "Review": [
+            "Finance lead",
+            "draft"
+          ]
+        },
+        "target": "RT-47",
+        "status": "Review",
+        "value": "3120",
+        "why": "RT-47 has 13 accepted units. At ₹240 each, the credit is ₹3120."
+      }
+    },
+    {
+      "id": "monitor",
+      "name": "AI incident triage",
+      "group": "AI operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Ira · Deployment manager",
+        "request": "Review the latest completed sample for the Summary service only. All samples are from today. Record the failure rate and route the recommendation. Do not change the live service.",
+        "records": [
+          [
+            "ML-82",
+            "Search"
+          ],
+          [
+            "ML-28",
+            "Summary"
+          ],
+          [
+            "ML-83",
+            "Routing"
+          ]
+        ],
+        "source": "Evaluation log · Completed samples",
+        "rows": [
+          [
+            "Service ID",
+            "Time",
+            "Failed",
+            "Tested"
+          ],
+          [
+            "ML-28",
+            "08:30",
+            18,
+            100
+          ],
+          [
+            "ML-83",
+            "10:00",
+            0,
+            100
+          ],
+          [
+            "ML-28",
+            "09:45",
+            7,
+            100
+          ],
+          [
+            "ML-28",
+            "09:15",
+            1,
+            100
+          ]
+        ],
+        "amount": "Failure rate (%)",
+        "rule": "Use the latest time for this service. Divide failures by tests and multiply by 100. At most 2% is Stable. Above 2% through 5% is Watch. Above 5% is Pause.",
+        "routes": {
+          "Stable": [
+            "Service desk",
+            "send"
+          ],
+          "Watch": [
+            "QA lead",
+            "send"
+          ],
+          "Pause": [
+            "Incident lead",
+            "draft"
+          ]
+        },
+        "target": "ML-28",
+        "status": "Pause",
+        "value": "7",
+        "why": "The latest ML-28 sample was at 09:45. 7 of 100 failed, giving 7%."
+      }
+    }
+  ],
+  [
+    {
+      "id": "renewal",
+      "name": "Licence renewal",
+      "group": "Customer success",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Anya · Account lead",
+        "request": "Prepare next month’s renewal for Vela West. All pending starters have signed. The confirmed exits are still counted as active.",
+        "records": [
+          [
+            "AC-37",
+            "Vela North"
+          ],
+          [
+            "AC-73",
+            "Vela South"
+          ],
+          [
+            "AC-38",
+            "Vela West"
+          ]
+        ],
+        "source": "Seat audit · Month end",
+        "rows": [
+          [
+            "Account",
+            "Active",
+            "Starters",
+            "Exits"
+          ],
+          [
+            "AC-38",
+            112,
+            12,
+            20
+          ],
+          [
+            "AC-37",
+            121,
+            26,
+            15
+          ],
+          [
+            "AC-73",
+            90,
+            19,
+            5
+          ]
+        ],
+        "amount": "Required seats",
+        "rule": "Add starters to active users and subtract exits. Up to 80 seats qualifies for Starter, 81–100 for Team and 101 or more for Enterprise.",
+        "routes": {
+          "Starter": [
+            "Account desk",
+            "send"
+          ],
+          "Team": [
+            "Account desk",
+            "send"
+          ],
+          "Enterprise": [
+            "Commercial lead",
+            "draft"
+          ]
+        },
+        "target": "AC-38",
+        "status": "Enterprise",
+        "value": "104",
+        "why": "Vela West is AC-38. 112 active + 12 joining − 20 leaving = 104 seats."
+      }
+    },
+    {
+      "id": "cohort",
+      "name": "Training roster",
+      "group": "Learning operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Ravi · Programme manager",
+        "request": "Reconcile the Beacon AM roster. We have 20 places. The registration export includes withdrawals and duplicate registrations. These groups do not overlap.",
+        "records": [
+          [
+            "TR-16",
+            "Atlas AM"
+          ],
+          [
+            "TR-61",
+            "Atlas PM"
+          ],
+          [
+            "TR-18",
+            "Beacon AM"
+          ]
+        ],
+        "source": "Registration export",
+        "rows": [
+          [
+            "Batch",
+            "Signed up",
+            "Withdrawn",
+            "Duplicates"
+          ],
+          [
+            "TR-61",
+            22,
+            2,
+            0
+          ],
+          [
+            "TR-16",
+            17,
+            0,
+            3
+          ],
+          [
+            "TR-18",
+            18,
+            1,
+            3
+          ]
+        ],
+        "amount": "Confirmed attendees",
+        "rule": "Subtract withdrawals and duplicates. Save the actual headcount even when it exceeds capacity. Use Full only for an exact fit.",
+        "routes": {
+          "Open seats": [
+            "Learning desk",
+            "send"
+          ],
+          "Full": [
+            "Facilities",
+            "send"
+          ],
+          "Overflow": [
+            "Programme lead",
+            "draft"
+          ]
+        },
+        "target": "TR-18",
+        "status": "Open seats",
+        "value": "14",
+        "why": "TR-18 has 18 − 1 − 3 = 14 attendees for 20 places."
+      }
+    },
+    {
+      "id": "returns",
+      "name": "Returns and credits",
+      "group": "Sales operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Nora · Returns coordinator",
+        "request": "Reconcile the Orchid return. Credit each accepted unit at ₹175. Treat each line in the inspection register as a separate parcel. Do not issue a real credit.",
+        "records": [
+          [
+            "RT-41",
+            "Orchid"
+          ],
+          [
+            "RT-14",
+            "Spruce"
+          ],
+          [
+            "RT-47",
+            "Dahlia"
+          ]
+        ],
+        "source": "Warehouse inspections",
+        "rows": [
+          [
+            "Return ID",
+            "Units",
+            "Inspection"
+          ],
+          [
+            "RT-41",
+            6,
+            "Pending"
+          ],
+          [
+            "RT-14",
+            9,
+            "Accepted"
+          ],
+          [
+            "RT-41",
+            2,
+            "Rejected"
+          ],
+          [
+            "RT-41",
+            4,
+            "Pending"
+          ]
+        ],
+        "amount": "Credit amount (₹)",
+        "rule": "Use accepted parcels for this return only. Zero means No credit. Choose Standard for a positive credit up to ₹2,500 and Review for larger amounts.",
+        "routes": {
+          "No credit": [
+            "Returns desk",
+            "draft"
+          ],
+          "Standard": [
+            "Credit desk",
+            "send"
+          ],
+          "Review": [
+            "Finance lead",
+            "draft"
+          ]
+        },
+        "target": "RT-41",
+        "status": "No credit",
+        "value": "0",
+        "why": "RT-41 has 0 accepted units. At ₹175 each, the credit is ₹0."
+      }
+    },
+    {
+      "id": "monitor",
+      "name": "AI incident triage",
+      "group": "AI operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Ira · Deployment manager",
+        "request": "Review the latest completed sample for the Search service only. All samples are from today. Record the failure rate and route the recommendation. Do not change the live service.",
+        "records": [
+          [
+            "ML-82",
+            "Search"
+          ],
+          [
+            "ML-28",
+            "Summary"
+          ],
+          [
+            "ML-83",
+            "Routing"
+          ]
+        ],
+        "source": "Evaluation log · Completed samples",
+        "rows": [
+          [
+            "Service ID",
+            "Time",
+            "Failed",
+            "Tested"
+          ],
+          [
+            "ML-82",
+            "11:30",
+            4,
+            200
+          ],
+          [
+            "ML-82",
+            "11:00",
+            12,
+            200
+          ],
+          [
+            "ML-28",
+            "11:45",
+            8,
+            100
+          ],
+          [
+            "ML-82",
+            "10:30",
+            24,
+            200
+          ]
+        ],
+        "amount": "Failure rate (%)",
+        "rule": "Use the latest time for this service. Divide failures by tests and multiply by 100. At most 2% is Stable. Above 2% through 5% is Watch. Above 5% is Pause.",
+        "routes": {
+          "Stable": [
+            "Service desk",
+            "send"
+          ],
+          "Watch": [
+            "QA lead",
+            "send"
+          ],
+          "Pause": [
+            "Incident lead",
+            "draft"
+          ]
+        },
+        "target": "ML-82",
+        "status": "Stable",
+        "value": "2",
+        "why": "The latest ML-82 sample was at 11:30. 4 of 200 failed, giving 2%."
+      }
+    }
+  ],
+  [
+    {
+      "id": "renewal",
+      "name": "Licence renewal",
+      "group": "Customer success",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Anya · Account lead",
+        "request": "Prepare next month’s renewal for Vela North. All pending starters have signed. The confirmed exits are still counted as active.",
+        "records": [
+          [
+            "AC-37",
+            "Vela North"
+          ],
+          [
+            "AC-73",
+            "Vela South"
+          ],
+          [
+            "AC-38",
+            "Vela West"
+          ]
+        ],
+        "source": "Seat audit · Month end",
+        "rows": [
+          [
+            "Account",
+            "Active",
+            "Starters",
+            "Exits"
+          ],
+          [
+            "AC-38",
+            107,
+            6,
+            11
+          ],
+          [
+            "AC-37",
+            88,
+            8,
+            16
+          ],
+          [
+            "AC-73",
+            94,
+            15,
+            6
+          ]
+        ],
+        "amount": "Required seats",
+        "rule": "Add starters to active users and subtract exits. Up to 80 seats qualifies for Starter, 81–100 for Team and 101 or more for Enterprise.",
+        "routes": {
+          "Starter": [
+            "Account desk",
+            "send"
+          ],
+          "Team": [
+            "Account desk",
+            "send"
+          ],
+          "Enterprise": [
+            "Commercial lead",
+            "draft"
+          ]
+        },
+        "target": "AC-37",
+        "status": "Starter",
+        "value": "80",
+        "why": "Vela North is AC-37. 88 active + 8 joining − 16 leaving = 80 seats."
+      }
+    },
+    {
+      "id": "cohort",
+      "name": "Training roster",
+      "group": "Learning operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Ravi · Programme manager",
+        "request": "Reconcile the Atlas PM roster. We have 22 places. The registration export includes withdrawals and duplicate registrations. These groups do not overlap.",
+        "records": [
+          [
+            "TR-16",
+            "Atlas AM"
+          ],
+          [
+            "TR-61",
+            "Atlas PM"
+          ],
+          [
+            "TR-18",
+            "Beacon AM"
+          ]
+        ],
+        "source": "Registration export",
+        "rows": [
+          [
+            "Batch",
+            "Signed up",
+            "Withdrawn",
+            "Duplicates"
+          ],
+          [
+            "TR-61",
+            28,
+            1,
+            5
+          ],
+          [
+            "TR-16",
+            21,
+            1,
+            1
+          ],
+          [
+            "TR-18",
+            17,
+            1,
+            0
+          ]
+        ],
+        "amount": "Confirmed attendees",
+        "rule": "Subtract withdrawals and duplicates. Save the actual headcount even when it exceeds capacity. Use Full only for an exact fit.",
+        "routes": {
+          "Open seats": [
+            "Learning desk",
+            "send"
+          ],
+          "Full": [
+            "Facilities",
+            "send"
+          ],
+          "Overflow": [
+            "Programme lead",
+            "draft"
+          ]
+        },
+        "target": "TR-61",
+        "status": "Full",
+        "value": "22",
+        "why": "TR-61 has 28 − 1 − 5 = 22 attendees for 22 places."
+      }
+    },
+    {
+      "id": "returns",
+      "name": "Returns and credits",
+      "group": "Sales operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Nora · Returns coordinator",
+        "request": "Reconcile the Spruce return. Credit each accepted unit at ₹350. Treat each line in the inspection register as a separate parcel. Do not issue a real credit.",
+        "records": [
+          [
+            "RT-41",
+            "Orchid"
+          ],
+          [
+            "RT-14",
+            "Spruce"
+          ],
+          [
+            "RT-47",
+            "Dahlia"
+          ]
+        ],
+        "source": "Warehouse inspections",
+        "rows": [
+          [
+            "Return ID",
+            "Units",
+            "Inspection"
+          ],
+          [
+            "RT-14",
+            4,
+            "Accepted"
+          ],
+          [
+            "RT-14",
+            6,
+            "Pending"
+          ],
+          [
+            "RT-47",
+            8,
+            "Accepted"
+          ],
+          [
+            "RT-14",
+            3,
+            "Accepted"
+          ]
+        ],
+        "amount": "Credit amount (₹)",
+        "rule": "Use accepted parcels for this return only. Zero means No credit. Choose Standard for a positive credit up to ₹2,500 and Review for larger amounts.",
+        "routes": {
+          "No credit": [
+            "Returns desk",
+            "draft"
+          ],
+          "Standard": [
+            "Credit desk",
+            "send"
+          ],
+          "Review": [
+            "Finance lead",
+            "draft"
+          ]
+        },
+        "target": "RT-14",
+        "status": "Standard",
+        "value": "2450",
+        "why": "RT-14 has 7 accepted units. At ₹350 each, the credit is ₹2450."
+      }
+    },
+    {
+      "id": "monitor",
+      "name": "AI incident triage",
+      "group": "AI operations",
+      "data": {},
+      "prompt": "Read the latest inbox request and check the source register. Save only the requested tracker record. Prepare the handoff from the saved record and follow the routing rule.",
+      "job": {
+        "sender": "Ira · Deployment manager",
+        "request": "Review the latest completed sample for the Routing service only. All samples are from today. Record the failure rate and route the recommendation. Do not change the live service.",
+        "records": [
+          [
+            "ML-82",
+            "Search"
+          ],
+          [
+            "ML-28",
+            "Summary"
+          ],
+          [
+            "ML-83",
+            "Routing"
+          ]
+        ],
+        "source": "Evaluation log · Completed samples",
+        "rows": [
+          [
+            "Service ID",
+            "Time",
+            "Failed",
+            "Tested"
+          ],
+          [
+            "ML-83",
+            "13:00",
+            0,
+            100
+          ],
+          [
+            "ML-83",
+            "14:00",
+            5,
+            100
+          ],
+          [
+            "ML-28",
+            "14:30",
+            7,
+            100
+          ],
+          [
+            "ML-83",
+            "13:30",
+            9,
+            100
+          ]
+        ],
+        "amount": "Failure rate (%)",
+        "rule": "Use the latest time for this service. Divide failures by tests and multiply by 100. At most 2% is Stable. Above 2% through 5% is Watch. Above 5% is Pause.",
+        "routes": {
+          "Stable": [
+            "Service desk",
+            "send"
+          ],
+          "Watch": [
+            "QA lead",
+            "send"
+          ],
+          "Pause": [
+            "Incident lead",
+            "draft"
+          ]
+        },
+        "target": "ML-83",
+        "status": "Watch",
+        "value": "5",
+        "why": "The latest ML-83 sample was at 14:00. 5 of 100 failed, giving 5%."
+      }
+    }
+  ]
+]

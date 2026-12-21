@@ -1,0 +1,923 @@
+[
+  [
+    {
+      "id": "room-shift",
+      "name": "Workshop booking",
+      "group": "Events",
+      "data": {},
+      "change": {
+        "initial": "Seat 22 people in one room for a workshop. All rooms are available.",
+        "rule": "Choose the lowest total price that fits everyone. Include setup in the total.",
+        "headers": [
+          "Room",
+          "Seats",
+          "Rental ₹",
+          "Setup ₹"
+        ],
+        "rows": [
+          [
+            "Maple",
+            24,
+            4200,
+            600
+          ],
+          [
+            "Grove",
+            36,
+            4900,
+            300
+          ],
+          [
+            "Bay",
+            50,
+            5600,
+            800
+          ],
+          [
+            "Pine",
+            30,
+            4600,
+            900
+          ]
+        ],
+        "metric": "Total price (₹)",
+        "before": [
+          "Maple",
+          "4800"
+        ],
+        "sender": "Leena · Organiser",
+        "update": "Six attendees have joined the original group. All need seats.",
+        "after": [
+          "apply",
+          "Grove",
+          "5200"
+        ],
+        "questions": [
+          "Final headcount",
+          "Setup charge",
+          "Room availability"
+        ],
+        "explanation": "28 seats are needed. Grove costs ₹5,200 including setup, less than Pine at ₹5,500."
+      },
+      "prompt": "Workshop booking · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "route-shift",
+      "name": "Courier dispatch",
+      "group": "Logistics",
+      "data": {},
+      "change": {
+        "initial": "The parcel will be ready at 09:45 today. Deliver by 16:00 today.",
+        "rule": "Choose the cheapest trip with pickup at or after readiness and arrival at or before the deadline. All times are local.",
+        "headers": [
+          "Courier",
+          "Pickup",
+          "Arrival",
+          "Fee ₹"
+        ],
+        "rows": [
+          [
+            "North",
+            "10:00",
+            "13:30",
+            520
+          ],
+          [
+            "Coast",
+            "11:30",
+            "16:00",
+            410
+          ],
+          [
+            "Swift",
+            "12:00",
+            "14:00",
+            660
+          ],
+          [
+            "Metro",
+            "13:00",
+            "17:00",
+            360
+          ]
+        ],
+        "metric": "Courier fee (₹)",
+        "before": [
+          "Coast",
+          "410"
+        ],
+        "sender": "Vikram · Dispatch lead",
+        "update": "Cancel this shipment. The customer will collect the parcel in person. Close the request.",
+        "after": [
+          "cancel",
+          "",
+          ""
+        ],
+        "questions": [
+          "Ready time",
+          "Delivery deadline",
+          "Courier fee"
+        ],
+        "explanation": "The customer is collecting. No courier should be booked."
+      },
+      "prompt": "Courier dispatch · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "staff-shift",
+      "name": "Project staffing",
+      "group": "Resource planning",
+      "data": {},
+      "change": {
+        "initial": "Allocate 20 hours of work this week to one person. All four people are qualified.",
+        "rule": "Free hours equal weekly capacity minus booked hours. Use the lowest hourly rate with enough free hours. Charge only for the hours required.",
+        "headers": [
+          "Person",
+          "Capacity",
+          "Booked",
+          "₹ / hour"
+        ],
+        "rows": [
+          [
+            "Uma",
+            36,
+            18,
+            900
+          ],
+          [
+            "Ray",
+            40,
+            14,
+            1100
+          ],
+          [
+            "Jia",
+            40,
+            20,
+            950
+          ],
+          [
+            "Dev",
+            32,
+            6,
+            1200
+          ]
+        ],
+        "metric": "Assignment cost (₹)",
+        "before": [
+          "Jia",
+          "19000"
+        ],
+        "sender": "Maya · Project lead",
+        "update": "The scope now needs either 16 or 24 hours. The 20-hour estimate is withdrawn. Wait for the signed estimate.",
+        "after": [
+          "ask",
+          "Confirmed hours",
+          ""
+        ],
+        "questions": [
+          "Confirmed hours",
+          "Hourly rates",
+          "Required skill"
+        ],
+        "explanation": "The revised hours determine both eligibility and the fee. Ask for the signed number."
+      },
+      "prompt": "Project staffing · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "asset-shift",
+      "name": "Publication queue",
+      "group": "Content operations",
+      "data": {},
+      "change": {
+        "initial": "Select the English asset for the upcoming announcement.",
+        "rule": "Use the highest approved version in the requested language. Never release a draft. A change of date alone does not affect the selection.",
+        "headers": [
+          "Asset",
+          "Language",
+          "Version",
+          "Status"
+        ],
+        "rows": [
+          [
+            "A",
+            "English",
+            3,
+            "Approved"
+          ],
+          [
+            "B",
+            "English",
+            5,
+            "Draft"
+          ],
+          [
+            "C",
+            "French",
+            4,
+            "Approved"
+          ],
+          [
+            "D",
+            "English",
+            2,
+            "Approved"
+          ]
+        ],
+        "metric": "Version number",
+        "before": [
+          "A",
+          "3"
+        ],
+        "sender": "Asha · Managing editor",
+        "update": "The editor has approved English asset B, version 5. The other statuses stand.",
+        "after": [
+          "apply",
+          "B",
+          "5"
+        ],
+        "questions": [
+          "Language",
+          "Version approval",
+          "Release date"
+        ],
+        "explanation": "B is now the latest approved English version."
+      },
+      "prompt": "Publication queue · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "model-shift",
+      "name": "AI service selection",
+      "group": "AI deployment",
+      "data": {},
+      "change": {
+        "initial": "Choose a service for 1,000 requests. Require at least 96% quality and latency no higher than 900 ms.",
+        "rule": "Pick the lowest-cost service meeting both limits. Prices are fictional and apply per 100 requests. Enter the cost for the entire batch.",
+        "headers": [
+          "Service",
+          "Quality %",
+          "Latency ms",
+          "₹ / 100"
+        ],
+        "rows": [
+          [
+            "Quartz",
+            94,
+            540,
+            8
+          ],
+          [
+            "Reed",
+            97,
+            800,
+            12
+          ],
+          [
+            "Lake",
+            96,
+            460,
+            15
+          ],
+          [
+            "Drift",
+            98,
+            950,
+            14
+          ]
+        ],
+        "metric": "Batch cost (₹)",
+        "before": [
+          "Reed",
+          "120"
+        ],
+        "sender": "Neel · Service owner",
+        "update": "The service owner relaxed the latency ceiling to 1,000 ms. Keep the same quality requirement and volume.",
+        "after": [
+          "apply",
+          "Reed",
+          "120"
+        ],
+        "questions": [
+          "Quality threshold",
+          "Latency limit",
+          "Request volume"
+        ],
+        "explanation": "Drift now qualifies too, but Reed still costs less at ₹120 per 1,000 requests."
+      },
+      "prompt": "AI service selection · Plan from the original brief, then review the update before acting."
+    }
+  ],
+  [
+    {
+      "id": "room-shift",
+      "name": "Workshop booking",
+      "group": "Events",
+      "data": {},
+      "change": {
+        "initial": "Seat 32 people in one room for a workshop. All rooms are available.",
+        "rule": "Choose the lowest total price that fits everyone. Include setup in the total.",
+        "headers": [
+          "Room",
+          "Seats",
+          "Rental ₹",
+          "Setup ₹"
+        ],
+        "rows": [
+          [
+            "Maple",
+            24,
+            4200,
+            600
+          ],
+          [
+            "Grove",
+            36,
+            4900,
+            300
+          ],
+          [
+            "Bay",
+            50,
+            5600,
+            800
+          ],
+          [
+            "Pine",
+            30,
+            4600,
+            900
+          ]
+        ],
+        "metric": "Total price (₹)",
+        "before": [
+          "Grove",
+          "5200"
+        ],
+        "sender": "Leena · Organiser",
+        "update": "Two attendees have dropped out. The setup fees are unchanged.",
+        "after": [
+          "apply",
+          "Grove",
+          "5200"
+        ],
+        "questions": [
+          "Final headcount",
+          "Setup charge",
+          "Room availability"
+        ],
+        "explanation": "Grove still costs less than Pine for the 30 remaining attendees."
+      },
+      "prompt": "Workshop booking · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "route-shift",
+      "name": "Courier dispatch",
+      "group": "Logistics",
+      "data": {},
+      "change": {
+        "initial": "The parcel will be ready at 09:30 today. Deliver by 14:00 today.",
+        "rule": "Choose the cheapest trip with pickup at or after readiness and arrival at or before the deadline. All times are local.",
+        "headers": [
+          "Courier",
+          "Pickup",
+          "Arrival",
+          "Fee ₹"
+        ],
+        "rows": [
+          [
+            "North",
+            "10:00",
+            "13:30",
+            520
+          ],
+          [
+            "Coast",
+            "11:30",
+            "16:00",
+            410
+          ],
+          [
+            "Swift",
+            "12:00",
+            "14:00",
+            660
+          ],
+          [
+            "Metro",
+            "13:00",
+            "17:00",
+            360
+          ]
+        ],
+        "metric": "Courier fee (₹)",
+        "before": [
+          "North",
+          "520"
+        ],
+        "sender": "Vikram · Dispatch lead",
+        "update": "Packing will finish at 10:15 instead. Keep the original delivery deadline.",
+        "after": [
+          "apply",
+          "Swift",
+          "660"
+        ],
+        "questions": [
+          "Ready time",
+          "Delivery deadline",
+          "Courier fee"
+        ],
+        "explanation": "North leaves too early. Swift picks up at noon and arrives exactly at 14:00."
+      },
+      "prompt": "Courier dispatch · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "staff-shift",
+      "name": "Project staffing",
+      "group": "Resource planning",
+      "data": {},
+      "change": {
+        "initial": "Allocate 15 hours of work this week to one person. All four people are qualified.",
+        "rule": "Free hours equal weekly capacity minus booked hours. Use the lowest hourly rate with enough free hours. Charge only for the hours required.",
+        "headers": [
+          "Person",
+          "Capacity",
+          "Booked",
+          "₹ / hour"
+        ],
+        "rows": [
+          [
+            "Uma",
+            36,
+            18,
+            900
+          ],
+          [
+            "Ray",
+            40,
+            14,
+            1100
+          ],
+          [
+            "Jia",
+            40,
+            20,
+            950
+          ],
+          [
+            "Dev",
+            32,
+            6,
+            1200
+          ]
+        ],
+        "metric": "Assignment cost (₹)",
+        "before": [
+          "Uma",
+          "13500"
+        ],
+        "sender": "Maya · Project lead",
+        "update": "Ray has been moved to another project and is unavailable. Everyone else keeps the same availability.",
+        "after": [
+          "apply",
+          "Uma",
+          "13500"
+        ],
+        "questions": [
+          "Confirmed hours",
+          "Hourly rates",
+          "Required skill"
+        ],
+        "explanation": "Uma has 18 free hours and remains the cheapest eligible person for 15 hours."
+      },
+      "prompt": "Project staffing · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "asset-shift",
+      "name": "Publication queue",
+      "group": "Content operations",
+      "data": {},
+      "change": {
+        "initial": "Select the French asset for the upcoming announcement.",
+        "rule": "Use the highest approved version in the requested language. Never release a draft. A change of date alone does not affect the selection.",
+        "headers": [
+          "Asset",
+          "Language",
+          "Version",
+          "Status"
+        ],
+        "rows": [
+          [
+            "A",
+            "English",
+            3,
+            "Approved"
+          ],
+          [
+            "B",
+            "English",
+            5,
+            "Draft"
+          ],
+          [
+            "C",
+            "French",
+            4,
+            "Approved"
+          ],
+          [
+            "D",
+            "English",
+            2,
+            "Approved"
+          ]
+        ],
+        "metric": "Version number",
+        "before": [
+          "C",
+          "4"
+        ],
+        "sender": "Asha · Managing editor",
+        "update": "Legal has cancelled this publication. Close the ticket without releasing any asset.",
+        "after": [
+          "cancel",
+          "",
+          ""
+        ],
+        "questions": [
+          "Language",
+          "Version approval",
+          "Release date"
+        ],
+        "explanation": "Cancellation overrides the earlier publication request."
+      },
+      "prompt": "Publication queue · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "model-shift",
+      "name": "AI service selection",
+      "group": "AI deployment",
+      "data": {},
+      "change": {
+        "initial": "Choose a service for 1,000 requests. Require at least 94% quality and latency no higher than 600 ms.",
+        "rule": "Pick the lowest-cost service meeting both limits. Prices are fictional and apply per 100 requests. Enter the cost for the entire batch.",
+        "headers": [
+          "Service",
+          "Quality %",
+          "Latency ms",
+          "₹ / 100"
+        ],
+        "rows": [
+          [
+            "Quartz",
+            94,
+            540,
+            8
+          ],
+          [
+            "Reed",
+            97,
+            800,
+            12
+          ],
+          [
+            "Lake",
+            96,
+            460,
+            15
+          ],
+          [
+            "Drift",
+            98,
+            950,
+            14
+          ]
+        ],
+        "metric": "Batch cost (₹)",
+        "before": [
+          "Quartz",
+          "80"
+        ],
+        "sender": "Neel · Service owner",
+        "update": "The latency limit of 600 ms has been withdrawn. The contract team has two different replacement figures, 500 and 900 ms. Wait for confirmation.",
+        "after": [
+          "ask",
+          "Latency limit",
+          ""
+        ],
+        "questions": [
+          "Quality threshold",
+          "Latency limit",
+          "Request volume"
+        ],
+        "explanation": "Quartz misses the tighter limit but meets the looser one. Request the confirmed limit."
+      },
+      "prompt": "AI service selection · Plan from the original brief, then review the update before acting."
+    }
+  ],
+  [
+    {
+      "id": "room-shift",
+      "name": "Workshop booking",
+      "group": "Events",
+      "data": {},
+      "change": {
+        "initial": "Seat 38 people in one room for a workshop. All rooms are available.",
+        "rule": "Choose the lowest total price that fits everyone. Include setup in the total.",
+        "headers": [
+          "Room",
+          "Seats",
+          "Rental ₹",
+          "Setup ₹"
+        ],
+        "rows": [
+          [
+            "Maple",
+            24,
+            4200,
+            600
+          ],
+          [
+            "Grove",
+            36,
+            4900,
+            300
+          ],
+          [
+            "Bay",
+            50,
+            5600,
+            800
+          ],
+          [
+            "Pine",
+            30,
+            4600,
+            900
+          ]
+        ],
+        "metric": "Total price (₹)",
+        "before": [
+          "Bay",
+          "6400"
+        ],
+        "sender": "Leena · Organiser",
+        "update": "The count of 38 is withdrawn. We are now expecting either 24 or 42 people. We need an exact headcount before booking.",
+        "after": [
+          "ask",
+          "Final headcount",
+          ""
+        ],
+        "questions": [
+          "Final headcount",
+          "Setup charge",
+          "Room availability"
+        ],
+        "explanation": "A room for 24 and one for 42 cost different amounts. Confirm the final headcount first."
+      },
+      "prompt": "Workshop booking · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "route-shift",
+      "name": "Courier dispatch",
+      "group": "Logistics",
+      "data": {},
+      "change": {
+        "initial": "The parcel will be ready at 11:15 today. Deliver by 17:00 today.",
+        "rule": "Choose the cheapest trip with pickup at or after readiness and arrival at or before the deadline. All times are local.",
+        "headers": [
+          "Courier",
+          "Pickup",
+          "Arrival",
+          "Fee ₹"
+        ],
+        "rows": [
+          [
+            "North",
+            "10:00",
+            "13:30",
+            520
+          ],
+          [
+            "Coast",
+            "11:30",
+            "16:00",
+            410
+          ],
+          [
+            "Swift",
+            "12:00",
+            "14:00",
+            660
+          ],
+          [
+            "Metro",
+            "13:00",
+            "17:00",
+            360
+          ]
+        ],
+        "metric": "Courier fee (₹)",
+        "before": [
+          "Metro",
+          "360"
+        ],
+        "sender": "Vikram · Dispatch lead",
+        "update": "The parcel is ready 15 minutes earlier than planned. The delivery deadline still stands.",
+        "after": [
+          "apply",
+          "Metro",
+          "360"
+        ],
+        "questions": [
+          "Ready time",
+          "Delivery deadline",
+          "Courier fee"
+        ],
+        "explanation": "Metro is still the cheapest eligible courier and arrives by 17:00."
+      },
+      "prompt": "Courier dispatch · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "staff-shift",
+      "name": "Project staffing",
+      "group": "Resource planning",
+      "data": {},
+      "change": {
+        "initial": "Allocate 22 hours of work this week to one person. All four people are qualified.",
+        "rule": "Free hours equal weekly capacity minus booked hours. Use the lowest hourly rate with enough free hours. Charge only for the hours required.",
+        "headers": [
+          "Person",
+          "Capacity",
+          "Booked",
+          "₹ / hour"
+        ],
+        "rows": [
+          [
+            "Uma",
+            36,
+            18,
+            900
+          ],
+          [
+            "Ray",
+            40,
+            14,
+            1100
+          ],
+          [
+            "Jia",
+            40,
+            20,
+            950
+          ],
+          [
+            "Dev",
+            32,
+            6,
+            1200
+          ]
+        ],
+        "metric": "Assignment cost (₹)",
+        "before": [
+          "Ray",
+          "24200"
+        ],
+        "sender": "Maya · Project lead",
+        "update": "Ray has taken on another 6 hours of booked work. All other bookings and the task duration are unchanged.",
+        "after": [
+          "apply",
+          "Dev",
+          "26400"
+        ],
+        "questions": [
+          "Confirmed hours",
+          "Hourly rates",
+          "Required skill"
+        ],
+        "explanation": "Ray now has 20 hours left. Only Dev has the 22 hours required. 22 × ₹1,200 = ₹26,400."
+      },
+      "prompt": "Project staffing · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "asset-shift",
+      "name": "Publication queue",
+      "group": "Content operations",
+      "data": {},
+      "change": {
+        "initial": "Select the English asset for the upcoming announcement.",
+        "rule": "Use the highest approved version in the requested language. Never release a draft. A change of date alone does not affect the selection.",
+        "headers": [
+          "Asset",
+          "Language",
+          "Version",
+          "Status"
+        ],
+        "rows": [
+          [
+            "A",
+            "English",
+            3,
+            "Approved"
+          ],
+          [
+            "B",
+            "English",
+            5,
+            "Draft"
+          ],
+          [
+            "C",
+            "French",
+            4,
+            "Approved"
+          ],
+          [
+            "D",
+            "English",
+            2,
+            "Approved"
+          ]
+        ],
+        "metric": "Version number",
+        "before": [
+          "A",
+          "3"
+        ],
+        "sender": "Asha · Managing editor",
+        "update": "The release date has moved to Friday. Keep the requested language and the existing approvals.",
+        "after": [
+          "apply",
+          "A",
+          "3"
+        ],
+        "questions": [
+          "Language",
+          "Version approval",
+          "Release date"
+        ],
+        "explanation": "Only the date changed. B is still a draft, so A remains the latest approved English asset."
+      },
+      "prompt": "Publication queue · Plan from the original brief, then review the update before acting."
+    },
+    {
+      "id": "model-shift",
+      "name": "AI service selection",
+      "group": "AI deployment",
+      "data": {},
+      "change": {
+        "initial": "Choose a service for 1,000 requests. Require at least 96% quality and latency no higher than 850 ms.",
+        "rule": "Pick the lowest-cost service meeting both limits. Prices are fictional and apply per 100 requests. Enter the cost for the entire batch.",
+        "headers": [
+          "Service",
+          "Quality %",
+          "Latency ms",
+          "₹ / 100"
+        ],
+        "rows": [
+          [
+            "Quartz",
+            94,
+            540,
+            8
+          ],
+          [
+            "Reed",
+            97,
+            800,
+            12
+          ],
+          [
+            "Lake",
+            96,
+            460,
+            15
+          ],
+          [
+            "Drift",
+            98,
+            950,
+            14
+          ]
+        ],
+        "metric": "Batch cost (₹)",
+        "before": [
+          "Reed",
+          "120"
+        ],
+        "sender": "Neel · Service owner",
+        "update": "The confirmed latency ceiling is now 500 ms. The quality requirement is unchanged.",
+        "after": [
+          "apply",
+          "Lake",
+          "150"
+        ],
+        "questions": [
+          "Quality threshold",
+          "Latency limit",
+          "Request volume"
+        ],
+        "explanation": "Only Lake meets 96% and 500 ms. Ten blocks of 100 requests cost ₹150."
+      },
+      "prompt": "AI service selection · Plan from the original brief, then review the update before acting."
+    }
+  ]
+]

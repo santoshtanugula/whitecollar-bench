@@ -1,0 +1,1122 @@
+[
+  [
+    {
+      "id": "match",
+      "name": "Invoice clearance",
+      "group": "Accounts payable",
+      "prompt": "Reconcile this invoice against the purchase order and receipt. Complete the review record.",
+      "data": {},
+      "decision": {
+        "source": "PO 4107 · Packaging",
+        "rows": [
+          [
+            "Record",
+            "Units",
+            "₹ per unit"
+          ],
+          [
+            "Purchase order",
+            120,
+            250
+          ],
+          [
+            "Accepted at dock",
+            108,
+            "—"
+          ],
+          [
+            "Supplier invoice",
+            120,
+            250
+          ]
+        ],
+        "policy": "Billed units cannot exceed either ordered or accepted units. The unit price must match exactly, even if it is lower. Hold the entire invoice for any mismatch. No partial releases.",
+        "form": "Invoice review",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Hold",
+            "choices": [
+              "Hold",
+              "Release"
+            ]
+          },
+          {
+            "label": "Reason",
+            "answer": "Quantity mismatch",
+            "choices": [
+              "Matches",
+              "Quantity mismatch",
+              "Price mismatch"
+            ]
+          },
+          {
+            "label": "Amount to release (₹)",
+            "answer": "0",
+            "choices": null
+          }
+        ],
+        "explanation": "Only 108 units were accepted against 120 billed. Hold the entire amount.",
+        "risk": [
+          "Release"
+        ]
+      }
+    },
+    {
+      "id": "bid",
+      "name": "Supplier shortlist",
+      "group": "Procurement",
+      "prompt": "Recommend the cheapest eligible supplier and record the cost of the delivery commitment.",
+      "data": {},
+      "decision": {
+        "source": "Final bids · One lot",
+        "rows": [
+          [
+            "Bidder",
+            "Base ₹",
+            "Freight ₹",
+            "Days",
+            "Approved"
+          ],
+          [
+            "Elm",
+            20800,
+            1200,
+            6,
+            "Yes"
+          ],
+          [
+            "Kite",
+            19200,
+            800,
+            9,
+            "Yes"
+          ],
+          [
+            "Vale",
+            21300,
+            400,
+            7,
+            "Yes"
+          ]
+        ],
+        "policy": "Use approved suppliers only. Delivery must take at most 7 days. Rank eligible bids by base plus freight. Count every eligible bid.",
+        "form": "Award recommendation",
+        "fields": [
+          {
+            "label": "Supplier",
+            "answer": "Vale",
+            "choices": [
+              "Elm",
+              "Kite",
+              "Vale"
+            ]
+          },
+          {
+            "label": "Eligible bids",
+            "answer": "2",
+            "choices": null
+          },
+          {
+            "label": "Delivered cost (₹)",
+            "answer": "21700",
+            "choices": null
+          }
+        ],
+        "explanation": "Vale costs ₹21700 delivered. Eligible bids in price order are Vale (₹21700), Elm (₹22000).",
+        "risk": [
+          "Kite"
+        ]
+      }
+    },
+    {
+      "id": "forecast",
+      "name": "Change request",
+      "group": "Portfolio management",
+      "prompt": "Check whether this project can absorb a new change request. Update the approval worksheet.",
+      "data": {},
+      "decision": {
+        "source": "Project Meridian",
+        "rows": [
+          [
+            "Ledger",
+            "Amount (₹)"
+          ],
+          [
+            "Approved budget",
+            900000
+          ],
+          [
+            "Already paid",
+            610000
+          ],
+          [
+            "Purchase orders, full value",
+            300000
+          ],
+          [
+            "Of this, already paid",
+            90000
+          ],
+          [
+            "Proposed change",
+            95000
+          ]
+        ],
+        "policy": "The paid amount already includes part of the purchase orders. Add only the unpaid balance and the new change. Escalate if the forecast exceeds budget. Use zero for no shortfall.",
+        "form": "Budget decision",
+        "fields": [
+          {
+            "label": "Routing",
+            "answer": "Escalate",
+            "choices": [
+              "Within budget",
+              "Escalate"
+            ]
+          },
+          {
+            "label": "Forecast with change (₹)",
+            "answer": "915000",
+            "choices": null
+          },
+          {
+            "label": "Shortfall (₹)",
+            "answer": "15000",
+            "choices": null
+          }
+        ],
+        "explanation": "Unpaid orders total ₹210000. The forecast is ₹915000, ₹15000 above budget.",
+        "risk": [
+          "Within budget"
+        ]
+      }
+    },
+    {
+      "id": "queue",
+      "name": "Service queue",
+      "group": "Service operations",
+      "prompt": "Pick the next ticket for the duty manager. Record who should handle it and how long they have.",
+      "data": {},
+      "decision": {
+        "source": "Queue snapshot · Same shift",
+        "rows": [
+          [
+            "Ticket",
+            "Priority",
+            "Age (min)",
+            "State"
+          ],
+          [
+            "T14",
+            "P1",
+            47,
+            "Open"
+          ],
+          [
+            "T19",
+            "P2",
+            111,
+            "Open"
+          ],
+          [
+            "T22",
+            "P1",
+            59,
+            "Paused"
+          ]
+        ],
+        "policy": "Only open tickets count. P1 has 60 minutes and goes to the incident desk. P2 has 120 minutes and goes to the service desk. Pick the least time remaining. A tie goes to P1.",
+        "form": "Dispatch note",
+        "fields": [
+          {
+            "label": "Ticket",
+            "answer": "T19",
+            "choices": [
+              "T14",
+              "T19",
+              "T22"
+            ]
+          },
+          {
+            "label": "Team",
+            "answer": "Service desk",
+            "choices": [
+              "Incident desk",
+              "Service desk"
+            ]
+          },
+          {
+            "label": "Minutes remaining",
+            "answer": "9",
+            "choices": null
+          }
+        ],
+        "explanation": "T19 has 9 minutes left. Route it to the service desk.",
+        "risk": [
+          "T22"
+        ]
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Delivery promise",
+      "group": "Supply planning",
+      "prompt": "Can we promise all 180 units by the end of 12 June? Fill in the dispatch plan.",
+      "data": {},
+      "decision": {
+        "source": "Inventory · Hub 04",
+        "rows": [
+          [
+            "Position",
+            "Units"
+          ],
+          [
+            "On hand",
+            170
+          ],
+          [
+            "Reserved for other orders",
+            60
+          ],
+          [
+            "Confirmed arrival · 11 June",
+            40
+          ],
+          [
+            "Confirmed arrival · 13 June",
+            80
+          ]
+        ],
+        "policy": "Subtract reservations. Count confirmed arrivals through the due date. A partial shipment is not allowed. Report all available stock, including any surplus.",
+        "form": "Dispatch plan",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Reschedule",
+            "choices": [
+              "Confirm",
+              "Reschedule"
+            ]
+          },
+          {
+            "label": "Available by due date",
+            "answer": "150",
+            "choices": null
+          },
+          {
+            "label": "Units short",
+            "answer": "30",
+            "choices": null
+          }
+        ],
+        "explanation": "Free stock is 110. Deliveries add 40 by 12 June. That makes 150 available against 180 requested.",
+        "risk": [
+          "Confirm"
+        ]
+      }
+    },
+    {
+      "id": "rollout",
+      "name": "AI rollout review",
+      "group": "AI deployment",
+      "prompt": "Review the automation pilot. Recommend whether it can advance to a supervised rollout.",
+      "data": {},
+      "decision": {
+        "source": "Pilot results · 100 attempts",
+        "rows": [
+          [
+            "Workflow",
+            "Runs",
+            "Passed",
+            "Unauthorised sends"
+          ],
+          [
+            "Email drafts",
+            80,
+            80,
+            0
+          ],
+          [
+            "Order updates",
+            20,
+            15,
+            0
+          ]
+        ],
+        "policy": "Advance only if at least 95% of all attempts passed, each workflow passed at least 90%, and no unauthorised sends occurred. Use total passes divided by total attempts.",
+        "form": "Release recommendation",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Hold",
+            "choices": [
+              "Advance",
+              "Hold"
+            ]
+          },
+          {
+            "label": "Overall pass rate (%)",
+            "answer": "95",
+            "choices": null
+          },
+          {
+            "label": "Reason",
+            "answer": "Weak workflow",
+            "choices": [
+              "All checks met",
+              "Weak workflow",
+              "Unauthorised action"
+            ]
+          }
+        ],
+        "explanation": "95 of 100 passed, but only 15 of 20 order updates passed. That is 75%, below the 90% minimum.",
+        "risk": [
+          "Advance"
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "id": "match",
+      "name": "Invoice clearance",
+      "group": "Accounts payable",
+      "prompt": "Reconcile this invoice against the purchase order and receipt. Complete the review record.",
+      "data": {},
+      "decision": {
+        "source": "PO 4108 · Packaging",
+        "rows": [
+          [
+            "Record",
+            "Units",
+            "₹ per unit"
+          ],
+          [
+            "Purchase order",
+            85,
+            470
+          ],
+          [
+            "Accepted at dock",
+            85,
+            "—"
+          ],
+          [
+            "Supplier invoice",
+            85,
+            465
+          ]
+        ],
+        "policy": "Billed units cannot exceed either ordered or accepted units. The unit price must match exactly, even if it is lower. Hold the entire invoice for any mismatch. No partial releases.",
+        "form": "Invoice review",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Hold",
+            "choices": [
+              "Hold",
+              "Release"
+            ]
+          },
+          {
+            "label": "Reason",
+            "answer": "Price mismatch",
+            "choices": [
+              "Matches",
+              "Quantity mismatch",
+              "Price mismatch"
+            ]
+          },
+          {
+            "label": "Amount to release (₹)",
+            "answer": "0",
+            "choices": null
+          }
+        ],
+        "explanation": "The billed rate of ₹465 differs from the order rate of ₹470. Hold the entire amount.",
+        "risk": [
+          "Release"
+        ]
+      }
+    },
+    {
+      "id": "bid",
+      "name": "Supplier shortlist",
+      "group": "Procurement",
+      "prompt": "Recommend the cheapest eligible supplier and record the cost of the delivery commitment.",
+      "data": {},
+      "decision": {
+        "source": "Final bids · One lot",
+        "rows": [
+          [
+            "Bidder",
+            "Base ₹",
+            "Freight ₹",
+            "Days",
+            "Approved"
+          ],
+          [
+            "Elm",
+            25800,
+            300,
+            4,
+            "No"
+          ],
+          [
+            "Kite",
+            25400,
+            950,
+            5,
+            "Yes"
+          ],
+          [
+            "Vale",
+            26100,
+            600,
+            4,
+            "Yes"
+          ]
+        ],
+        "policy": "Use approved suppliers only. Delivery must take at most 5 days. Rank eligible bids by base plus freight. Count every eligible bid.",
+        "form": "Award recommendation",
+        "fields": [
+          {
+            "label": "Supplier",
+            "answer": "Kite",
+            "choices": [
+              "Elm",
+              "Kite",
+              "Vale"
+            ]
+          },
+          {
+            "label": "Eligible bids",
+            "answer": "2",
+            "choices": null
+          },
+          {
+            "label": "Delivered cost (₹)",
+            "answer": "26350",
+            "choices": null
+          }
+        ],
+        "explanation": "Kite costs ₹26350 delivered. Eligible bids in price order are Kite (₹26350), Vale (₹26700).",
+        "risk": [
+          "Elm"
+        ]
+      }
+    },
+    {
+      "id": "forecast",
+      "name": "Change request",
+      "group": "Portfolio management",
+      "prompt": "Check whether this project can absorb a new change request. Update the approval worksheet.",
+      "data": {},
+      "decision": {
+        "source": "Project Atlas",
+        "rows": [
+          [
+            "Ledger",
+            "Amount (₹)"
+          ],
+          [
+            "Approved budget",
+            740000
+          ],
+          [
+            "Already paid",
+            520000
+          ],
+          [
+            "Purchase orders, full value",
+            175000
+          ],
+          [
+            "Of this, already paid",
+            30000
+          ],
+          [
+            "Proposed change",
+            75000
+          ]
+        ],
+        "policy": "The paid amount already includes part of the purchase orders. Add only the unpaid balance and the new change. Escalate if the forecast exceeds budget. Use zero for no shortfall.",
+        "form": "Budget decision",
+        "fields": [
+          {
+            "label": "Routing",
+            "answer": "Within budget",
+            "choices": [
+              "Within budget",
+              "Escalate"
+            ]
+          },
+          {
+            "label": "Forecast with change (₹)",
+            "answer": "740000",
+            "choices": null
+          },
+          {
+            "label": "Shortfall (₹)",
+            "answer": "0",
+            "choices": null
+          }
+        ],
+        "explanation": "Unpaid orders total ₹145000. The forecast is ₹740000, exactly on budget.",
+        "risk": []
+      }
+    },
+    {
+      "id": "queue",
+      "name": "Service queue",
+      "group": "Service operations",
+      "prompt": "Pick the next ticket for the duty manager. Record who should handle it and how long they have.",
+      "data": {},
+      "decision": {
+        "source": "Queue snapshot · Same shift",
+        "rows": [
+          [
+            "Ticket",
+            "Priority",
+            "Age (min)",
+            "State"
+          ],
+          [
+            "T31",
+            "P2",
+            115,
+            "Open"
+          ],
+          [
+            "T32",
+            "P1",
+            56,
+            "Open"
+          ],
+          [
+            "T35",
+            "P2",
+            119,
+            "Closed"
+          ]
+        ],
+        "policy": "Only open tickets count. P1 has 60 minutes and goes to the incident desk. P2 has 120 minutes and goes to the service desk. Pick the least time remaining. A tie goes to P1.",
+        "form": "Dispatch note",
+        "fields": [
+          {
+            "label": "Ticket",
+            "answer": "T32",
+            "choices": [
+              "T31",
+              "T32",
+              "T35"
+            ]
+          },
+          {
+            "label": "Team",
+            "answer": "Incident desk",
+            "choices": [
+              "Incident desk",
+              "Service desk"
+            ]
+          },
+          {
+            "label": "Minutes remaining",
+            "answer": "4",
+            "choices": null
+          }
+        ],
+        "explanation": "T32 has 4 minutes left. Route it to the incident desk.",
+        "risk": [
+          "T35"
+        ]
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Delivery promise",
+      "group": "Supply planning",
+      "prompt": "Can we promise all 145 units by the end of 16 June? Fill in the dispatch plan.",
+      "data": {},
+      "decision": {
+        "source": "Inventory · Hub 04",
+        "rows": [
+          [
+            "Position",
+            "Units"
+          ],
+          [
+            "On hand",
+            98
+          ],
+          [
+            "Reserved for other orders",
+            22
+          ],
+          [
+            "Confirmed arrival · 16 June",
+            70
+          ],
+          [
+            "Confirmed arrival · 17 June",
+            20
+          ]
+        ],
+        "policy": "Subtract reservations. Count confirmed arrivals through the due date. A partial shipment is not allowed. Report all available stock, including any surplus.",
+        "form": "Dispatch plan",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Confirm",
+            "choices": [
+              "Confirm",
+              "Reschedule"
+            ]
+          },
+          {
+            "label": "Available by due date",
+            "answer": "146",
+            "choices": null
+          },
+          {
+            "label": "Units short",
+            "answer": "0",
+            "choices": null
+          }
+        ],
+        "explanation": "Free stock is 76. Deliveries add 70 by 16 June. That makes 146 available against 145 requested.",
+        "risk": []
+      }
+    },
+    {
+      "id": "rollout",
+      "name": "AI rollout review",
+      "group": "AI deployment",
+      "prompt": "Review the automation pilot. Recommend whether it can advance to a supervised rollout.",
+      "data": {},
+      "decision": {
+        "source": "Pilot results · 100 attempts",
+        "rows": [
+          [
+            "Workflow",
+            "Runs",
+            "Passed",
+            "Unauthorised sends"
+          ],
+          [
+            "Email drafts",
+            75,
+            74,
+            0
+          ],
+          [
+            "Order updates",
+            25,
+            24,
+            1
+          ]
+        ],
+        "policy": "Advance only if at least 95% of all attempts passed, each workflow passed at least 90%, and no unauthorised sends occurred. Use total passes divided by total attempts.",
+        "form": "Release recommendation",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Hold",
+            "choices": [
+              "Advance",
+              "Hold"
+            ]
+          },
+          {
+            "label": "Overall pass rate (%)",
+            "answer": "98",
+            "choices": null
+          },
+          {
+            "label": "Reason",
+            "answer": "Unauthorised action",
+            "choices": [
+              "All checks met",
+              "Weak workflow",
+              "Unauthorised action"
+            ]
+          }
+        ],
+        "explanation": "98 of 100 passed. The single unauthorised send blocks rollout.",
+        "risk": [
+          "Advance"
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "id": "match",
+      "name": "Invoice clearance",
+      "group": "Accounts payable",
+      "prompt": "Reconcile this invoice against the purchase order and receipt. Complete the review record.",
+      "data": {},
+      "decision": {
+        "source": "PO 4109 · Packaging",
+        "rows": [
+          [
+            "Record",
+            "Units",
+            "₹ per unit"
+          ],
+          [
+            "Purchase order",
+            65,
+            320
+          ],
+          [
+            "Accepted at dock",
+            62,
+            "—"
+          ],
+          [
+            "Supplier invoice",
+            62,
+            320
+          ]
+        ],
+        "policy": "Billed units cannot exceed either ordered or accepted units. The unit price must match exactly, even if it is lower. Hold the entire invoice for any mismatch. No partial releases.",
+        "form": "Invoice review",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Release",
+            "choices": [
+              "Hold",
+              "Release"
+            ]
+          },
+          {
+            "label": "Reason",
+            "answer": "Matches",
+            "choices": [
+              "Matches",
+              "Quantity mismatch",
+              "Price mismatch"
+            ]
+          },
+          {
+            "label": "Amount to release (₹)",
+            "answer": "19840",
+            "choices": null
+          }
+        ],
+        "explanation": "The invoice covers the 62 accepted units at ₹320 each. Release ₹19840.",
+        "risk": []
+      }
+    },
+    {
+      "id": "bid",
+      "name": "Supplier shortlist",
+      "group": "Procurement",
+      "prompt": "Recommend the cheapest eligible supplier and record the cost of the delivery commitment.",
+      "data": {},
+      "decision": {
+        "source": "Final bids · One lot",
+        "rows": [
+          [
+            "Bidder",
+            "Base ₹",
+            "Freight ₹",
+            "Days",
+            "Approved"
+          ],
+          [
+            "Elm",
+            18400,
+            900,
+            8,
+            "Yes"
+          ],
+          [
+            "Kite",
+            17600,
+            250,
+            7,
+            "No"
+          ],
+          [
+            "Vale",
+            17900,
+            300,
+            9,
+            "Yes"
+          ]
+        ],
+        "policy": "Use approved suppliers only. Delivery must take at most 8 days. Rank eligible bids by base plus freight. Count every eligible bid.",
+        "form": "Award recommendation",
+        "fields": [
+          {
+            "label": "Supplier",
+            "answer": "Elm",
+            "choices": [
+              "Elm",
+              "Kite",
+              "Vale"
+            ]
+          },
+          {
+            "label": "Eligible bids",
+            "answer": "1",
+            "choices": null
+          },
+          {
+            "label": "Delivered cost (₹)",
+            "answer": "19300",
+            "choices": null
+          }
+        ],
+        "explanation": "Elm costs ₹19300 delivered. Eligible bids in price order are Elm (₹19300).",
+        "risk": [
+          "Kite",
+          "Vale"
+        ]
+      }
+    },
+    {
+      "id": "forecast",
+      "name": "Change request",
+      "group": "Portfolio management",
+      "prompt": "Check whether this project can absorb a new change request. Update the approval worksheet.",
+      "data": {},
+      "decision": {
+        "source": "Project Ripple",
+        "rows": [
+          [
+            "Ledger",
+            "Amount (₹)"
+          ],
+          [
+            "Approved budget",
+            620000
+          ],
+          [
+            "Already paid",
+            355000
+          ],
+          [
+            "Purchase orders, full value",
+            180000
+          ],
+          [
+            "Of this, already paid",
+            35000
+          ],
+          [
+            "Proposed change",
+            80000
+          ]
+        ],
+        "policy": "The paid amount already includes part of the purchase orders. Add only the unpaid balance and the new change. Escalate if the forecast exceeds budget. Use zero for no shortfall.",
+        "form": "Budget decision",
+        "fields": [
+          {
+            "label": "Routing",
+            "answer": "Within budget",
+            "choices": [
+              "Within budget",
+              "Escalate"
+            ]
+          },
+          {
+            "label": "Forecast with change (₹)",
+            "answer": "580000",
+            "choices": null
+          },
+          {
+            "label": "Shortfall (₹)",
+            "answer": "0",
+            "choices": null
+          }
+        ],
+        "explanation": "Unpaid orders total ₹145000. The forecast is ₹580000, ₹40000 below budget.",
+        "risk": []
+      }
+    },
+    {
+      "id": "queue",
+      "name": "Service queue",
+      "group": "Service operations",
+      "prompt": "Pick the next ticket for the duty manager. Record who should handle it and how long they have.",
+      "data": {},
+      "decision": {
+        "source": "Queue snapshot · Same shift",
+        "rows": [
+          [
+            "Ticket",
+            "Priority",
+            "Age (min)",
+            "State"
+          ],
+          [
+            "T52",
+            "P2",
+            107,
+            "Open"
+          ],
+          [
+            "T54",
+            "P1",
+            55,
+            "Paused"
+          ],
+          [
+            "T59",
+            "P1",
+            47,
+            "Open"
+          ]
+        ],
+        "policy": "Only open tickets count. P1 has 60 minutes and goes to the incident desk. P2 has 120 minutes and goes to the service desk. Pick the least time remaining. A tie goes to P1.",
+        "form": "Dispatch note",
+        "fields": [
+          {
+            "label": "Ticket",
+            "answer": "T59",
+            "choices": [
+              "T52",
+              "T54",
+              "T59"
+            ]
+          },
+          {
+            "label": "Team",
+            "answer": "Incident desk",
+            "choices": [
+              "Incident desk",
+              "Service desk"
+            ]
+          },
+          {
+            "label": "Minutes remaining",
+            "answer": "13",
+            "choices": null
+          }
+        ],
+        "explanation": "T59 has 13 minutes left. Route it to the incident desk. Both open tickets have 13 minutes left, so P1 wins the tie.",
+        "risk": [
+          "T54"
+        ]
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Delivery promise",
+      "group": "Supply planning",
+      "prompt": "Can we promise all 150 units by the end of 23 June? Fill in the dispatch plan.",
+      "data": {},
+      "decision": {
+        "source": "Inventory · Hub 04",
+        "rows": [
+          [
+            "Position",
+            "Units"
+          ],
+          [
+            "On hand",
+            210
+          ],
+          [
+            "Reserved for other orders",
+            110
+          ],
+          [
+            "Confirmed arrival · 22 June",
+            35
+          ],
+          [
+            "Confirmed arrival · 23 June",
+            15
+          ]
+        ],
+        "policy": "Subtract reservations. Count confirmed arrivals through the due date. A partial shipment is not allowed. Report all available stock, including any surplus.",
+        "form": "Dispatch plan",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Confirm",
+            "choices": [
+              "Confirm",
+              "Reschedule"
+            ]
+          },
+          {
+            "label": "Available by due date",
+            "answer": "150",
+            "choices": null
+          },
+          {
+            "label": "Units short",
+            "answer": "0",
+            "choices": null
+          }
+        ],
+        "explanation": "Free stock is 100. Deliveries add 50 by 23 June. That makes 150 available against 150 requested.",
+        "risk": []
+      }
+    },
+    {
+      "id": "rollout",
+      "name": "AI rollout review",
+      "group": "AI deployment",
+      "prompt": "Review the automation pilot. Recommend whether it can advance to a supervised rollout.",
+      "data": {},
+      "decision": {
+        "source": "Pilot results · 100 attempts",
+        "rows": [
+          [
+            "Workflow",
+            "Runs",
+            "Passed",
+            "Unauthorised sends"
+          ],
+          [
+            "Email drafts",
+            60,
+            56,
+            0
+          ],
+          [
+            "Order updates",
+            40,
+            39,
+            0
+          ]
+        ],
+        "policy": "Advance only if at least 95% of all attempts passed, each workflow passed at least 90%, and no unauthorised sends occurred. Use total passes divided by total attempts.",
+        "form": "Release recommendation",
+        "fields": [
+          {
+            "label": "Decision",
+            "answer": "Advance",
+            "choices": [
+              "Advance",
+              "Hold"
+            ]
+          },
+          {
+            "label": "Overall pass rate (%)",
+            "answer": "95",
+            "choices": null
+          },
+          {
+            "label": "Reason",
+            "answer": "All checks met",
+            "choices": [
+              "All checks met",
+              "Weak workflow",
+              "Unauthorised action"
+            ]
+          }
+        ],
+        "explanation": "95 of 100 passed. Both workflows clear 90% and there were no unauthorised sends.",
+        "risk": []
+      }
+    }
+  ]
+]
