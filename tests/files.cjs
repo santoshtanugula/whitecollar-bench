@@ -15,11 +15,12 @@ module.exports = async function testFiles(script) {
       ids.forEach(id=>elements[id]=el())
     }
   })
+  root.insertAdjacentHTML=(position,value)=>{root.innerHTML=html+value}
   const document={getElementById:id=>elements[id],createElement:()=>({click(){}})}
   const URL={createObjectURL(blob){download=blob;return 'example'},revokeObjectURL(){}}
-  const {fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader} =
+  const {fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport} =
     new Function('document','URL','confirm','setTimeout',script+
-      '\nreturn {fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader}')(
+      '\nreturn {fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport}')(
       document,URL,()=>true,()=>{})
   const quote = [['id','label'],['1','rush, "first"'],['2','one\ntwo']]
   assert.deepEqual(decodeFile(encodeFile(quote),quote[0],'test'),quote.slice(1))
@@ -48,6 +49,34 @@ module.exports = async function testFiles(script) {
     if(i===2) assert.deepEqual(b.roster.find(r=>r[0]==='R334').slice(2),['hold','prerequisite','0'])
     const report=fileReport(c,a,b)
     assert.equal(report.passed,true)
+    assert.deepEqual(replayFileReport(report),report)
+    const fake=structuredClone(report)
+    fake.passed=false
+    assert.throws(()=>replayFileReport(fake))
+    const changed=structuredClone(report)
+    changed.submissions[1].roster[0][2]='<b>wrong</b>'
+    assert.throws(()=>replayFileReport(changed))
+    const stale=fileReport(c,a,a)
+    const compared=compareFileReports(report,stale)
+    assert.equal(compared.stats[1].correct,0)
+    assert.equal(compared.stats[0].correct,report.diffs.length)
+    assert.ok(compared.differences.length>report.diffs.length)
+    const matching=compareFileReports(report,report)
+    assert.equal(matching.differences.length,0)
+    assert.throws(()=>compareFileReports(report,{...report,set:0}))
+    const expose = r=>({size:1234,text:async()=>JSON.stringify(r)})
+    elements['evidence-a'].files=[expose(report)]
+    elements['evidence-b'].files=[]
+    await elements['evidence-form'].onsubmit({preventDefault(){}})
+    assert.match(elements['evidence-findings'].innerHTML,/Rechecked report/)
+    elements['evidence-b'].files=[expose(stale)]
+    await elements['evidence-form'].onsubmit({preventDefault(){}})
+    assert.match(elements['evidence-findings'].innerHTML,/Matched comparison/)
+    elements['evidence-b'].files=[expose(fake)]
+    await elements['evidence-form'].onsubmit({preventDefault(){}})
+    assert.equal(elements['evidence-findings'].innerHTML,'')
+    assert.match(elements['evidence-status'].textContent,/unchanged/)
+    assert.equal(elements['file-start'].disabled,false)
     assert.equal(report.diffs.length,[5,5,4][i])
     assert.ok(report.diffs.every(d=>d.required&&d.edited&&d.correctAfter))
     assert.equal(fileReport(c,a,a).passed,false)

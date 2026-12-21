@@ -151,3 +151,54 @@ function fileReport(c,first,second) {
   return {exercise:fileVersion,set:c.index+1,passed:initial.passed&&revision.passed,
     initial,revision,diffs,submissions:[first,second]}
 }
+
+function sameFileEvidence(a,b) {
+  if (a===b) return true
+  if (!a || !b || typeof a!=='object' || typeof b!=='object' || Array.isArray(a)!==Array.isArray(b)) return false
+  const keys=Object.keys(a)
+  return keys.length===Object.keys(b).length && keys.every(k=>Object.hasOwn(b,k) && sameFileEvidence(a[k],b[k]))
+}
+function replayFileReport(record) {
+  const invalid = () => { throw Error('Use an unchanged training roster evidence JSON from this version of the File lab.') }
+  if (record?.exercise!==fileVersion || ![1,2,3].includes(record.set) ||
+      !Array.isArray(record.submissions) || record.submissions.length!==2) invalid()
+  const c=fileCase(record.set-1)
+  const submissions=record.submissions.map(sub=>{
+    function rebuild(rows,header,n) {
+      if (!Array.isArray(rows) || rows.length!==n || !rows.every(row=>Array.isArray(row) &&
+          row.length===header.length && row.every(cell=>typeof cell==='string' && cell.length<=24))) invalid()
+      return encodeFile([header,...rows])
+    }
+    return readSubmission(c,rebuild(sub?.roster,rosterHeader,18),rebuild(sub?.summary,summaryHeader,3))
+  })
+  const verified=fileReport(c,...submissions)
+  if (!sameFileEvidence(verified,record)) invalid()
+  return verified
+}
+function compareFileReports(a,b) {
+  if (a.set!==b.set || a.exercise!==b.exercise) throw Error('The two reports must come from the same input set and exercise version.')
+  const c=fileCase(a.set-1)
+  const changed=a.diffs.filter(d=>d.required).map(d=>d.id)
+  const key=expectedFiles(c,true)
+  const differences=[]
+  const stats=[a,b].map(report=>{
+    const correct=changed.filter(id=>{
+      const actual=report.submissions[1].roster.find(r=>r[0]===id)
+      return sameFileEvidence(actual,key.roster.find(r=>r[0]===id))
+    }).length
+    const corrected=report.diffs.filter(d=>!d.required && d.edited && d.correctAfter).length
+    const regressions=report.diffs.filter(d=>!d.required && d.edited && !d.correctAfter &&
+      !report.initial.errors.some(e=>e.kind==='roster' && e.key===d.id)).length
+    return {correct,affected:changed.length,corrected,regressions}
+  })
+  for (const i of [0,1]) for (const kind of ['roster','summary']) {
+    const expected=expectedFiles(c,i===1)[kind]
+    for (const row of expected) {
+      const match=x=>x[0]===row[0]
+      const first=a.submissions[i][kind].find(match), second=b.submissions[i][kind].find(match)
+      if (!sameFileEvidence(first,second)) differences.push([i===0?'Before':'After',kind,row[0],
+        first.slice(1).join(' · '),second.slice(1).join(' · '),row.slice(1).join(' · ')])
+    }
+  }
+  return {stats,differences}
+}

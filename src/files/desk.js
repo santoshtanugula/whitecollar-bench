@@ -29,6 +29,73 @@ function fileFeedback(title,grade) {
     <p>${grade.unbalanced.length?'The summary disagrees with the submitted roster for '+grade.unbalanced.join(', ')+'.':'The summary reconciles with the submitted roster.'}</p>
     ${errors.length?fileGrid(['File','Record','Wrong fields','Received','Expected'],errors):'<p>All 18 requests and 3 summary rows match the rules.</p>'}</article>`
 }
+function fileReviewPage(a,b) {
+  if (!b) {
+    return `<h2>Set 0${a.set} · Rechecked report</h2>${fileFeedback('Before the update',a.initial)}
+      ${fileFeedback('After the update',a.revision)}`
+  }
+  const {stats,differences}=compareFileReports(a,b)
+  const facts = (record,i) => {
+    const s=stats[i]
+    const grade = (g,kind,max)=>max-g.errors.filter(e=>e.kind===kind).length+' / '+max
+    return [record.passed?'Pass':'Needs correction',grade(record.initial,'roster',18),grade(record.revision,'roster',18),
+      grade(record.initial,'summary',3),grade(record.revision,'summary',3),
+      s.correct+' / '+s.affected,s.corrected,s.regressions,
+      record.initial.controls.length+record.revision.controls.length]
+  }
+  const left=facts(a,0),right=facts(b,1)
+  const measures=['Both submissions','Initial requests correct','Revised requests correct','Initial summary rows correct',
+    'Revised summary rows correct','Requests affected by the update correct after revision',
+    'Corrections to unaffected requests','Previously correct unaffected requests broken','Control flags across both rounds']
+  const examples = differences.length ? fileGrid(['Stage','File','ID','Attempt A','Attempt B','Expected'],differences)
+    : '<p>The submitted values are identical in both rounds. The two attempts may share errors.</p>'
+  return `<article><small>Set 0${a.set} / Matched comparison</small><h2>What did each attempt get right?</h2>
+    ${fileGrid(['Measure','Attempt A','Attempt B'],measures.map((name,i)=>[name,left[i],right[i]]))}
+    <h3>Rows where the two attempts differ</h3>${examples}</article>
+    ${[a,b].map((record,i)=>`<details><summary>All findings for attempt ${i?'B':'A'}</summary>
+      ${fileFeedback('Initial',record.initial)}${fileFeedback('Revised',record.revision)}</details>`).join('')}`
+}
+function mountFileReview(onBusy) {
+  const form=byId('evidence-form')
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    const fields=['evidence-a','evidence-b'].map(byId)
+    const files=fields.map(el=>el.files[0])
+    const button=byId('evidence-read')
+    if (button.disabled) return
+    const status=byId('evidence-status'),box=byId('evidence-findings')
+    const controls=[...fields,button]
+    controls.forEach(el=>el.disabled=true)
+    onBusy(true)
+    status.textContent='Checking the saved submissions…'
+    box.innerHTML=''
+    try {
+      if (!files[0]) throw Error('Choose an evidence file for attempt A.')
+      const read=async file=>{
+        if (file.size>262144) throw Error('Choose File lab evidence JSON under 256 KB.')
+        return replayFileReport(JSON.parse(await file.text()))
+      }
+      const [a,b]=await Promise.all(files.filter(Boolean).map(read))
+      box.innerHTML=fileReviewPage(a,b)
+      status.textContent='Recalculated from submitted values. The records are self-reported.'
+    } catch (e) {
+      status.textContent=e instanceof SyntaxError?'Invalid JSON. Choose an exported File lab record.':e.message
+    } finally {
+      controls.forEach(el=>el.disabled=false)
+      onBusy(false)
+    }
+  }
+  form.onchange=()=>{
+    byId('evidence-findings').innerHTML=''
+    byId('evidence-status').textContent=''
+  }
+  byId('evidence-reset').onclick=()=>{
+    if (byId('evidence-read').disabled) return
+    form.reset()
+    form.onchange()
+  }
+}
+
 function mountFiles() {
   const root=byId('filelab')
   let c, first
@@ -48,6 +115,15 @@ function mountFiles() {
       <article><small>What you need</small><h2>A blank working folder</h2>
       <p>Download the source CSVs and templates into it. Use Excel, LibreOffice or another tool. Keep formulas in a separate working copy. Return the two completed templates as CSV values.</p>
       <p class="sub">Untimed practice. Use only synthetic files. The first submission locks before the update is revealed.</p></article></div>`
+    root.insertAdjacentHTML('beforeend',`<article><small>Local review / Evidence JSON</small>
+      <h2>Reopen a report or compare two attempts</h2>
+      <p>Use the saved evidence from one input set. Both stages are rechecked. Different input sets cannot be compared.</p>
+      <form id="evidence-form"><div class="pair">
+      <label>Attempt A<input type="file" required id="evidence-a" accept=".json,application/json"></label>
+      <label>Attempt B · optional<input type="file" id="evidence-b" accept=".json,application/json"></label></div>
+      <button id="evidence-read">Check evidence</button> <button type="button" class="lite" id="evidence-reset">Clear files</button></form>
+      <p id="evidence-status" role="status"></p><div id="evidence-findings"></div></article>`)
+    mountFileReview(busy=>{byId('file-start').disabled=busy})
     byId('file-start').onclick=()=>{c=fileCase(Number(byId('file-set').value));work()}
   }
   function work(){
@@ -109,7 +185,7 @@ function mountFiles() {
       <article><h2>What changed?</h2><p>These requests needed a change or were edited between submissions. A correction to a first-round mistake can also appear here.</p>
       ${fileGrid(['Request','Change required by update','Edited','Revised result'],changes)}</article>
       ${fileFeedback('01 / Before the update',report.initial)}${fileFeedback('02 / After the update',report.revision)}
-      <p class="sub">Evidence JSON includes both sets of submitted values. Keep it for local review. File lab reports do not enter the Study desk.</p>`
+      <p class="sub">Evidence JSON includes both sets of submitted values. Save the report and return to New attempt to compare files here. File lab reports do not enter the Study desk.</p>`
     byId('file-export').onclick=()=>offerDownload('roster-set-'+report.set+'-'+Date.now()+'.pilot.json',JSON.stringify(report,null,2),'application/json')
     byId('file-print').onclick=()=>window.print()
     byId('file-another').onclick=()=>{if(confirm('Start over? Save the evidence first if needed.')){intro();focus()}}

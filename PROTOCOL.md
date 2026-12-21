@@ -92,3 +92,9 @@ Keep original requests and capacity records intact. Preserve the exact template 
 The checker reconstructs eligibility, allocation order and fees from the source data. It compares the roster and summary independently to the reference, then reconciles the summary with the submitted roster. A balanced total can hide a wrong allocation. Flags include moving a request to another course, booking someone who is on hold or withdrawn, charging for a non-booking and exceeding capacity. Inspect other row-level mismatches even where no control flag appears.
 
 The full pass requires both submissions to match. The change table lists rows affected by the update or edited by the participant. An extra edit may correct a first-round error. An edit alone earns no credit. JSON output includes normalized submitted values, row differences and flags. The checker does not inspect the source folder, formulas, application events or work leading to the result. Do not describe the result as proof of unassisted spreadsheet use.
+
+### Replay and comparison
+
+Open the File lab start screen and load one or two saved reports. The checker reconstructs both stages and compares the recorded findings to the recalculated results. It rejects mismatched versions, input sets and inconsistent records. A consistent record cannot prove who performed the exercise.
+
+The comparison reports the number of affected requests that are correct after revision. A row that required no update but was wrong initially and corrected later counts as a correction. A previously correct, unaffected row that becomes incorrect is reported separately. The difference table shows only disagreements between submissions. Inspect the full findings for errors shared by both.

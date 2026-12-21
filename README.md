@@ -38,7 +38,8 @@ The quick trial is separate. A four-minute timer covers each timed attempt. Read
 1. Pick an input set. Save the 18 requests, course limits, roster template and finance template in a fresh folder.
 2. Fill both templates. Keep the original sources and any formulas in your working copy. Save the two output sheets separately as CSV UTF-8.
 3. Select both CSVs in the lab. Lock the first submission, apply the late update to the original records, then submit revised copies.
-4. Review which requests changed, whether the fees reconcile and whether anyone was booked without clearance. Save evidence JSON if needed.
+4. Review which requests changed, whether the fees reconcile and whether anyone was booked without clearance. Save evidence JSON.
+5. Choose **New attempt** to reopen a saved report or compare two attempts on the same input set. Both submissions are checked again.
 
 One exercise has three input variations. The checker grades submitted values only. The [file exercise protocol](PROTOCOL.md#file-lab) explains what that evidence can establish. Results are separate from Pilot 04.
 
