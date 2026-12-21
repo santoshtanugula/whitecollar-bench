@@ -110,3 +110,22 @@ Fresh sets draw fictional requests, workshop names, fees and ranking details loc
 Open the File lab start screen and load one or two saved reports. The checker reconstructs both stages and compares the recorded findings to the recalculated results. It rejects mismatched versions, input sets and inconsistent records. A consistent record cannot prove who performed the exercise.
 
 The comparison reports the number of affected requests that are correct after revision. A row that required no update but was wrong initially and corrected later counts as a correction. A previously correct, unaffected row that becomes incorrect is reported separately. The difference table shows only disagreements between submissions. Inspect the full findings for errors shared by both.
+
+### Series calculations
+
+Use the same configuration for A throughout the series and a second consistent configuration for B. Keep the mapping, dates, versions, access rules and reasons for stopping in your trial notes. Save an untouched plan before starting. The File lab accepts one to twelve distinct fresh set codes per series. Use a separate series to repeat the same inputs. Reopening a private series restores the saved currency. No exchange rates are applied.
+
+| Measure | Calculation |
+| --- | --- |
+| Planned attempts per side | One for each set in the original plan |
+| Completed attempt | Both submissions have been checked and the matching evidence has been loaded |
+| Full pass | Both submissions match every required row with no control breach |
+| Reports with a breach | Count a completed attempt once if either submission triggered a control flag |
+| Timeout, no valid files or stopped early | Record one final reason for the missing evidence. These attempts remain in the denominator and cannot pass |
+| Pending | The outcome is unknown. Neither participant enters the four paired counts until both outcomes are recorded |
+| Charge per full pass | Sum all recorded charges on that side, including unsuccessful attempts, and divide by full passes. Leave blank if there were no passes |
+| Human minutes | Sum hands-on operation, intervention and review minutes across that side. Avoid counting unattended time. No hourly rate is applied |
+
+Enter billed amounts and minutes per attempt with at most two decimal places. Use zero only for a confirmed zero. Each cost or time total is withheld until both sides have a final outcome on every set and that side has every value for the measure. The aggregate CSV has 25 rows of measurements. Blank numbers mean unavailable. It includes charges and effort, so review it before sharing. The private series JSON includes full assignment data, updates and evidence. Keep it out of participant folders.
+
+The app rechecks each evidence file against the planned scenario and recalculates the summary on reopening. It cannot verify identity, expenses, timing, whether two matching outputs were produced independently or whether an operator later replaced a plan. Keep the original files. The read-only three-set example uses constructed outcomes and invented charges. A small series is useful for inspecting failures within this workflow. It cannot establish broader job performance.

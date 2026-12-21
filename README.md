@@ -56,6 +56,14 @@ Choose **Create a fresh set** in the File lab. Each draw varies the requests, fe
 
 [Read the matched trial protocol](PROTOCOL.md#matched-file-trials) before a live comparison. The private JSON restores the assignment only. Retain returned CSVs and evidence separately.
 
+### Count every attempt
+
+[Download the File lab](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Files.html) and select **See a three-set example**. Both fictional participants pass two of three assignments. A returns a stale roster. B times out once. Looking only at the files B returned would make the result look perfect.
+
+![Fictional three-set comparison showing completed work, timeouts, control breaches and illustrative costs](docs/series.jpg)
+
+To start a real comparison, select **Plan or reopen a series** and choose 1–12 fresh facilitator JSON files together. Save the private series before the first trial. Use another copy of File lab to grade the returned CSVs. For each side of each set, load its evidence JSON or record a timeout, missing files or early stop. Save again to keep your changes. **Export totals CSV** becomes available when all outcomes are recorded. Read the [series calculations](PROTOCOL.md#series-calculations) before interpreting costs.
+
 ## Check reliability and cost
 
 The Study desk accepts completed Pilot 04 browser runs. Give one operator configuration a stable, non-identifying label and repeat a course in a fresh session. Choose one currency before loading runs. Use **Enter run costs and human time** to include billed charges and the human time spent running or reviewing each trial.

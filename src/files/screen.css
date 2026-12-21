@@ -19,3 +19,18 @@
 #filelab .fresh{border-top:4px solid #b77921;background:#fffdf7}
 #filelab .fresh .pair{align-items:center}
 #filelab .fresh p:empty{display:none}
+#filelab .trial{border:1px solid #c8d6cd;background:#fff;padding:14px 18px;border-radius:10px;margin:12px 0}
+#filelab .slot{background:#f4f6ed;border-radius:10px;padding:14px;min-width:0}
+#filelab .slot [aria-invalid=true]{border:2px solid #a44116;background:#fff3cf}
+#filelab .slot .status{margin:0}
+#filelab .slot .pair{gap:8px}
+#filelab .trial summary{cursor:pointer;font-weight:600;padding:5px}
+#filelab .trial[open]>summary{margin-bottom:14px}
+#filelab .trial .scroll{max-height:none}
+#filelab .trial article{margin-top:12px}
+#filelab #series-report .scroll{max-height:none}
+#filelab #series-message:empty{display:none}
+#filelab #series-report table{min-width:0;table-layout:fixed}
+#filelab #series-report th:first-child{width:52%}
+#filelab #series-report td,#filelab #series-report th{overflow-wrap:anywhere}
+@media(max-width:540px){#filelab #series-report{padding:12px}#filelab #series-report th,#filelab #series-report td{padding:7px 4px;font-size:13px}}

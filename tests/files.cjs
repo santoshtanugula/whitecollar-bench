@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 
 module.exports = async function testFiles(script) {
   const elements = {}
-  const el = () => ({files:[],value:'',disabled:false,focus(){},scrollIntoView(){},querySelector(){return this}})
+  const el = () => ({files:[],value:'',disabled:false,setAttribute(){},setCustomValidity(){},focus(){},scrollIntoView(){},querySelector(){return this}})
   const root = elements.filelab=el()
   let html,ids=[],download
   Object.defineProperty(root,'innerHTML',{
@@ -18,9 +18,9 @@ module.exports = async function testFiles(script) {
   root.insertAdjacentHTML=(position,value)=>{root.innerHTML=html+value}
   const document={getElementById:id=>elements[id],createElement:()=>({click(){}})}
   const URL={createObjectURL(blob){download=blob;return 'example'},revokeObjectURL(){}}
-  const {readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport} =
+  const {seriesCSV,rosterPlan,restoreSeries,seriesSummary,seriesExample,readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport} =
     new Function('document','URL','confirm','setTimeout',script+
-      '\nreturn {readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport}')(
+      '\nreturn {seriesCSV,rosterPlan,restoreSeries,seriesSummary,seriesExample,readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport}')(
       document,URL,()=>true,()=>{})
   const quote = [['id','label'],['1','rush, "first"'],['2','one\ntwo']]
   assert.deepEqual(decodeFile(encodeFile(quote),quote[0],'test'),quote.slice(1))
@@ -173,6 +173,100 @@ module.exports = async function testFiles(script) {
   await setField.onchange({target:setField})
   elements['give-brief'].onclick()
   assert.equal(await download.text(),participant)
+  elements['file-reset'].onclick()
+  const sample=seriesExample()
+  const totals=seriesSummary(sample)
+  const csvRows=decodeFile(seriesCSV(sample),['scope','measure','value','unit'],'totals')
+  assert.equal(csvRows.length,25)
+  assert.deepEqual(csvRows.find(row=>row[0]==='B' && row[1]==='charges_per_pass'),['B','charges_per_pass','3.00','USD'])
+  assert.doesNotMatch(seriesCSV(sample),/F[0-9]{6}|scenario|booked|request_id|withdraw|report":/)
+  assert.throws(()=>seriesCSV(rosterPlan([data],'USD')),/outcomes/)
+
+  assert.deepEqual(totals.paired,{both:1,a:1,b:1,neither:0,waiting:0})
+  assert.equal(totals.final,true)
+  assert.deepEqual(totals.sides.map(r=>[r.passes,r.completed,r.timeout,r.flagged,r.charge,r.minutes,r.perPass]),
+    [[2,3,0,1,3,9,1.5],[2,2,1,0,6,10,3]])
+  elements['series-demo'].onclick()
+  assert.match(html,/Fictional example/)
+  assert.match(elements['series-report'].innerHTML,/Charges per full pass/)
+  assert.ok(!elements['series-save'] && !elements['series-csv'])
+  elements['series-close'].onclick()
+  const forged=structuredClone(sample)
+  forged.rows[0].attempts[0].report.passed=true
+  assert.throws(()=>restoreSeries(forged))
+  const swapped=structuredClone(sample)
+  swapped.rows[0].attempts[0]=sample.rows[1].attempts[0]
+  assert.throws(()=>restoreSeries(swapped),/different set/)
+  assert.throws(()=>rosterPlan([data,data],'USD'),/Repeated/)
+  assert.throws(()=>rosterPlan([data],'other'))
+  for (const bad of [true,'',-1,0.001,Infinity,1000001]) {
+    const invalid=structuredClone(sample)
+    invalid.rows[2].attempts[1].charge=bad
+    assert.throws(()=>restoreSeries(invalid))
+  }
+  const file=obj=>({size:1000,text:async()=>JSON.stringify(obj)})
+  const openPlan=async obj=>{
+    elements['series-files'].files=[file(obj)]
+    elements['series-money'].value='INR'
+    await elements['series-open'].onclick()
+  }
+  await openPlan(data)
+  assert.ok(elements['series-csv'].disabled)
+  const attach=async (j,report)=>{
+    const input=elements['slot-'+j+'-file']
+    input.files=[file(report)]
+    await input.onchange()
+  }
+  const amount=(field,value)=>{
+    const input=elements['slot-'+field]
+    input.value=value
+    input.oninput()
+  }
+  const outcome=(j,value)=>{
+    const input=elements['slot-'+j+'-status']
+    input.value=value
+    input.onchange()
+  }
+  const archive=async()=>{
+    elements['series-save'].onclick()
+    return restoreSeries(JSON.parse(await download.text()))
+  }
+  assert.equal(seriesSummary(await archive()).paired.waiting,1)
+  await attach(0,report)
+  await attach(0,otherReport)
+  assert.match(elements['slot-0-error'].textContent,/retained/)
+  assert.equal(elements['slot-0-label'].textContent,'Full pass')
+  amount('0-charge','0')
+  assert.equal(seriesSummary(await archive()).sides[0].charge,null)
+  amount('1-charge','-1')
+  assert.ok(elements['series-save'].disabled)
+  amount('1-charge','1.23')
+  assert.equal(elements['series-save'].disabled,false)
+  outcome(1,'invalid')
+  const logged=await archive()
+  assert.ok(!elements['series-csv'].disabled)
+  elements['series-csv'].onclick()
+  assert.match(await download.text(),/"A","charges","0.00","INR"/)
+  assert.match(await download.text(),/"B","charges_per_pass","","INR"/)
+  amount('0-minutes','-3')
+  assert.ok(elements['series-csv'].disabled)
+  amount('0-minutes','')
+  const summary=seriesSummary(logged)
+  assert.equal(summary.sides[1].invalid,1)
+  assert.equal(summary.sides[1].charge,1.23)
+  assert.equal(summary.sides[1].minutes,null)
+  assert.equal(summary.sides[1].perPass,null)
+  assert.equal(summary.sides[0].perPass,0)
+  assert.equal(summary.paired.a,1)
+  elements['series-close'].onclick()
+  await openPlan(logged)
+  assert.deepEqual(await archive(),logged)
+  await attach(1,report)
+  assert.match(elements['pair-0'].innerHTML,/Matched comparison/)
+  outcome(0,'stopped')
+  assert.equal(seriesSummary(await archive()).sides[0].stopped,1)
+  elements['series-close'].onclick()
+  console.log('Verified series planning, missed outcomes, paired counts, incomplete costs, evidence matching and restoration.')
   console.log('Verified separate facilitator and participant files, withheld update, restoration and matched comparisons.')
   console.log('Passed 3 two-stage file exercises, independent allocation fixtures, mismatched bookings and CSV validation.')
 }

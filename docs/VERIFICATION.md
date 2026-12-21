@@ -56,6 +56,12 @@ Yes. In a separate Chrome check, the facilitator saved a fresh set and reopened 
 
 The stale roster kept a withdrawn attendee booked. Its finance summary agreed with the wrong roster. A check limited to the grand total against the submitted rows would have missed the error. Both attempts were deliberate test controls. The input generator was subsequently adjusted to require a tie at the last seat. The table describes the browser check before that adjustment. The automated checks above exercise the updated generator.
 
+## Missing work and costs
+
+The File lab’s read-only example contains two full passes per side across three planned sets. One side submitted a stale revision and the other timed out. The [example screen](series.jpg) shows fictional charges of $3 and $6 in total, or $1.50 and $3 per full pass. These figures are test inputs.
+
+A separate Chrome check started with a fresh facilitator file. One attempt was marked timed out with an illustrative ₹18.25 charge. The other had no valid files and a confirmed zero charge. After saving the private series, reloading the page and reopening it, both outcomes and charges were preserved. The human-time fields remained unknown. Both cost-per-pass fields were blank because neither side passed. The downloaded CSV contained 25 aggregate records and no set identifiers or submitted rows. The example summary also fit the 390-pixel test frame without horizontal scrolling.
+
 ## Other browser checks
 
 - Opened all seven original entry pages at 390 pixels using an embedded frame. The visible body width matched its content width on each start screen. This did not test every interaction on a phone.

@@ -121,6 +121,7 @@ function mountFiles() {
       <div class="pair"><div><button id="make-roster">Create a fresh set</button></div>
       <label>Reopen a facilitator set<input id="restore-roster" type="file" accept=".json,application/json"></label></div>
       <p id="restore-status" class="status" role="status"></p></article>
+      ${seriesStart()}
       <article><small>Local review / Evidence JSON</small>
       <h2>Reopen a report or compare two attempts</h2>
       <p>Use the saved evidence from one input set. Both stages are rechecked. Different input sets cannot be compared.</p>
@@ -130,9 +131,34 @@ function mountFiles() {
       <button id="evidence-read">Check evidence</button> <button type="button" class="lite" id="evidence-reset">Clear files</button></form>
       <p id="evidence-status" role="status"></p><div id="evidence-findings"></div></article>`)
     const busy=on=>{
-      for(const id of ['file-start','make-roster','restore-roster']) byId(id).disabled=on
+      for(const id of ['file-start','make-roster','restore-roster','series-demo','series-files','series-open','series-money']) byId(id).disabled=on
     }
     mountFileReview(busy)
+    const enter=(plan,demo)=>{
+      showSeries(plan,demo,()=>{intro();focus()})
+      focus()
+    }
+    byId('series-demo').onclick=()=>enter(seriesExample(),true)
+    byId('series-open').onclick=async()=>{
+      const selected=Array.from(byId('series-files').files)
+      const notice=byId('series-alert'),currency=byId('series-money').value
+      const check=byId('evidence-read')
+      busy(true)
+      check.disabled=true
+      try {
+        if (!selected.length || selected.length>12) throw Error('Choose 1 to 12 fresh facilitator sets or one series.')
+        const files=await Promise.all(selected.map(async f=>{
+          if (f.size>(selected.length===1?4194304:65536)) throw Error('File too large. Choose original facilitator or series files.')
+          return JSON.parse(await f.text())
+        }))
+        const archived=files.length===1 && files[0]?.version===seriesVersion
+        enter(archived?restoreSeries(files[0]):rosterPlan(files,currency),false)
+      } catch (e) {
+        busy(false)
+        check.disabled=false
+        notice.textContent=e instanceof SyntaxError?'Invalid JSON. Choose original facilitator or series files.':e.message
+      }
+    }
     byId('make-roster').onclick=()=>{c=newRoster();work()}
     byId('restore-roster').onchange=async event=>{
       const input=event.target, file=input.files[0]
