@@ -46,3 +46,13 @@ Open a single record to add ratings. For independent review, give each reviewer 
 The desk reconstructs decisions and checks from the saved inputs and rejects mismatched exercises, roles, versions or evidence sets. A file that passes validation is still self-reported. It is possible to author consistent synthetic records. The included comparison is a teaching example. The JSON is unsigned, includes private drafts and is limited to 512 KB per file. Saving or printing a comparison creates a separate copy.
 
 The coordination scenarios deliberately share a decision structure. Do not pool results with Pilot 04 or assume performance transfers across industries. Repeated exposure can teach the patterns.
+
+## Practitioner-authored exercises
+
+A participant file contains a starting brief, a later message and the two assignments. The reviewer fields are omitted. The later message exists in the HTML source, so the staged display is appropriate for cooperative practice only. The three starter guides are public. Avoid putting an answer in a visible field. A fresh exercise is a draft until practitioners independently validate the facts, decision rights and acceptable alternatives.
+
+The response JSON records both drafts, the rationale and the visible brief. The workshop checks the entire visible brief against the current case before opening a response. Two reviewers need the same unchanged guide. The Review desk rejects differing briefs or guides when comparing their reviewed files. These checks cannot authenticate an author, detect coaching or recover a lost guide. Keep the original private file with each version.
+
+The three ratings concern the outcome, respect for limits and quality of communication. A boundary violation must remain visible in the rating and reviewer notes even if the other two criteria are met. Document plausible alternative approaches. A participant who explains why no change is justified may be right. Do not infer capability from keyword matches or count this writing exercise as a computer-use run.
+
+Use synthetic information throughout. Get consent before collecting replies. Share only the participant exercise for a private trial. A reviewed record includes the answer guide and both replies. Public examples should be treated as exposed practice material.

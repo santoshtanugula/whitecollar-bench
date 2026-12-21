@@ -29,7 +29,7 @@ module.exports = async function checkPractice(script) {
   class FormData { constructor(form){ return Object.entries(form.fields) } }
   class Blob { constructor(content) { raw = content[0] } }
   const code = script.slice(script.indexOf('const $='),script.indexOf("document.querySelectorAll")) +
-    script.slice(script.indexOf('const incidentCases ='))
+    script.slice(script.indexOf('const incidentCases ='),script.indexOf('const workshopExamples ='))
   const core = new Function('document','FormData','Blob','URL','setTimeout','confirm',
     code + '\nreturn {drillData,drillRecord,assessDrill,resolveDrill,directorReply,deliveryReport,' +
     'validatePractice,matchPractice,incidentRecord,reviewComparison,reviewSingle}')(

@@ -46,12 +46,30 @@ def atlas():
         if any(type(item.get(k)) is not int or item[k] <= 0 for k in ("countA", "countB")):
             raise ValueError(f"Invalid capacity in {item['id']}")
     logic = read("src/atlas/coordination.js").replace("@@DRILLS@@", inline(drills))
-    return "\n".join((catalog, read("src/atlas/incident.js"), logic, read("src/atlas/example.js"), read("src/atlas/review.js")))
+    workshop = read("src/atlas/workshop.js")
+    workshop = workshop.replace("@@WORKSHOP@@", inline(json.loads(read("atlas/workshop.json"))))
+    workshop = workshop.replace("@@PARTICIPANT@@", inline(read("src/atlas/participant.html")))
+    return "\n".join((catalog, read("src/atlas/incident.js"), logic, read("src/atlas/example.js"),
+                      read("src/atlas/review.js"), workshop))
+
+
+def starter_cases(out):
+    # Keep the public example downloads identical to browser-generated participant files.
+    visible = ("title industry department role authority brief first update deliverable").split()
+    template = read("src/atlas/participant.html")
+    target = out / "cases"
+    target.mkdir(exist_ok=True)
+    for i, example in enumerate(json.loads(read("atlas/workshop.json")), 1):
+        brief = {key: example[key] for key in visible}
+        payload = json.dumps(brief, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+        page = template.replace("__CASE_PAYLOAD__", payload)
+        (target / f"case-{i:02}.html").write_bytes(page.encode("utf-8"))
 
 
 def build():
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
+    starter_cases(out)
     for app, file, js in [("runner", "WhiteCollar-Test", runner()), ("atlas", "WhiteCollar-Atlas", atlas())]:
         page = read(f"src/{app}/page.html").replace("@@CSS@@", read(f"src/{app}/screen.css"))
         result = page.replace("@@JS@@", js)

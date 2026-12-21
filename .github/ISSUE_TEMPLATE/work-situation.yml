@@ -1,0 +1,48 @@
+name: Suggest a fictional work situation
+description: Describe a decision from a field you know. No code or attachments needed.
+title: "[Case idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a **public** discussion. Share an invented example only.
+        Leave out personal or client information, screenshots, real records,
+        participant replies and private rating guides.
+  - type: input
+    id: setting
+    attributes:
+      label: Who makes the decision?
+      description: Name the sector, function and role. Avoid employer names.
+      placeholder: Education, admissions, centre coordinator
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: What must they deliver, with which authority?
+      description: Mention their tools, what they can change and who has to approve it.
+      placeholder: Revise the seat allocation sheet and draft a message. A supervisor must approve any capacity increase.
+    validations:
+      required: true
+  - type: textarea
+    id: update
+    attributes:
+      label: What changes partway through?
+      description: Provide one invented update that could alter the decision.
+      placeholder: Two confirmed rooms become unavailable after the preliminary count.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What could a reviewer inspect?
+      description: Suggest an observable work product or a mistake to watch for. Leave the private answer key out.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public contribution
+      options:
+        - label: All information here is fictional and suitable for public discussion.
+          required: true

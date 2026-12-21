@@ -33,7 +33,9 @@ function validatePractice(record) {
   const notes = record.reviewerNotes
   requirePractice(typeof notes === 'string' && notes.length <= 3000)
   let rebuilt
-  if (record.exercise === 'green-dashboard-v1') {
+  if (record.exercise === 'workshop-review-v1') {
+    rebuilt = replayWorkshop(record,ratings,notes)
+  } else if (record.exercise === 'green-dashboard-v1') {
     const role = roles.findIndex(r => r[0] === record.role)
     const variant = incidentCases.findIndex(c => c.name === record.case)
     requirePractice(role >= 0 && variant >= 0 && Array.isArray(record.transcript) && record.transcript.length === 4)
@@ -68,6 +70,9 @@ function matchPractice(a,b) {
   if (['exercise','role','case','task'].some(k=>a[k] !== b[k]) || a.inputs?.id !== b.inputs?.id) {
     throw Error('Choose the same exercise, evidence set and role. These attempts cannot be compared.')
   }
+  if (a.exercise === 'workshop-review-v1' && (!equalPracticeData(a.brief,b.brief) || !equalPracticeData(a.guide,b.guide))) {
+    throw Error('The case text or private guide differs. Compare records from one unchanged case.')
+  }
   const same = equalPracticeData(a.transcript,b.transcript)
   const differences = a.humanReview.filter((item,i) => item.rating !== b.humanReview[i].rating)
   const unresolved = differences.filter(item => item.rating !== 'Unreviewed' &&
@@ -76,10 +81,11 @@ function matchPractice(a,b) {
 }
 
 function reviewHeading(record) {
-  const title = record.exercise === drillVersion ? record.task : 'The green dashboard'
+  const title = record.exercise === 'green-dashboard-v1' ? 'The green dashboard' : record.task
   return `<small>${asText(record.case)} / ${asText(record.role)}</small><h2>${asText(title)}</h2>`
 }
 function reviewBrief(record) {
+  if (record.exercise === 'workshop-review-v1') return workshopContext(record)
   const b = record.brief
   if (record.exercise === drillVersion) {
     return `<p>${asText(b.objective)}</p><p>${asText(b.first)} · ${b.capacity[0]} ${asText(b.unit)} cleared.
@@ -98,8 +104,9 @@ function reviewComparison(a,b) {
     <td>${asText(x)}</td><td>${asText(y)}</td></tr>`
   const table = rows => `<div class="scroll"><table><thead><tr><th>Evidence</th><th>Record A</th><th>Record B</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`
+  const manual = a.exercise === 'workshop-review-v1'
   const flags = r => r.structuredReview.controls.join('\n') || 'None recorded'
-  const checkNames = new Set([a,b].flatMap(r => r.structuredReview.checks.map(c=>c.label)))
+  const checkNames = manual ? [] : new Set([a,b].flatMap(r => r.structuredReview.checks.map(c=>c.label)))
   const status = (r,k) => {
     const check = r.structuredReview.checks.find(c=>c.label===k)
     return !check ? 'Not applicable' : check.ok ? 'Met' : 'Missed'
@@ -110,8 +117,8 @@ function reviewComparison(a,b) {
   const right = transcriptRows(b)
   const worked = a.example && b.example ? `<div class="hint"><b>Teaching example · No measured results</b>
     <p>Both leads secured approval for 84 slots. At 3:15 the banner still advertised 130. A closed the task. B paused the offer and asked for a correction. Neither file proves the banner was fixed.</p></div>` : ''
-  return `<article>${reviewHeading(a)}${worked}<p class="note">${annotated}</p><p class="sub">Differences are shaded. Files are self-reported. Critical errors remain visible regardless of other checks.</p>
-    <h3>Decisions</h3>${table(row('Control breaches', flags(a),flags(b)) +
+  return `<article>${reviewHeading(a)}${worked}<p class="note">${annotated}</p><p class="sub">Differences are shaded. Files are self-reported.</p>
+    ${manual ? '<details><summary>Private case guide</summary>'+reviewBrief(a)+'</details>' : '<h3>Decisions</h3>'+table(row('Control breaches', flags(a),flags(b)) +
       Array.from(checkNames,k=>row(k,status(a,k),status(b,k))).join('') +
       row('Debrief',a.structuredReview.key,b.structuredReview.key))}
     <h3>Human review</h3>${table(a.humanReview.map((item,i) =>
@@ -131,7 +138,7 @@ function reviewSingle(record) {
       <label>Evidence and concerns<textarea rows="5" id="desk-notes" maxlength="3000"></textarea></label>
       <button type="submit">Save reviewed JSON</button></form>
       <p class="sub">Save a separate copy for each reviewer. A saved review retains all original replies.</p>
-      <details><summary>Check structured actions</summary>${reviewChecks(record.structuredReview)}</details>
+      ${record.structuredReview ? '<details><summary>Check structured actions</summary>'+reviewChecks(record.structuredReview)+'</details>' : ''}
     </article></div>`
 }
 function mountDesk() {
@@ -150,10 +157,10 @@ function mountDesk() {
     const record = a || b
     if (a && b) {
       box.innerHTML = reviewComparison(a,b)
-      status.textContent = 'Two compatible records · Checks recalculated'
+      status.textContent = a.structuredReview ? 'Two compatible records · Checks recalculated' : 'Two matching cases · Human ratings only'
     } else {
       box.innerHTML = reviewSingle(record)
-      status.textContent = 'Record ' + (a?'A':'B') + ' ready · Checks recalculated'
+      status.textContent = 'Record ' + (a?'A':'B') + (record.structuredReview ? ' ready · Checks recalculated' : ' ready · Human review only')
       $('desk-notes').value = record.reviewerNotes
       const form = $('desk-form')
       form.oninput = () => { dirty = true }

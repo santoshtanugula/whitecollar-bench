@@ -105,3 +105,7 @@ require('./practice.cjs')(atlas).catch(error => {
   console.error(error)
   process.exitCode = 1
 })
+require('./workshop.cjs')(atlas).catch(error => {
+  console.error(error)
+  process.exitCode = 1
+})

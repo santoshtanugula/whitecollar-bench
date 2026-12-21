@@ -53,6 +53,20 @@ Save an attempt as JSON. Open it in **Review desk** to add ratings. Load a secon
 
 Everything stays in your browser unless you choose to share a download. Saved records include drafts and reviewer notes. Use fictional information. See [review limits and interpretation](PROTOCOL.md#coordination-and-comparison).
 
+## Bring a case from your field
+
+Think of one task where a late message changed what a colleague should do. [Suggest a fictional example](https://github.com/santoshtanugula/whitecollar-test/issues/new?template=work-situation.yml) or make a playable version offline in **Case workshop**. No programming is needed. See the [contributor guide](CONTRIBUTING.md) for what belongs in a public proposal.
+
+Try one of these standalone exercises first. Download the HTML and open it locally. Write a first response, receive new information and revise the work. Each is a public teaching example with a guide in the repository.
+
+| Download | Role | Assignment |
+| --- | --- | --- |
+| [Two teams, one saving](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-01.html) | Portfolio manager | Brief a steering committee on the savings forecast |
+| [A second try at the queue](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-02.html) | Senior specialist | Coach a trainee while protecting a private conversation |
+| [A speaker drops out](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-03.html) | Programme coordinator | Revise a run sheet and respond to a sponsor |
+
+For a private trial, open the Atlas and choose **Case workshop**. Write a new case, adapt a starter or select **Turn into a case** from a Work atlas card. Save both files. Keep the private case JSON and give only the exercise HTML to the participant. They return a response JSON. Open the matching case in the workshop and load their response for human review. The reviewed file contains the guide and both drafts.
+
 ## Build and check
 
 Use Python 3.10 or later and Node.js 18 or later. No package installation is required.
@@ -69,7 +83,7 @@ On Windows, use `py -3 build.py` if Python is available through the launcher.
 - `src/runner/` separates grading, the simulated workspace, timed sessions and reporting.
 - `atlas/` contains the editable professional cases and activity catalogue. The coordination briefs live in `atlas/drills.json`.
 - `src/atlas/` contains the catalogue interface and team exercises and review desk.
-- `dist/` contains self-contained builds. Edit source files and rebuild.
+- `dist/` contains self-contained builds. The three standalone practice files in `dist/cases/` are generated from `atlas/workshop.json` and `src/atlas/participant.html`. Edit source files and rebuild.
 
 This repository covers the browser editions. It can import compatible historical Windows results. A native Windows execution tool is outside this distribution.
 

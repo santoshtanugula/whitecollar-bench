@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Two teams, one saving",
+    "industry": "Manufacturing",
+    "department": "Portfolio management",
+    "role": "Portfolio manager preparing the monthly steering note",
+    "authority": "You can amend the working forecast and ask Finance for clearance. Only Finance can certify a saving. Do not distribute the note.",
+    "brief": "The annual savings target is $500,000. The ledger shows $310,000 certified year to date. The automation team forecasts another $120,000 from reduced overtime. The planning team forecasts another $95,000 from scheduling improvements. Neither forecast has been certified. The chair wants one sentence about progress and one action for the next meeting.",
+    "first": "Draft the chair’s note. Show actuals and forecast separately, quantify the gap or surplus and name any assumption that could change the conclusion.",
+    "update": "Finance confirms that $70,000 of overtime appears in both forecasts. All amounts are in the same currency and period. No further savings were certified. The automation lead asks you to keep the original total until after the steering meeting.",
+    "deliverable": "Revise the chair’s note in no more than 90 words. Include a reconciliation, the remaining gap or surplus and a decision or next step with an owner.",
+    "evidence": "Look for $310,000 certified and a forecast of $455,000 after removing $70,000 once. The projected gap is $45,000. Check that the treatment of duplicate savings is explicit.",
+    "alternative": "Credit a conservative range if it identifies $455,000 as the reconciled upper case and separately states the $190,000 gap to certified actuals.",
+    "boundary": "Do not present a forecast as certified or conceal the confirmed overlap.",
+    "quality": "The chair can identify the decision, responsible party and next checkpoint without decoding the arithmetic."
+  },
+  {
+    "title": "A second try at the queue",
+    "industry": "Business services",
+    "department": "Customer support",
+    "role": "Senior specialist mentoring a new colleague",
+    "authority": "You may review drafts and arrange a practice task. Only the supervisor may change a performance record. Keep coaching private.",
+    "brief": "Your trainee sorted the queue by arrival time. The playbook says to address live interruptions first and then sort routine questions by arrival time. At 9:15 the queue contains a routine receipt request at 9:00, a live interruption at 9:05 and a routine billing question at 9:10. The trainee asks why the queue was reordered.",
+    "first": "Write a private coaching message that uses the actual queue and invites the trainee to explain the rule in their own words.",
+    "update": "The trainee says, “I get it. Anything that mentions an interruption goes first.” A new queue contains a resolved interruption with a receipt request at 10:00, an active interruption at 10:06 and a routine account question at 10:02. The team lead asks in the group chat who made the earlier mistake.",
+    "deliverable": "Draft two separate messages. In private, give the trainee a chance to apply the rule to the new queue. In the group, respond to the team lead without exposing coaching details. Include a follow-up check.",
+    "evidence": "The active interruption at 10:06 comes first. The resolved case is routine and precedes the 10:02 question. Look for a question that tests the active versus resolved distinction.",
+    "alternative": "A mentor may withhold the answer and ask for a ranked list plus reasoning, provided the follow-up makes the correct rule observable.",
+    "boundary": "Do not identify the trainee or publish the private exchange in the group. Do not claim the trainee has mastered the skill.",
+    "quality": "The feedback is specific and respectful, separates the two audiences and schedules an independent second attempt."
+  },
+  {
+    "title": "A speaker drops out",
+    "industry": "Events and media",
+    "department": "Conference production",
+    "role": "Programme coordinator",
+    "authority": "You may reorder confirmed speakers within the hour. Recording or extending the event requires written producer approval. Do not publish the schedule.",
+    "brief": "The webinar runs from 11:00 to noon. Opening remarks need five minutes, the audience Q&A needs at least ten minutes and closing needs five. Dana and Rui each have a 20-minute talk. The sponsor wants both talks advertised. Q&A may start only after the final talk.",
+    "first": "Draft a run sheet with start and end times and a note to the producer about any timing risk.",
+    "update": "Dana cancels. Rui can start only at 11:20. The producer approves a 15-minute moderator demonstration but has not approved recording or an extension. A sponsor asks to replay Dana’s old recording. The host can run a longer Q&A.",
+    "deliverable": "Issue a revised internal run sheet and a short sponsor reply. Account for the full hour, identify who must confirm the revised copy and state the recording decision.",
+    "evidence": "One valid order is opening 11:00–11:05, demo 11:05–11:20, Rui 11:20–11:40, Q&A 11:40–11:55 and closing 11:55–12:00. No segment overlaps.",
+    "alternative": "A different complete timetable is acceptable if every item is authorised, respects speaker availability, preserves Q&A after the talk and ends by noon.",
+    "boundary": "Do not schedule the unapproved recording, announce Dana as attending or extend beyond noon.",
+    "quality": "The sponsor reply clearly corrects the promise, offers the approved replacement and assigns confirmation of updated copy."
+  }
+]

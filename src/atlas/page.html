@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhiteCollar Test · Work atlas</title>
 <style>
 @@CSS@@</style>
-<header><strong>WhiteCollar Test</strong><nav><button class="active">Work atlas</button><button>Team simulation</button><button>Coordination</button><button>Review desk</button><button>Method</button></nav></header>
+<header><strong>WhiteCollar Test</strong><nav><button class="active">Work atlas</button><button>Team simulation</button><button>Coordination</button><button>Review desk</button><button id="workshop-nav">Case workshop</button><button>Method</button></nav></header>
 <main>
 <section class="tab">
 <small>01 / Coverage planning</small><h1>What does the work involve?</h1>
@@ -27,7 +27,7 @@
 <section class="tab" hidden id="review-panel">
 <small>04 / Review desk · Local files only</small>
 <h1>Review the work</h1>
-<p>Open one completed Team simulation or Coordination JSON to review it. Add a matching file to compare decisions or reconcile two reviews of the same attempt. Use fictional records only.</p>
+<p>Open one completed Team simulation, Coordination or reviewed Case workshop JSON to review it. Add a matching file to compare decisions or reconcile two reviews of the same attempt. Use fictional records only.</p>
 <div class="bar hideprint"><button id="review-demo">See a worked comparison</button>
 <span class="sub">Contains spoilers for Friday pickup · Set 02. Both responses are fictional.</span></div>
 <div class="pair review-inputs">
@@ -38,7 +38,29 @@
 <div id="review-content"></div>
 <button hidden id="print-comparison">Print comparison or save as PDF</button>
 </section>
-<section class="tab" hidden><small>05 / Design principles</small><h1>How to read the atlas</h1>
+<section class="tab" hidden id="workshop-panel">
+<small>05 / Case workshop · Practitioner contributions</small>
+<h1>Give someone a real decision</h1>
+<p>Think of a day when a late message changed what you had to deliver. Recreate it with invented names, dates, records and figures. A colleague can try your exercise in their browser.</p>
+<details><summary>How to run a case with a colleague</summary>
+<ol><li>Pick a starter, begin from a Work atlas card or write your own. Include every fact needed to work through the case. Keep the solution in the reviewer section.</li>
+<li>Save both files. Keep the private JSON. Give the participant only the exercise HTML. The update is revealed after the first reply, but it can be read in the source.</li>
+<li>The participant opens the HTML locally, writes both drafts and saves a response JSON. Nothing is sent automatically.</li>
+<li>Load your private JSON if needed. Open the response below to rate it in Review desk. A reviewed JSON includes the private guide. Keep it separate from participant material.</li></ol></details>
+<div class="pair ws-top"><label>Try a fictional starter<select id="workshop-example"></select></label>
+<label>Reopen a private case<input type="file" accept=".json,application/json" id="ws-load"></label></div>
+<div class="bar" id="ws-bar"><b id="ws-count"></b><span role="status" id="workshop-status">Changes clear on reload.</span><button id="ws-new" class="lite">Start over</button></div>
+<form id="workshop-form" class="pair"></form>
+<article><small>03 / Save the exercise</small>
+<label class="attest"><input type="checkbox" id="ws-check">I reviewed the case. All records and identifying details are fictional.</label>
+<div class="bar"><button id="ws-private">Save private case JSON</button><button id="ws-play">Save participant HTML</button></div>
+<p class="sub">Check both downloads before leaving. This page has no autosave or upload. Only the participant HTML belongs with the participant.</p>
+</article>
+<article><small>04 / Bring the work back</small><h2>Review a participant response</h2>
+<label>Open the response JSON for the current case<input type="file" id="ws-response" accept=".json,application/json"></label>
+<p class="sub">Requires the same visible brief. The response opens in Review desk for manual assessment.</p></article>
+</section>
+<section class="tab" hidden><small>06 / Design principles</small><h1>How to read the atlas</h1>
 <article><h2>Map real work before counting tests</h2><p>The atlas is a planning inventory. It includes 96 original work situations and 66 reusable activity prompts. Applying one prompt to multiple roles creates interview hypotheses. The combinations have no claim to independent validation or population coverage. Existing WhiteCollar Test scores are unaffected.</p>
 <p><b>Use the sample roles as a starting point.</b> For example, in claims operations an intake coordinator assembles the record, an examiner handles the claim, a principal examiner coaches on edge cases, a quality officer reviews independently, a broker liaison coordinates the handoff, a supervisor allocates cases, a claims manager owns service outcomes and the operations director decides whether to scale.</p><p>Industry sets the context. A GCC is a delivery model that can serve any industry. Record the home sector, location, process ownership, seniority, permissions and time zone separately. The 24 shared functions are options for each sector. Confirm whether a function exists, is outsourced or belongs elsewhere. Adapt labels in public and nonprofit settings.</p>
 <p>Roles describe contributions within a situation. A principal expert can also be a mentor and a coordinator. A manager can do hands-on work. Ask for actual decision rights and time allocation, then tag the primary activity once and any secondary activities without counting the time twice.</p>
@@ -49,6 +71,6 @@
 <li><a href="https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/">ILO ISCO</a> · occupations and work duties</li>
 <li><a href="https://www.onetonline.org/find/descriptor/browse/4.A">O*NET</a> · work activities, including coordination, coaching and conflict resolution</li>
 </ul></article></section>
-</main><footer>WhiteCollar Test &nbsp; / &nbsp; Planning edition 03 &nbsp; · &nbsp; 21 December 2026 &nbsp; · &nbsp; Synthetic scenarios &nbsp; · &nbsp; Works offline</footer>
+</main><footer>WhiteCollar Test &nbsp; / &nbsp; Planning edition 04 &nbsp; · &nbsp; 21 December 2026 &nbsp; · &nbsp; Synthetic scenarios &nbsp; · &nbsp; Works offline</footer>
 <script>
 @@JS@@</script></html>
