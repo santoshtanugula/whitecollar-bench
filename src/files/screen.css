@@ -16,3 +16,6 @@
 #filelab code{overflow-wrap:anywhere}
 @media(max-width:780px){#filelab .pair{grid-template-columns:minmax(0,1fr)}#filelab .steps li{font-size:12px}}
 @media print{#filelab .scroll{max-height:none;overflow:visible}#filelab .scroll table{min-width:0}#filelab article{break-inside:auto}#filelab tr{break-inside:avoid}}
+#filelab .fresh{border-top:4px solid #b77921;background:#fffdf7}
+#filelab .fresh .pair{align-items:center}
+#filelab .fresh p:empty{display:none}

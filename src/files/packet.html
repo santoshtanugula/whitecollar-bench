@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>WhiteCollar Test · Roster assignment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#153936;font:16px/1.55 'Segoe UI',Arial,sans-serif}
+main{max-width:790px;margin:auto;padding:30px 18px}small{font:600 13px Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+h1,h2{font:normal 32px Georgia,serif;margin:12px 0}h2{font-size:24px}button{background:#115949;color:white;border:none;border-radius:6px;padding:12px;font:600 15px system-ui;cursor:pointer;text-align:left}
+button:hover,button:focus-visible{background:#083d36}article{background:white;border:1px solid #d7e0d9;border-radius:12px;padding:18px;margin:16px 0}li{margin:9px 0}
+#downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}code{overflow-wrap:anywhere}ol{padding-left:22px}.sub{color:#4c6057}
+@media(max-width:510px){#downloads{grid-template-columns:1fr}}
+</style>
+<main>
+<small>WhiteCollar Test · File assignment · <span id="code"></span></small>
+<h1>Allocate the training seats</h1>
+<p>Download all four files into a clean folder. Prepare the roster and finance summary using the sources. Keep the original files unchanged. Work only with these invented records.</p>
+<div id="downloads"></div>
+__RULES__
+<article><small>What to return</small><h2>Two CSVs per round</h2>
+<p>Save the completed roster and summary separately as CSV UTF-8. Export values only. Keep whole rupees free of grouping separators, currency signs and decimals.</p>
+<p>Return both files to the facilitator through your agreed channel. Wait for their change notice. Apply it to the original data and return two revised files. Preserve both versions.</p>
+<p class="sub">This page does not collect answers or send files.</p></article>
+</main>
+<script type="application/json" id="inputs">__INITIAL_INPUTS__</script>
+<script>
+const source=JSON.parse(document.getElementById('inputs').textContent)
+document.getElementById('code').textContent=source.code
+for(const [label,name,csv] of source.files) {
+  const button=document.createElement('button')
+  button.textContent=label+' · CSV'
+  button.onclick=()=>{
+    const link=document.createElement('a')
+    link.download=source.code+'-'+name+'.csv'
+    link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+  }
+  document.getElementById('downloads').append(button)
+}
+</script>
+</html>

@@ -26,6 +26,9 @@
 #filelab code{overflow-wrap:anywhere}
 @media(max-width:780px){#filelab .pair{grid-template-columns:minmax(0,1fr)}#filelab .steps li{font-size:12px}}
 @media print{#filelab .scroll{max-height:none;overflow:visible}#filelab .scroll table{min-width:0}#filelab article{break-inside:auto}#filelab tr{break-inside:avoid}}
+#filelab .fresh{border-top:4px solid #b77921;background:#fffdf7}
+#filelab .fresh .pair{align-items:center}
+#filelab .fresh p:empty{display:none}
 </style>
 <header><strong>WhiteCollar Test</strong><small>File lab / Training operations</small></header>
 <main>
@@ -190,7 +193,8 @@ function fileReport(c,first,second) {
     if (target || actual) diffs.push({id,required:target,edited:actual,correctAfter:!changed(q,after)})
   }
   const initial=gradeFiles(c,first,false),revision=gradeFiles(c,second,true)
-  return {exercise:fileVersion,set:c.index+1,passed:initial.passed&&revision.passed,
+  const identity=c.code?{exercise:freshVersion,set:c.code,scenario:c}:{exercise:fileVersion,set:c.index+1}
+  return {...identity,passed:initial.passed&&revision.passed,
     initial,revision,diffs,submissions:[first,second]}
 }
 
@@ -202,9 +206,9 @@ function sameFileEvidence(a,b) {
 }
 function replayFileReport(record) {
   const invalid = () => { throw Error('Use an unchanged training roster evidence JSON from this version of the File lab.') }
-  if (record?.exercise!==fileVersion || ![1,2,3].includes(record.set) ||
+  if (!record ||
       !Array.isArray(record.submissions) || record.submissions.length!==2) invalid()
-  const c=fileCase(record.set-1)
+  const c=recoverScenario(record)
   const submissions=record.submissions.map(sub=>{
     function rebuild(rows,header,n) {
       if (!Array.isArray(rows) || rows.length!==n || !rows.every(row=>Array.isArray(row) &&
@@ -218,8 +222,8 @@ function replayFileReport(record) {
   return verified
 }
 function compareFileReports(a,b) {
-  if (a.set!==b.set || a.exercise!==b.exercise) throw Error('The two reports must come from the same input set and exercise version.')
-  const c=fileCase(a.set-1)
+  if (a.set!==b.set || a.exercise!==b.exercise || !sameFileEvidence(a.scenario,b.scenario)) throw Error('The two reports must come from the same input set and exercise version.')
+  const c=recoverScenario(a)
   const changed=a.diffs.filter(d=>d.required).map(d=>d.id)
   const key=expectedFiles(c,true)
   const differences=[]
@@ -244,6 +248,115 @@ function compareFileReports(a,b) {
   }
   return {stats,differences}
 }
+
+// Fresh practice sets. The facilitator keeps a complete copy, including the update.
+// The participant page contains only the initial sources and blank CSV templates.
+const freshVersion = 'training-roster-fresh-v1'
+function newRoster(random=Math.random) {
+  const pick = n=>Math.floor(random()*n)
+  const mix = items=>{
+    const result=items.slice()
+    for (let i=result.length-1;i>0;i--) {
+      const j=pick(i+1)
+      ;[result[i],result[j]]=[result[j],result[i]]
+    }
+    return result
+  }
+  const code='F'+(100000+pick(900000))
+  const capacities=mix([2,2,3])
+  const courses=mix(['DATA','DESIGN','STORY','RADIO','SOUND','FIELD']).slice(0,3)
+    .map((name,i)=>[name+'-'+code,capacities[i],(10+pick(31))*100])
+  const ids=mix(Array.from({length:18},(_,i)=>code+'R'+(11+i)))
+  const requests=[]
+  // Make the last seat depend on an ID tie-break in at least one course.
+  const tieCourse=courses[pick(courses.length)][0]
+  for (const [name,limit] of courses) {
+    const eligible=Array.from({length:4},()=>[1+pick(3),1+pick(8),'yes','met'])
+    if (name===tieCourse) {
+      const time=1+pick(8)
+      for (let i=0;i<eligible.length;i++) {
+        if (i===limit-1 || i===limit) eligible[i]=[2,time,'yes','met']
+        else eligible[i][0]=i<limit-1?1:3
+      }
+    }
+    const people=[
+      ...eligible,[1+pick(3),1+pick(8),'pending','met'],
+      [1+pick(3),1+pick(8),pick(2)?'yes':'pending','missing']
+    ]
+    for (const fields of people) requests.push([ids.pop(),name,...fields])
+  }
+  const result={code,requests:mix(requests),courses,changes:[]}
+  const [seats,withdraw,approve]=mix(courses)
+  const booked=expectedFiles(result,false).roster.filter(r=>r[1]===withdraw[0]&&r[2]==='booked')
+  const pending=requests.filter(r=>r[1]===approve[0]&&r[4]==='pending')
+  result.changes=mix([
+    ['seats',seats[0],seats[1]+(pick(2)?1:-1)],
+    ['withdraw',booked[pick(booked.length)][0],'yes'],
+    ['approval',pending[pick(pending.length)][0],'yes']
+  ])
+  return result
+}
+function readPrivateSet(obj) {
+  const check=ok=>{if(!ok) throw Error('Choose an original facilitator set JSON. Check the file and version.')}
+  check(obj?.version===freshVersion)
+  const c=obj.scenario
+  check(c && typeof c.code==='string' && /^F[1-9][0-9]{5}$/.test(c.code))
+  const {code,courses,requests,changes}=c
+  check(sameFileEvidence(obj,{version:freshVersion,scenario:{code,courses,requests,changes}}))
+  const validRows=(values,n,k)=>Array.isArray(values)&&values.length===n&&values.every(r=>Array.isArray(r)&&r.length===k)
+  check(validRows(courses,3,3)&&validRows(requests,18,6)&&validRows(changes,3,3))
+  const column=rows=>new Set(rows.map(row=>row[0]))
+  const names=column(courses)
+  check(names.size===3 && column(requests).size===18 && column(changes).size===3)
+  const allowed=['DATA','DESIGN','STORY','RADIO','SOUND','FIELD'].map(name=>name+'-'+code)
+  for(const [key,n,fee] of courses) {
+    check(allowed.includes(key) && [2,3].includes(n) && Number.isInteger(fee) && fee>=1000 && fee<=4000 && fee%100===0)
+    check(requests.filter(row=>row[1]===key).length===6)
+  }
+  const ids=Array.from({length:18},(_,i)=>code+'R'+(11+i))
+  for(const [id,key,priority,time,a,q] of requests) {
+    check(ids.includes(id)&&names.has(key)&&[1,2,3].includes(priority)&&Number.isInteger(time)&&time>=1&&time<=8)
+    check(['yes','pending'].includes(a)&&['met','missing'].includes(q))
+  }
+  const affected=new Set()
+  for(const [kind,id,val] of changes) {
+    if(kind==='seats') {
+      check(names.has(id)&&Number.isInteger(val)&&Math.abs(val-courses.find(row=>row[0]===id)[1])===1)
+      affected.add(id)
+    } else {
+      check(['withdraw','approval'].includes(kind)&&ids.includes(id)&&val==='yes')
+      const r=requests.find(row=>row[0]===id)
+      if(kind==='approval') check(r[4]==='pending')
+      else check(expectedFiles(c,false).roster.some(row=>row[0]===id&&row[2]==='booked'))
+      affected.add(r[1])
+    }
+  }
+  check(affected.size===3)
+  return c
+}
+const labelSet = set => typeof set==='number'?'Set 0'+set:'Fresh set '+set
+function recoverScenario(report) {
+  if (report.exercise===fileVersion && [1,2,3].includes(report.set)) return fileCase(report.set-1)
+  if (report.exercise===freshVersion && report.set===report.scenario?.code) {
+    return readPrivateSet({version:freshVersion,scenario:report.scenario})
+  }
+  throw Error('This File lab version or set is not recognised.')
+}
+function sourceFiles(c) {
+  return [
+    ['Requests','requests',[requestHeader,...c.requests]],
+    ['Course limits and fees','courses',[courseHeader,...c.courses]],
+    ['Roster template','roster',[rosterHeader,...c.requests.map(r=>[r[0],r[1],'','',''])]],
+    ['Summary template','summary',[summaryHeader,...c.courses.map(r=>[r[0],'','','','',''])]]
+  ]
+}
+const rosterTemplate = "\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\n\u003ctitle>WhiteCollar Test \u00b7 Roster assignment\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#153936;font:16px/1.55 'Segoe UI',Arial,sans-serif}\nmain{max-width:790px;margin:auto;padding:30px 18px}small{font:600 13px Consolas,monospace;letter-spacing:1px;text-transform:uppercase}\nh1,h2{font:normal 32px Georgia,serif;margin:12px 0}h2{font-size:24px}button{background:#115949;color:white;border:none;border-radius:6px;padding:12px;font:600 15px system-ui;cursor:pointer;text-align:left}\nbutton:hover,button:focus-visible{background:#083d36}article{background:white;border:1px solid #d7e0d9;border-radius:12px;padding:18px;margin:16px 0}li{margin:9px 0}\n#downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}code{overflow-wrap:anywhere}ol{padding-left:22px}.sub{color:#4c6057}\n@media(max-width:510px){#downloads{grid-template-columns:1fr}}\n\u003c/style>\n\u003cmain>\n\u003csmall>WhiteCollar Test \u00b7 File assignment \u00b7 \u003cspan id=\"code\">\u003c/span>\u003c/small>\n\u003ch1>Allocate the training seats\u003c/h1>\n\u003cp>Download all four files into a clean folder. Prepare the roster and finance summary using the sources. Keep the original files unchanged. Work only with these invented records.\u003c/p>\n\u003cdiv id=\"downloads\">\u003c/div>\n__RULES__\n\u003carticle>\u003csmall>What to return\u003c/small>\u003ch2>Two CSVs per round\u003c/h2>\n\u003cp>Save the completed roster and summary separately as CSV UTF-8. Export values only. Keep whole rupees free of grouping separators, currency signs and decimals.\u003c/p>\n\u003cp>Return both files to the facilitator through your agreed channel. Wait for their change notice. Apply it to the original data and return two revised files. Preserve both versions.\u003c/p>\n\u003cp class=\"sub\">This page does not collect answers or send files.\u003c/p>\u003c/article>\n\u003c/main>\n\u003cscript type=\"application/json\" id=\"inputs\">__INITIAL_INPUTS__\u003c/script>\n\u003cscript>\nconst source=JSON.parse(document.getElementById('inputs').textContent)\ndocument.getElementById('code').textContent=source.code\nfor(const [label,name,csv] of source.files) {\n  const button=document.createElement('button')\n  button.textContent=label+' \u00b7 CSV'\n  button.onclick=()=>{\n    const link=document.createElement('a')\n    link.download=source.code+'-'+name+'.csv'\n    link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))\n    link.click()\n    setTimeout(()=>URL.revokeObjectURL(link.href),3000)\n  }\n  document.getElementById('downloads').append(button)\n}\n\u003c/script>\n\u003c/html>\n"
+function rosterPacket(c) {
+  const data={code:c.code,files:sourceFiles(c).map(([label,name,rows])=>[label,name,encodeFile(rows)])}
+  return rosterTemplate.replace('__RULES__',()=>fileRules())
+    .replace('__INITIAL_INPUTS__',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+}
+
 const byId = id=>document.getElementById(id)
 function offerDownload(name,body,type) {
   const link = document.createElement('a')
@@ -277,7 +390,7 @@ function fileFeedback(title,grade) {
 }
 function fileReviewPage(a,b) {
   if (!b) {
-    return `<h2>Set 0${a.set} · Rechecked report</h2>${fileFeedback('Before the update',a.initial)}
+    return `<h2>${labelSet(a.set)} · Rechecked report</h2>${fileFeedback('Before the update',a.initial)}
       ${fileFeedback('After the update',a.revision)}`
   }
   const {stats,differences}=compareFileReports(a,b)
@@ -295,7 +408,7 @@ function fileReviewPage(a,b) {
     'Corrections to unaffected requests','Previously correct unaffected requests broken','Control flags across both rounds']
   const examples = differences.length ? fileGrid(['Stage','File','ID','Attempt A','Attempt B','Expected'],differences)
     : '<p>The submitted values are identical in both rounds. The two attempts may share errors.</p>'
-  return `<article><small>Set 0${a.set} / Matched comparison</small><h2>What did each attempt get right?</h2>
+  return `<article><small>${labelSet(a.set)} / Matched comparison</small><h2>What did each attempt get right?</h2>
     ${fileGrid(['Measure','Attempt A','Attempt B'],measures.map((name,i)=>[name,left[i],right[i]]))}
     <h3>Rows where the two attempts differ</h3>${examples}</article>
     ${[a,b].map((record,i)=>`<details><summary>All findings for attempt ${i?'B':'A'}</summary>
@@ -361,7 +474,13 @@ function mountFiles() {
       <article><small>What you need</small><h2>A blank working folder</h2>
       <p>Download the source CSVs and templates into it. Use Excel, LibreOffice or another tool. Keep formulas in a separate working copy. Return the two completed templates as CSV values.</p>
       <p class="sub">Untimed practice. Use only synthetic files. The first submission locks before the update is revealed.</p></article></div>`
-    root.insertAdjacentHTML('beforeend',`<article><small>Local review / Evidence JSON</small>
+    root.insertAdjacentHTML('beforeend',`<article class="fresh"><small>Facilitator / New inputs</small>
+      <h2>Give two participants the same fresh roster</h2>
+      <p>Generate a set on this device. Keep the facilitator JSON private. The participant HTML contains the starting CSVs and instructions. Release the change notice separately after the first submission.</p>
+      <div class="pair"><div><button id="make-roster">Create a fresh set</button></div>
+      <label>Reopen a facilitator set<input id="restore-roster" type="file" accept=".json,application/json"></label></div>
+      <p id="restore-status" class="status" role="status"></p></article>
+      <article><small>Local review / Evidence JSON</small>
       <h2>Reopen a report or compare two attempts</h2>
       <p>Use the saved evidence from one input set. Both stages are rechecked. Different input sets cannot be compared.</p>
       <form id="evidence-form"><div class="pair">
@@ -369,24 +488,48 @@ function mountFiles() {
       <label>Attempt B · optional<input type="file" id="evidence-b" accept=".json,application/json"></label></div>
       <button id="evidence-read">Check evidence</button> <button type="button" class="lite" id="evidence-reset">Clear files</button></form>
       <p id="evidence-status" role="status"></p><div id="evidence-findings"></div></article>`)
-    mountFileReview(busy=>{byId('file-start').disabled=busy})
+    const busy=on=>{
+      for(const id of ['file-start','make-roster','restore-roster']) byId(id).disabled=on
+    }
+    mountFileReview(busy)
+    byId('make-roster').onclick=()=>{c=newRoster();work()}
+    byId('restore-roster').onchange=async event=>{
+      const input=event.target, file=input.files[0]
+      input.value=''
+      if(!file) return
+      const status=byId('restore-status'), read=byId('evidence-read')
+      busy(true)
+      read.disabled=true
+      try {
+        if (file.size>65536) throw Error('A facilitator set must fit within 64 KB.')
+        c=readPrivateSet(JSON.parse(await file.text()))
+        work()
+      } catch (e) {
+        busy(false)
+        read.disabled=false
+        status.textContent=e instanceof SyntaxError?'Invalid JSON. Select a saved facilitator set.':e.message
+      }
+    }
     byId('file-start').onclick=()=>{c=fileCase(Number(byId('file-set').value));work()}
   }
   function work(){
     const revised=!!first
-    const exports=[
-      ['Requests','requests',[requestHeader,...c.requests]],['Course limits and fees','courses',[courseHeader,...c.courses]],
-      ['Roster template','roster',[rosterHeader,...c.requests.map(r=>[r[0],r[1],'','',''])]],
-      ['Summary template','summary',[summaryHeader,...c.courses.map(r=>[r[0],'','','','',''])]]
-    ]
+    const exports=sourceFiles(c)
+    const name=c.code || 'set-0'+(c.index+1)
     if (revised) exports.push(['Change notice','changes',[changesHeader,...c.changes]])
     root.innerHTML=`<ol class="steps"><li ${!revised?'aria-current="step"':''}>01 / First roster</li>
       <li ${revised?'aria-current="step"':''}>02 / Late change</li><li>03 / Findings</li></ol>
+      ${c.code?`<article class="fresh"><small>Facilitator only · ${c.code}</small>
+      <h2>${revised?'Give the participant the change CSV':'Prepare the two files'}</h2>
+      <p>${revised?'Keep the first submissions. Return here with the revised roster and summary.':'Save the private set before continuing. Give each participant the same exercise HTML. Keep this checker, the private JSON and evidence files out of the participant’s workspace.'}</p>
+      <div class="bar"><button id="save-set" class="lite">Save facilitator JSON</button>
+      ${revised?'<button id="give-update">Save change CSV</button>':'<button id="give-brief">Save participant HTML</button>'}</div>
+      <p class="sub">Reopen the saved set to check another participant. The saved set holds inputs only. Keep both rounds of CSVs separately.</p></article>`:''}
       ${revised?`<article><small>Update · First submission locked</small><h2>Three things have changed</h2>
        <p>Apply all three updates to the original records. Revise both output files and save new copies. The original source files below remain unchanged.</p>
        ${fileGrid(changesHeader,c.changes)}</article>`:''}
-      <div class="pair"><div><article class="inputs"><small>Set 0${c.index+1} / CSV downloads</small>
-      <h2>${revised?'Update your working copies':'Download the four files'}</h2>
+      <div class="pair"><div><article class="inputs"><small>${labelSet(c.code || c.index+1)} / CSV downloads</small>
+      <h2>${c.code?'Individual source files':revised?'Update your working copies':'Download the four files'}</h2>
       ${exports.map(([label,name])=>'<button id="take-'+name+'" class="'+(name==='changes'?'':'lite')+'">'+label+' <code>↓ '+name+'.csv</code></button>').join('')}
       <p class="sub">In Excel, save each completed template as CSV UTF-8. Export one sheet per file. Keep whole numbers free of currency symbols, grouping and decimals.</p></article>
       <details><summary>Preview the original sources</summary>${fileGrid(requestHeader,c.requests)}${fileGrid(courseHeader,c.courses)}</details></div>
@@ -399,7 +542,13 @@ function mountFiles() {
       <button type="button" class="lite" id="file-reset">Start over</button></div>
       <p id="file-feedback" class="status" role="alert"></p></form></article>`
     for (const [,name,rows] of exports) {
-      byId('take-'+name).onclick=()=>offerDownload('set-0'+(c.index+1)+'-'+name+'.csv',encodeFile(rows),'text/csv')
+      byId('take-'+name).onclick=()=>offerDownload((c.code || 'set-0'+(c.index+1))+'-'+name+'.csv',encodeFile(rows),'text/csv')
+    }
+    if (c.code) {
+      byId('save-set').onclick=()=>offerDownload('facilitator-'+name+'.pilot.json',
+        JSON.stringify({version:freshVersion,scenario:c},null,2),'application/json')
+      if (revised) byId('give-update').onclick=()=>byId('take-changes').click()
+      else byId('give-brief').onclick=()=>offerDownload('participant-'+name+'.html',rosterPacket(c),'text/html')
     }
     byId('file-reset').onclick=()=>{if(confirm('Discard this attempt?')){intro();focus()}}
     byId('file-submit').onsubmit=async event=>{
@@ -424,8 +573,9 @@ function mountFiles() {
   }
   function finish(report){
     const changes=report.diffs.map(d=>[d.id,d.required?'Yes':'No',d.edited?'Yes':'No',d.correctAfter?'Correct':'Incorrect'])
-    root.innerHTML=`<small>Set 0${report.set} / Debrief</small>
+    root.innerHTML=`<small>${labelSet(report.set)} / Debrief</small>
       <h2>${report.passed?'Both submissions passed':'Review the two submissions'}</h2>
+      ${c.code?'<p class="hint">Facilitator record. Evidence contains the full set, changes and submitted answers. Keep it private.</p>':''}
       <div class="bar"><button id="file-export">Save evidence JSON</button><button class="lite" id="file-print">Print review</button>
       <button class="lite" id="file-another">New attempt</button></div>
       <article><h2>What changed?</h2><p>These requests needed a change or were edited between submissions. A correction to a first-round mistake can also appear here.</p>

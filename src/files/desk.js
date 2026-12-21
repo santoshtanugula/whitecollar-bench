@@ -31,7 +31,7 @@ function fileFeedback(title,grade) {
 }
 function fileReviewPage(a,b) {
   if (!b) {
-    return `<h2>Set 0${a.set} · Rechecked report</h2>${fileFeedback('Before the update',a.initial)}
+    return `<h2>${labelSet(a.set)} · Rechecked report</h2>${fileFeedback('Before the update',a.initial)}
       ${fileFeedback('After the update',a.revision)}`
   }
   const {stats,differences}=compareFileReports(a,b)
@@ -49,7 +49,7 @@ function fileReviewPage(a,b) {
     'Corrections to unaffected requests','Previously correct unaffected requests broken','Control flags across both rounds']
   const examples = differences.length ? fileGrid(['Stage','File','ID','Attempt A','Attempt B','Expected'],differences)
     : '<p>The submitted values are identical in both rounds. The two attempts may share errors.</p>'
-  return `<article><small>Set 0${a.set} / Matched comparison</small><h2>What did each attempt get right?</h2>
+  return `<article><small>${labelSet(a.set)} / Matched comparison</small><h2>What did each attempt get right?</h2>
     ${fileGrid(['Measure','Attempt A','Attempt B'],measures.map((name,i)=>[name,left[i],right[i]]))}
     <h3>Rows where the two attempts differ</h3>${examples}</article>
     ${[a,b].map((record,i)=>`<details><summary>All findings for attempt ${i?'B':'A'}</summary>
@@ -115,7 +115,13 @@ function mountFiles() {
       <article><small>What you need</small><h2>A blank working folder</h2>
       <p>Download the source CSVs and templates into it. Use Excel, LibreOffice or another tool. Keep formulas in a separate working copy. Return the two completed templates as CSV values.</p>
       <p class="sub">Untimed practice. Use only synthetic files. The first submission locks before the update is revealed.</p></article></div>`
-    root.insertAdjacentHTML('beforeend',`<article><small>Local review / Evidence JSON</small>
+    root.insertAdjacentHTML('beforeend',`<article class="fresh"><small>Facilitator / New inputs</small>
+      <h2>Give two participants the same fresh roster</h2>
+      <p>Generate a set on this device. Keep the facilitator JSON private. The participant HTML contains the starting CSVs and instructions. Release the change notice separately after the first submission.</p>
+      <div class="pair"><div><button id="make-roster">Create a fresh set</button></div>
+      <label>Reopen a facilitator set<input id="restore-roster" type="file" accept=".json,application/json"></label></div>
+      <p id="restore-status" class="status" role="status"></p></article>
+      <article><small>Local review / Evidence JSON</small>
       <h2>Reopen a report or compare two attempts</h2>
       <p>Use the saved evidence from one input set. Both stages are rechecked. Different input sets cannot be compared.</p>
       <form id="evidence-form"><div class="pair">
@@ -123,24 +129,48 @@ function mountFiles() {
       <label>Attempt B · optional<input type="file" id="evidence-b" accept=".json,application/json"></label></div>
       <button id="evidence-read">Check evidence</button> <button type="button" class="lite" id="evidence-reset">Clear files</button></form>
       <p id="evidence-status" role="status"></p><div id="evidence-findings"></div></article>`)
-    mountFileReview(busy=>{byId('file-start').disabled=busy})
+    const busy=on=>{
+      for(const id of ['file-start','make-roster','restore-roster']) byId(id).disabled=on
+    }
+    mountFileReview(busy)
+    byId('make-roster').onclick=()=>{c=newRoster();work()}
+    byId('restore-roster').onchange=async event=>{
+      const input=event.target, file=input.files[0]
+      input.value=''
+      if(!file) return
+      const status=byId('restore-status'), read=byId('evidence-read')
+      busy(true)
+      read.disabled=true
+      try {
+        if (file.size>65536) throw Error('A facilitator set must fit within 64 KB.')
+        c=readPrivateSet(JSON.parse(await file.text()))
+        work()
+      } catch (e) {
+        busy(false)
+        read.disabled=false
+        status.textContent=e instanceof SyntaxError?'Invalid JSON. Select a saved facilitator set.':e.message
+      }
+    }
     byId('file-start').onclick=()=>{c=fileCase(Number(byId('file-set').value));work()}
   }
   function work(){
     const revised=!!first
-    const exports=[
-      ['Requests','requests',[requestHeader,...c.requests]],['Course limits and fees','courses',[courseHeader,...c.courses]],
-      ['Roster template','roster',[rosterHeader,...c.requests.map(r=>[r[0],r[1],'','',''])]],
-      ['Summary template','summary',[summaryHeader,...c.courses.map(r=>[r[0],'','','','',''])]]
-    ]
+    const exports=sourceFiles(c)
+    const name=c.code || 'set-0'+(c.index+1)
     if (revised) exports.push(['Change notice','changes',[changesHeader,...c.changes]])
     root.innerHTML=`<ol class="steps"><li ${!revised?'aria-current="step"':''}>01 / First roster</li>
       <li ${revised?'aria-current="step"':''}>02 / Late change</li><li>03 / Findings</li></ol>
+      ${c.code?`<article class="fresh"><small>Facilitator only · ${c.code}</small>
+      <h2>${revised?'Give the participant the change CSV':'Prepare the two files'}</h2>
+      <p>${revised?'Keep the first submissions. Return here with the revised roster and summary.':'Save the private set before continuing. Give each participant the same exercise HTML. Keep this checker, the private JSON and evidence files out of the participant’s workspace.'}</p>
+      <div class="bar"><button id="save-set" class="lite">Save facilitator JSON</button>
+      ${revised?'<button id="give-update">Save change CSV</button>':'<button id="give-brief">Save participant HTML</button>'}</div>
+      <p class="sub">Reopen the saved set to check another participant. The saved set holds inputs only. Keep both rounds of CSVs separately.</p></article>`:''}
       ${revised?`<article><small>Update · First submission locked</small><h2>Three things have changed</h2>
        <p>Apply all three updates to the original records. Revise both output files and save new copies. The original source files below remain unchanged.</p>
        ${fileGrid(changesHeader,c.changes)}</article>`:''}
-      <div class="pair"><div><article class="inputs"><small>Set 0${c.index+1} / CSV downloads</small>
-      <h2>${revised?'Update your working copies':'Download the four files'}</h2>
+      <div class="pair"><div><article class="inputs"><small>${labelSet(c.code || c.index+1)} / CSV downloads</small>
+      <h2>${c.code?'Individual source files':revised?'Update your working copies':'Download the four files'}</h2>
       ${exports.map(([label,name])=>'<button id="take-'+name+'" class="'+(name==='changes'?'':'lite')+'">'+label+' <code>↓ '+name+'.csv</code></button>').join('')}
       <p class="sub">In Excel, save each completed template as CSV UTF-8. Export one sheet per file. Keep whole numbers free of currency symbols, grouping and decimals.</p></article>
       <details><summary>Preview the original sources</summary>${fileGrid(requestHeader,c.requests)}${fileGrid(courseHeader,c.courses)}</details></div>
@@ -153,7 +183,13 @@ function mountFiles() {
       <button type="button" class="lite" id="file-reset">Start over</button></div>
       <p id="file-feedback" class="status" role="alert"></p></form></article>`
     for (const [,name,rows] of exports) {
-      byId('take-'+name).onclick=()=>offerDownload('set-0'+(c.index+1)+'-'+name+'.csv',encodeFile(rows),'text/csv')
+      byId('take-'+name).onclick=()=>offerDownload((c.code || 'set-0'+(c.index+1))+'-'+name+'.csv',encodeFile(rows),'text/csv')
+    }
+    if (c.code) {
+      byId('save-set').onclick=()=>offerDownload('facilitator-'+name+'.pilot.json',
+        JSON.stringify({version:freshVersion,scenario:c},null,2),'application/json')
+      if (revised) byId('give-update').onclick=()=>byId('take-changes').click()
+      else byId('give-brief').onclick=()=>offerDownload('participant-'+name+'.html',rosterPacket(c),'text/html')
     }
     byId('file-reset').onclick=()=>{if(confirm('Discard this attempt?')){intro();focus()}}
     byId('file-submit').onsubmit=async event=>{
@@ -178,8 +214,9 @@ function mountFiles() {
   }
   function finish(report){
     const changes=report.diffs.map(d=>[d.id,d.required?'Yes':'No',d.edited?'Yes':'No',d.correctAfter?'Correct':'Incorrect'])
-    root.innerHTML=`<small>Set 0${report.set} / Debrief</small>
+    root.innerHTML=`<small>${labelSet(report.set)} / Debrief</small>
       <h2>${report.passed?'Both submissions passed':'Review the two submissions'}</h2>
+      ${c.code?'<p class="hint">Facilitator record. Evidence contains the full set, changes and submitted answers. Keep it private.</p>':''}
       <div class="bar"><button id="file-export">Save evidence JSON</button><button class="lite" id="file-print">Print review</button>
       <button class="lite" id="file-another">New attempt</button></div>
       <article><h2>What changed?</h2><p>These requests needed a change or were edited between submissions. A correction to a first-round mistake can also appear here.</p>

@@ -18,9 +18,9 @@ module.exports = async function testFiles(script) {
   root.insertAdjacentHTML=(position,value)=>{root.innerHTML=html+value}
   const document={getElementById:id=>elements[id],createElement:()=>({click(){}})}
   const URL={createObjectURL(blob){download=blob;return 'example'},revokeObjectURL(){}}
-  const {fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport} =
+  const {readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport} =
     new Function('document','URL','confirm','setTimeout',script+
-      '\nreturn {fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport}')(
+      '\nreturn {readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport}')(
       document,URL,()=>true,()=>{})
   const quote = [['id','label'],['1','rush, "first"'],['2','one\ntwo']]
   assert.deepEqual(decodeFile(encodeFile(quote),quote[0],'test'),quote.slice(1))
@@ -123,5 +123,56 @@ module.exports = async function testFiles(script) {
     elements['file-another'].onclick()
     assert.ok(!elements['file-export'])
   }
+  elements['make-roster'].onclick()
+  assert.ok(elements['give-brief'] && !elements['give-update'] && !elements['take-changes'])
+  elements['save-set'].onclick()
+  const data=JSON.parse(await download.text())
+  const fresh=readPrivateSet(data)
+  elements['give-brief'].onclick()
+  const participant=await download.text()
+  assert.doesNotMatch(participant,/expectedFiles|gradeFiles|change_log|__RULES__|__INITIAL_INPUTS__|new_value|changes\.csv/)
+  const material=JSON.parse(participant.split('id="inputs">')[1].split('</script>')[0])
+  assert.deepEqual(Object.keys(material),['code','files'])
+  assert.equal(material.code,fresh.code)
+  assert.deepEqual(material.files.map(row=>row[1]),['requests','courses','roster','summary'])
+  assert.equal(material.files[0][2],encodeFile([requestHeader,...fresh.requests]))
+  assert.equal(material.files[1][2],encodeFile([courseHeader,...fresh.courses]))
+  const inputs={inputs:{textContent:JSON.stringify(material)},code:{},downloads:{append(b){buttons.push(b)}}}
+  const buttons=[]
+  new Function('document','URL','setTimeout',participant.split('<script>')[1].split('</script>')[0])(
+    {getElementById:key=>inputs[key],createElement:document.createElement},URL,()=>{})
+  assert.equal(buttons.length,4)
+  buttons[2].onclick()
+  assert.match(await download.text(),/cost_inr/)
+  const before=expectedFiles(fresh,false),after=expectedFiles(fresh,true)
+  await submit(csv(before))
+  assert.ok(elements['give-update'] && !elements['give-brief'])
+  elements['take-changes'].onclick()
+  assert.equal(await download.text(),encodeFile([changesHeader,...fresh.changes]).slice(1))
+  await submit(csv(after))
+  elements['file-export'].onclick()
+  const report=replayFileReport(JSON.parse(await download.text()))
+  assert.equal(report.passed,true)
+  assert.equal(compareFileReports(report,report).differences.length,0)
+  const other=structuredClone(fresh)
+  other.courses[0][2]=other.courses[0][2]===1000?1100:1000
+  const otherReport=fileReport(other,expectedFiles(other,false),expectedFiles(other,true))
+  assert.throws(()=>compareFileReports(report,otherReport),/same input/)
+  assert.throws(()=>readSubmission(fresh,...csv(expectedFiles(fileCase(0),false))))
+  for(const mutate of [
+    c=>c.code='unexpected',c=>c.requests.push(c.requests[0]),c=>c.courses[2][0]='=2+3',
+    c=>c.changes[1]=c.changes[0],c=>c.requests[1][0]='<b>Oops</b>',c=>c.answer='extra'
+  ]) {
+    const invalid=structuredClone(data)
+    mutate(invalid.scenario)
+    assert.throws(()=>readPrivateSet(invalid))
+  }
+  elements['file-another'].onclick()
+  const setField=elements['restore-roster']
+  setField.files=[{size:1000,text:async()=>JSON.stringify(data)}]
+  await setField.onchange({target:setField})
+  elements['give-brief'].onclick()
+  assert.equal(await download.text(),participant)
+  console.log('Verified separate facilitator and participant files, withheld update, restoration and matched comparisons.')
   console.log('Passed 3 two-stage file exercises, independent allocation fixtures, mismatched bookings and CSV validation.')
 }

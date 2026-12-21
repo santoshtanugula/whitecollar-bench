@@ -93,6 +93,18 @@ The checker reconstructs eligibility, allocation order and fees from the source 
 
 The full pass requires both submissions to match. The change table lists rows affected by the update or edited by the participant. An extra edit may correct a first-round error. An edit alone earns no credit. JSON output includes normalized submitted values, row differences and flags. The checker does not inspect the source folder, formulas, application events or work leading to the result. Do not describe the result as proof of unassisted spreadsheet use.
 
+### Matched file trials
+
+Decide on the permitted tools, help, time budget, retries and outcome measures before starting. Keep spreadsheet-only, GUI automation and programmatic access separate. A script that calculates the right CSVs can check grading without demonstrating computer use. Record prior exposure to this task family.
+
+- Generate one fresh set per planned comparison. Save the facilitator JSON privately before starting. It contains the full scenario including the change. The opening participant HTML omits both the update and grading code. Preserve the exact files and the repository revision.
+- Use a separate session and clean folder for each attempt. Give participants identical opening files. Keep the grader, other participants’ work, the repository and any earlier outputs outside their access. For concurrent trials, collect both first submissions before releasing the update.
+- Record the first pair of files, any format retries and any help given. Release the same change CSV only after the first pair is locked. Keep the revised pair and save evidence per attempt. Reopening a facilitator JSON starts that assignment from scratch. To recover after closing the page, reload the original set and resubmit the retained files in order.
+- Before sharing findings, check that the actual inputs agree with the original private copy. The comparison checks all saved inputs including updates. The short set code alone can repeat. A well-formed file cannot prove provenance, isolation or lack of prior exposure. Evidence files also contain the update.
+- Report planned trials, completed trials, full passes and control breaches. Keep failures to submit and timeouts visible. Record charges, operator minutes and review minutes even when no valid file was produced. Compare each pair on its own inputs. Repeating a set measures repeatability. Drawing a new one varies the data within a single workflow.
+
+Fresh sets draw fictional requests, workshop names, fees and ranking details locally. Each workshop starts with six requests and two or three seats. At least one last seat requires the request ID tie-break. Capacity changes in one workshop, a booked participant withdraws in another and a pending request gains approval in the third. Approval can still leave a prerequisite unmet. The public rules limit what this exercise establishes about unfamiliar work.
+
 ### Replay and comparison
 
 Open the File lab start screen and load one or two saved reports. The checker reconstructs both stages and compares the recorded findings to the recalculated results. It rejects mismatched versions, input sets and inconsistent records. A consistent record cannot prove who performed the exercise.

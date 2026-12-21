@@ -68,6 +68,11 @@ def study():
     return "\n".join((*core, read("src/study/metrics.js"), read("src/study/desk.js")))
 
 
+def file_lab():
+    fresh = read("src/files/fresh.js").replace("@@ROSTER_TEMPLATE@@", inline(read("src/files/packet.html")))
+    return "\n".join((read("src/files/grader.js"), fresh, read("src/files/desk.js")))
+
+
 def starter_cases(out):
     # Keep the public example downloads identical to browser-generated participant files.
     visible = ("title industry department role authority brief first update deliverable").split()
@@ -87,7 +92,7 @@ def build():
     starter_cases(out)
     for app, file, js in [("runner", "WhiteCollar-Test", runner()), ("atlas", "WhiteCollar-Atlas", atlas()),
                           ("study", "WhiteCollar-Study", study()),
-                          ("files", "WhiteCollar-Files", read("src/files/grader.js") + read("src/files/desk.js"))]:
+                          ("files", "WhiteCollar-Files", file_lab())]:
         css = read(f"src/{app}/screen.css")
         if app in ("study", "files"):
             css = read("src/atlas/screen.css").split("/* Team simulation */")[0] + css

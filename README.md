@@ -43,7 +43,18 @@ The quick trial is separate. A four-minute timer covers each timed attempt. Read
 4. Review which requests changed, whether the fees reconcile and whether anyone was booked without clearance. Save evidence JSON.
 5. Choose **New attempt** to reopen a saved report or compare two attempts on the same input set. Both submissions are checked again.
 
-One exercise has three input variations. The checker grades submitted values only. The [file exercise protocol](PROTOCOL.md#file-lab) explains what that evidence can establish. Results are separate from Pilot 04.
+The three fixed sets are for practice. The checker grades submitted values only. The [file exercise protocol](PROTOCOL.md#file-lab) explains what that evidence can establish. Results are separate from Pilot 04.
+
+### Run a matched trial
+
+Choose **Create a fresh set** in the File lab. Each draw varies the requests, fees and late changes. At least one workshop has a tie for its last seat. Both participants face the same decision.
+
+1. **Save facilitator JSON** and **Save participant HTML**. Keep the JSON private. Give each participant a copy of the same HTML in a separate working folder. It includes only the opening instructions, two sources and two templates.
+2. Collect the first two CSVs. Select **Lock files and see the change**, then **Save change CSV**. Give that update to the participant. Keep the first files.
+3. Check the revised pair and **Save evidence JSON**. Choose **New attempt → Reopen a facilitator set** with the original private JSON for the next participant.
+4. On the start screen, load the two evidence files and choose **Check evidence**. Look for missed changes, unnecessary edits and errors that a balanced finance summary can hide.
+
+[Read the matched trial protocol](PROTOCOL.md#matched-file-trials) before a live comparison. The private JSON restores the assignment only. Retain returned CSVs and evidence separately.
 
 ## Check reliability and cost
 

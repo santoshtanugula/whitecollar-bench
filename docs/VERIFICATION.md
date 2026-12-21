@@ -32,7 +32,7 @@ Set 01 of the File lab was run through the browser. The downloaded request and c
 
 Five requests changed. One group lost a seat, a withdrawal promoted a waiting applicant and a new approval displaced a lower-ranked booking. The browser reloaded the [saved evidence](../tests/evidence/roster-browser.json) and recalculated both grades. This checks the CSV path and the allocation rules. It does not measure Excel operation by an AI.
 
-Run the following from the repository root to repeat the automated cross-check on all three public sets.
+Run the following from the repository root to repeat the automated cross-check on the public sets and a reproducible sample of fresh ones.
 
 ```sh
 python build.py
@@ -40,7 +40,21 @@ node tests/check.cjs
 python tests/crosscheck.py
 ```
 
-The cross-check passes synthetic source CSVs to SQLite. It grades the returned files using the built JavaScript checker and compares Set 01 against the saved browser outputs. Across three sets and two stages the test covers 108 request rows and 18 finance rows. Both implementations follow the same published rules. A shared misunderstanding could affect both.
+The cross-check passes synthetic source CSVs to SQLite. It grades the returned files using the built JavaScript checker and compares Set 01 against the saved browser outputs. Across three public sets and 97 generated sets, two stages cover 3,600 request rows and 600 finance rows. The generated sample uses a fixed sequence for software testing. Each generated set also checks for a tie at a booking boundary and an update affecting all three workshops. Both implementations follow the same published rules. A shared misunderstanding could affect both.
+
+## Can two balanced files still be wrong?
+
+Yes. In a separate Chrome check, the facilitator saved a fresh set and reopened it for a second attempt. The participant page provided four starting CSVs. The change notice was supplied separately after the first submission. Both attempts began with the same correct output from SQLite. One reused that output unchanged. The other applied all three updates. The File lab reopened both evidence files together.
+
+| After the change | Original files resubmitted | Recalculated files |
+| --- | ---: | ---: |
+| Roster rows correct | 13 of 18 | 18 of 18 |
+| Finance rows correct | 0 of 3 | 3 of 3 |
+| Affected requests correct | 0 of 5 | 5 of 5 |
+| Finance agrees with submitted roster | Yes | Yes |
+| Control flags | 1 | 0 |
+
+The stale roster kept a withdrawn attendee booked. Its finance summary agreed with the wrong roster. A check limited to the grand total against the submitted rows would have missed the error. Both attempts were deliberate test controls. The input generator was subsequently adjusted to require a tie at the last seat. The table describes the browser check before that adjustment. The automated checks above exercise the updated generator.
 
 ## Other browser checks
 

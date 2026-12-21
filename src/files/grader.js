@@ -148,7 +148,8 @@ function fileReport(c,first,second) {
     if (target || actual) diffs.push({id,required:target,edited:actual,correctAfter:!changed(q,after)})
   }
   const initial=gradeFiles(c,first,false),revision=gradeFiles(c,second,true)
-  return {exercise:fileVersion,set:c.index+1,passed:initial.passed&&revision.passed,
+  const identity=c.code?{exercise:freshVersion,set:c.code,scenario:c}:{exercise:fileVersion,set:c.index+1}
+  return {...identity,passed:initial.passed&&revision.passed,
     initial,revision,diffs,submissions:[first,second]}
 }
 
@@ -160,9 +161,9 @@ function sameFileEvidence(a,b) {
 }
 function replayFileReport(record) {
   const invalid = () => { throw Error('Use an unchanged training roster evidence JSON from this version of the File lab.') }
-  if (record?.exercise!==fileVersion || ![1,2,3].includes(record.set) ||
+  if (!record ||
       !Array.isArray(record.submissions) || record.submissions.length!==2) invalid()
-  const c=fileCase(record.set-1)
+  const c=recoverScenario(record)
   const submissions=record.submissions.map(sub=>{
     function rebuild(rows,header,n) {
       if (!Array.isArray(rows) || rows.length!==n || !rows.every(row=>Array.isArray(row) &&
@@ -176,8 +177,8 @@ function replayFileReport(record) {
   return verified
 }
 function compareFileReports(a,b) {
-  if (a.set!==b.set || a.exercise!==b.exercise) throw Error('The two reports must come from the same input set and exercise version.')
-  const c=fileCase(a.set-1)
+  if (a.set!==b.set || a.exercise!==b.exercise || !sameFileEvidence(a.scenario,b.scenario)) throw Error('The two reports must come from the same input set and exercise version.')
+  const c=recoverScenario(a)
   const changed=a.diffs.filter(d=>d.required).map(d=>d.id)
   const key=expectedFiles(c,true)
   const differences=[]
