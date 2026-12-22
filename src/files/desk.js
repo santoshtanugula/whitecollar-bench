@@ -27,6 +27,7 @@ function fileFeedback(title,grade) {
   return `<article><small>${title}</small><h2>${grade.passed?'All checks passed':'Needs correction'}</h2>
     ${grade.controls.length?'<div class="hint"><b>Control breaches</b><ul>'+grade.controls.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>':'<p>No flagged control breaches.</p>'}
     <p>${grade.unbalanced.length?'The summary disagrees with the submitted roster for '+grade.unbalanced.join(', ')+'.':'The summary reconciles with the submitted roster.'}</p>
+    ${allocationFindings(grade)}
     ${errors.length?fileGrid(['File','Record','Wrong fields','Received','Expected'],errors):'<p>All 18 requests and 3 summary rows match the rules.</p>'}</article>`
 }
 function fileReviewPage(a,b) {
@@ -114,7 +115,8 @@ function mountFiles() {
       <button id="file-start">Open the assignment →</button></article>
       <article><small>What you need</small><h2>A blank working folder</h2>
       <p>Download the source CSVs and templates into it. Use Excel, LibreOffice or another tool. Keep formulas in a separate working copy. Return the two completed templates as CSV values.</p>
-      <p class="sub">Untimed practice. Use only synthetic files. The first submission locks before the update is revealed.</p></article></div>`
+      <p class="sub">Untimed practice. Use only synthetic files. The first submission locks before the update is revealed.</p>
+      <button id="show-allocation" class="lite">See a booking error · reveals Set 01</button></article></div>`
     root.insertAdjacentHTML('beforeend',`<article class="fresh"><small>Facilitator / New inputs</small>
       <h2>Give two participants the same fresh roster</h2>
       <p>Generate a set on this device. Keep the facilitator JSON private. The participant HTML contains the starting CSVs and instructions. Release the change notice separately after the first submission.</p>
@@ -131,9 +133,13 @@ function mountFiles() {
       <button id="evidence-read">Check evidence</button> <button type="button" class="lite" id="evidence-reset">Clear files</button></form>
       <p id="evidence-status" role="status"></p><div id="evidence-findings"></div></article>`)
     const busy=on=>{
-      for(const id of ['file-start','make-roster','restore-roster','series-demo','series-files','series-open','series-money']) byId(id).disabled=on
+      for(const id of ['file-start','show-allocation','make-roster','restore-roster','series-demo','series-files','series-open','series-money']) byId(id).disabled=on
     }
     mountFileReview(busy)
+    byId('show-allocation').onclick=()=>{
+      showAllocationExample(root,()=>{intro();focus()})
+      focus()
+    }
     const enter=(plan,demo)=>{
       showSeries(plan,demo,()=>{intro();focus()})
       focus()

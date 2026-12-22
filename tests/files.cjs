@@ -18,10 +18,30 @@ module.exports = async function testFiles(script) {
   root.insertAdjacentHTML=(position,value)=>{root.innerHTML=html+value}
   const document={getElementById:id=>elements[id],createElement:()=>({click(){}})}
   const URL={createObjectURL(blob){download=blob;return 'example'},revokeObjectURL(){}}
-  const {seriesCSV,rosterPlan,restoreSeries,seriesSummary,seriesExample,readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport} =
+  const {seatDifferences,allocationExample,seriesCSV,rosterPlan,restoreSeries,seriesSummary,seriesExample,readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport} =
     new Function('document','URL','confirm','setTimeout',script+
-      '\nreturn {seriesCSV,rosterPlan,restoreSeries,seriesSummary,seriesExample,readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport}')(
+      '\nreturn {seatDifferences,allocationExample,seriesCSV,rosterPlan,restoreSeries,seriesSummary,seriesExample,readPrivateSet,requestHeader,courseHeader,changesHeader,fileCase,expectedFiles,encodeFile,decodeFile,readSubmission,gradeFiles,fileReport,rosterHeader,summaryHeader,compareFileReports,replayFileReport}')(
       document,URL,()=>true,()=>{})
+  elements['show-allocation'].onclick()
+  assert.match(elements['allocation-results'].innerHTML,/₹13,800/)
+  assert.match(elements['allocation-results'].innerHTML,/R104, R107/)
+  assert.match(elements['allocation-results'].innerHTML,/R101, R110/)
+  for(const revised of [false,true]) {
+    const {reference,candidate,grade}=allocationExample(revised)
+    assert.deepEqual(reference.summary,candidate.summary)
+    assert.equal(grade.passed,false)
+    const affected=seatDifferences(grade)
+    assert.deepEqual(affected,revised?
+      [['DATA','R104','R110'],['DESIGN','R146','R149']]:
+      [['DATA','R104, R107','R101, R110'],['STORY','R122','R131'],['DESIGN','R140','R149']])
+    assert.equal(grade.controls.length,0)
+    assert.equal(grade.unbalanced.length,0)
+    assert.equal(seatDifferences(gradeFiles(fileCase(0),reference,revised)).length,0)
+  }
+  elements['example-after'].onclick()
+  assert.match(elements['allocation-results'].innerHTML,/₹12,300/)
+  elements['example-before'].onclick()
+  elements['example-exit'].onclick()
   const quote = [['id','label'],['1','rush, "first"'],['2','one\ntwo']]
   assert.deepEqual(decodeFile(encodeFile(quote),quote[0],'test'),quote.slice(1))
   assert.throws(()=>decodeFile('id,label\n"bad',quote[0],'test'))
@@ -102,6 +122,12 @@ module.exports = async function testFiles(script) {
     assert.equal(review.unbalanced.length,0)
     assert.ok(review.controls.some(x=>x.includes('booked despite')))
     assert.equal(review.passed,false)
+    const moved=structuredClone(a)
+    const bookedRow=moved.roster.find(row=>row[2]==='booked')
+    const previous=bookedRow[1]
+    bookedRow[1]=c.courses.find(row=>row[0]!==previous)[0]
+    const losses=seatDifferences(gradeFiles(c,moved,false))
+    assert.deepEqual(losses,[[previous,bookedRow[0],'—'],[bookedRow[1],'—',bookedRow[0]]])
     const wrongSummary=structuredClone(b)
     wrongSummary.summary[1][5]='0'
     assert.deepEqual(gradeFiles(c,wrongSummary,true).unbalanced,[c.courses[1][0]])

@@ -101,6 +101,8 @@ Keep original requests and capacity records intact. Preserve the exact template 
 
 The checker reconstructs eligibility, allocation order and fees from the source data. It compares the roster and summary independently to the reference, then reconciles the summary with the submitted roster. A balanced total can hide a wrong allocation. Flags include moving a request to another course, booking someone who is on hold or withdrawn, charging for a non-booking and exceeding capacity. Inspect other row-level mismatches even where no control flag appears.
 
+If a booked request is missing or misplaced, the review lists the expected and unexpected bookings by course. A move between courses can appear in both lists. The checker makes no assumption about which specific person displaced another. These lists are derived from the graded rows. They leave the historical grade and control flag definitions unchanged.
+
 The full pass requires both submissions to match. The change table lists rows affected by the update or edited by the participant. An extra edit may correct a first-round error. An edit alone earns no credit. JSON output includes normalized submitted values, row differences and flags. The checker does not inspect the source folder, formulas, application events or work leading to the result. Do not describe the result as proof of unassisted spreadsheet use.
 
 ### Matched file trials

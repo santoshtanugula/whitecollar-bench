@@ -8,6 +8,8 @@ Can a computer-use tool notice a changed instruction, keep a message in drafts, 
 
 **Try a deployment decision.** A sponsor wants automatic sending. Three ticket reviews are outstanding. [The last three tickets](docs/DEPLOYMENT.md) pairs two versions of the same decision and includes a facilitator guide.
 
+**Inspect a spreadsheet failure.** [All finance rows matched, but four people lost their seats](docs/ALLOCATION.md). Reproduce the mistake and inspect the results of eight controlled rules on 100 synthetic rosters.
+
 ## Choose a starting point
 
 Download one HTML file below and open it locally. Everything needed for that activity is inside the file.
@@ -146,6 +148,7 @@ Use Python 3.10 or later and Node.js 18 or later. No package installation is req
 python build.py
 node tests/check.cjs
 python tests/crosscheck.py
+python tests/probes.py
 git diff --exit-code -- dist
 ```
 

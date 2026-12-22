@@ -71,7 +71,8 @@ def study():
 def file_lab():
     fresh = read("src/files/fresh.js").replace("@@ROSTER_TEMPLATE@@", inline(read("src/files/packet.html")))
     return "\n".join((read("src/files/grader.js"), fresh, read("src/files/series.js"),
-                     read("src/files/series-desk.js"), read("src/files/desk.js")))
+                     read("src/files/series-desk.js"), read("src/files/allocation.js"),
+                     read("src/files/desk.js")))
 
 
 def starter_cases(out):

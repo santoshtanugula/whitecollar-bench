@@ -34,3 +34,9 @@
 #filelab #series-report th:first-child{width:52%}
 #filelab #series-report td,#filelab #series-report th{overflow-wrap:anywhere}
 @media(max-width:540px){#filelab #series-report{padding:12px}#filelab #series-report th,#filelab #series-report td{padding:7px 4px;font-size:13px}}
+
+#filelab .allocation-alert{border-left:4px solid #b07921;background:#fff6dd;padding:14px 16px;margin-bottom:16px}
+#filelab .allocation-alert table{min-width:0;table-layout:fixed}
+#filelab .allocation-alert th,#filelab .allocation-alert td{overflow-wrap:anywhere}
+#filelab #allocation-results .metrics b{font-size:clamp(20px,3vw,28px)}
+@media(max-width:560px){#filelab .allocation-alert{padding:10px 8px}#filelab .allocation-alert td,#filelab .allocation-alert th{padding:7px 3px;font-size:12px}#filelab #allocation-results article{padding:12px}}

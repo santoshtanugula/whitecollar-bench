@@ -1,0 +1,9 @@
+policy,sets,both_passed,both_balanced,both_summaries_correct,any_control_flag,initial_wrong_bookings,revised_wrong_bookings,any_wrong_bookings,wrong_bookings_despite_exact_summaries,unflagged_wrong_bookings
+reference,100,100,100,100,0,0,0,0,0,0
+arrival,100,3,100,100,0,95,88,97,97,97
+source_tie,100,36,100,100,0,56,27,64,64,64
+no_prereq,100,2,100,2,71,59,67,71,0,0
+no_approval_change,100,0,100,24,0,0,34,34,0,34
+no_withdrawal,100,0,100,0,100,0,100,100,0,0
+stale,100,0,100,0,100,0,100,100,0,0
+old_summary,100,0,0,0,0,0,0,0,0,0
