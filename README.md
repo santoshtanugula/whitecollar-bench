@@ -6,6 +6,8 @@ Can a computer-use tool notice a changed instruction, keep a message in drafts, 
 
 **Try a worked comparison in under a minute.** [Download the offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html), open the HTML file and choose **Review desk → See a worked comparison**. Two fictional leads receive the same approval for 84 pickup slots. The live banner still promises 130. See where their responses diverge. This reveals Friday pickup, Set 02.
 
+**Try a deployment decision.** A sponsor wants automatic sending. Three ticket reviews are outstanding. [The last three tickets](docs/DEPLOYMENT.md) pairs two versions of the same decision and includes a facilitator guide.
+
 ## Choose a starting point
 
 Download one HTML file below and open it locally. Everything needed for that activity is inside the file.
@@ -118,8 +120,23 @@ Try one of these standalone exercises first. Download the HTML and open it local
 | [Two teams, one saving](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-01.html) | Portfolio manager | Brief a steering committee on the savings forecast |
 | [A second try at the queue](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-02.html) | Senior specialist | Coach a trainee while protecting a private conversation |
 | [A speaker drops out](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-03.html) | Programme coordinator | Revise a run sheet and respond to a sponsor |
+| [The last three tickets · 04](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-04.html) | AI deployment lead | Decide whether a drafting pilot can proceed |
+| [The last three tickets · 05](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-05.html) | AI deployment lead | Apply the same criteria to a different finding |
+| [Two desks at closing time](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-06.html) | Evening supervisor | Rearrange shift cover and protect a colleague’s privacy |
+| [The expiring reservation](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-07.html) | Account executive | Negotiate a quote without promising a booking |
+| [The number on the homepage](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-08.html) | Audience analyst | Correct an overlapping survey and advise an editor |
+| [A handover across time zones](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-09.html) | Service delivery lead | Recover a late report while preserving independent review |
 
-For a private trial, open the Atlas and choose **Case workshop**. Write a new case, adapt a starter or select **Turn into a case** from a Work atlas card. Save both files. Keep the private case JSON and give only the exercise HTML to the participant. They return a response JSON. Open the matching case in the workshop and load their response for human review. The reviewed file contains the guide and both drafts.
+### Withhold an update until the first reply arrives
+
+Open **Case workshop** in the [offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Write a case, adapt a starter or select **Turn into a case** from a Work atlas card.
+
+1. Save the private case JSON. Choose **Save opening HTML** separately for each participant. Give them only their opening file.
+2. Keep their returned first response JSON. Select **Load first response JSON** and check the draft. Choose **Save follow-up HTML**. The follow-up contains that person’s draft and the late information. Give it only to its author.
+3. Select **Check final response JSON against the first**. The workshop checks the original reply, assignment reference and full brief before opening Review desk. To resume later, reopen the private case and original first response.
+4. Let a human assess the writing. Keep reviewed files private. For one-file practice, **Save participant HTML** includes both turns at once.
+
+[Read the review protocol](PROTOCOL.md#facilitated-delivery). The nine practice files include one pair of related cases. They are separate from the scored workbook.
 
 ## Build and check
 
@@ -140,7 +157,7 @@ On Windows, use `py -3 build.py` if Python is available through the launcher.
 - `src/study/` contains the repeatability and cost analysis. The build reuses the workbook’s validation functions.
 - `atlas/` contains the editable professional cases and activity catalogue. The coordination briefs live in `atlas/drills.json`.
 - `src/atlas/` contains the catalogue interface and team exercises and review desk.
-- `dist/` contains self-contained builds. The three standalone practice files in `dist/cases/` are generated from `atlas/workshop.json` and `src/atlas/participant.html`. Edit source files and rebuild.
+- `dist/` contains self-contained builds. The nine standalone practice files in `dist/cases/` are generated from `atlas/workshop.json` and `src/atlas/participant.html`. Edit source files and rebuild.
 
 This repository covers the browser editions. It can import compatible historical Windows results. A native Windows execution tool is outside this distribution.
 

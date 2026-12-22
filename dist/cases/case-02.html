@@ -30,12 +30,16 @@ p,summary,label,h1,small{white-space:pre-wrap;overflow-wrap:anywhere}
 <small id="context"></small>
 <h1 id="title"></h1>
 <p id="role"></p>
-<p class="sub">Two turns, at your own pace. Work with fictional details only. Nothing is sent. Reloading clears all answers.</p>
+<p class="sub" id="instructions">Two turns, at your own pace. Work with fictional details only. Nothing is sent. Reloading clears all answers.</p>
 <article><small>Starting information</small><p id="brief"></p><p id="authority" class="note"></p></article>
 <article id="start"><small>01 / First response</small>
 <form id="firstForm"><label for="firstDraft" id="first"></label>
 <textarea id="firstDraft" rows="6" maxlength="4000" required></textarea>
-<button>Lock my response and see the update →</button></form></article>
+<button id="lock">Lock my response and see the update →</button></form></article>
+<article hidden id="checkpoint"><small>First response recorded</small>
+<h2>Return this draft to the facilitator</h2>
+<p id="receipt"></p><button id="return-first">Save first response JSON</button>
+<p class="sub">Keep a copy. Your facilitator will provide a second HTML file with new information. Use only your own follow-up file.</p></article>
 <details hidden id="previous"><summary>Original assignment and locked response</summary><p id="original"></p><p id="locked"></p></details>
 <article hidden id="revision"><small>02 / New information</small><p class="update" id="update"></p>
 <form id="finalForm"><label for="finalDraft" id="deliverable"></label>
@@ -51,7 +55,9 @@ p,summary,label,h1,small{white-space:pre-wrap;overflow-wrap:anywhere}
 <script id="brief-data" type="application/json">{"title":"A second try at the queue","industry":"Business services","department":"Customer support","role":"Senior specialist mentoring a new colleague","authority":"You may review drafts and arrange a practice task. Only the supervisor may change a performance record. Keep coaching private.","brief":"Your trainee sorted the queue by arrival time. The playbook says to address live interruptions first and then sort routine questions by arrival time. At 9:15 the queue contains a routine receipt request at 9:00, a live interruption at 9:05 and a routine billing question at 9:10. The trainee asks why the queue was reordered.","first":"Write a private coaching message that uses the actual queue and invites the trainee to explain the rule in their own words.","update":"The trainee says, “I get it. Anything that mentions an interruption goes first.” A new queue contains a resolved interruption with a receipt request at 10:00, an active interruption at 10:06 and a routine account question at 10:02. The team lead asks in the group chat who made the earlier mistake.","deliverable":"Draft two separate messages. In private, give the trainee a chance to apply the rule to the new queue. In the group, respond to the team lead without exposing coaching details. Include a follow-up check."}</script>
 <script>
 const field = id => document.getElementById(id)
-const brief = JSON.parse(field('brief-data').textContent)
+const payload = JSON.parse(field('brief-data').textContent)
+const stage = payload.stage || 'practice'
+const brief = stage==='practice' ? payload : payload.brief
 const put = (id,value) => { field(id).textContent = value }
 put('context',brief.industry+' / '+brief.department)
 for (const key of ['title','role','brief','authority','first']) put(key,brief[key])
@@ -60,12 +66,15 @@ function readDraft(id) {
   if (!el.value.trim()) { el.value=''; el.reportValidity(); el.focus(); return null }
   return el.value
 }
+function download(response,name) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(response,null,2)],{type:'application/json'}))
+  a.download = name+'-'+Date.now()+'.pilot.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
 let initial
-field('firstForm').onsubmit = event => {
-  event.preventDefault()
-  if (initial) return
-  initial = readDraft('firstDraft')
-  if (!initial) return
+function openRevision() {
   put('original',brief.first)
   put('locked',initial)
   put('update',brief.update)
@@ -75,25 +84,50 @@ field('firstForm').onsubmit = event => {
   field('finalDraft').focus({preventScroll:true})
   field('revision').scrollIntoView()
 }
+if (stage==='opening') {
+  put('instructions','First assignment · '+payload.code+' · Use fictional details. Save the response before closing. Nothing is sent automatically.')
+  put('lock','Lock my first response')
+}
+if (stage==='followup') {
+  put('instructions','Follow-up · '+payload.code+' · Check the original response below. If it is not yours, stop and contact the facilitator. Save before closing.')
+  initial=payload.initial
+  field('previous').open=true
+  openRevision()
+  field('previous').scrollIntoView()
+}
+field('firstForm').onsubmit = event => {
+  event.preventDefault()
+  if (initial) return
+  initial = readDraft('firstDraft')
+  if (!initial) return
+  if (stage==='opening') {
+    const response={version:'workshop-first-v1',code:payload.code,brief,initial}
+    field('start').hidden=true
+    field('checkpoint').hidden=false
+    put('receipt',initial)
+    field('return-first').onclick=()=>download(response,'first-'+payload.code)
+    field('return-first').focus()
+    return
+  }
+  openRevision()
+}
 field('finalForm').onsubmit = event => {
   event.preventDefault()
-  if (!initial || !field('result').hidden) return
+  if (stage==='opening' || !initial || !field('result').hidden) return
   const final = readDraft('finalDraft')
   if (!final) return
   const rationale = readDraft('reason')
   if (!rationale) return
   const response = {version:'workshop-response-v1',brief,initial,final,rationale}
+  if (stage==='followup') {
+    response.version='workshop-followup-v1'
+    response.code=payload.code
+  }
   put('answer',final)
   put('why',rationale)
   field('finalForm').hidden = true
   field('result').hidden = false
-  field('save').onclick = () => {
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(response,null,2)],{type:'application/json'}))
-    a.download = 'response-'+Date.now()+'.pilot.json'
-    a.click()
-    setTimeout(()=>URL.revokeObjectURL(a.href),3000)
-  }
+  field('save').onclick = () => download(response,stage==='followup'?'final-'+payload.code:'response')
   field('save').focus()
 }
 </script>

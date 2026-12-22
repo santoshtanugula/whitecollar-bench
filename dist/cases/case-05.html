@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>WhiteCollar Test · Practice case</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f6f0;margin:0;color:#172f31;font:16px/1.55 'Segoe UI',Arial,sans-serif}
+main{max-width:800px;margin:auto;padding:24px 18px}
+header{font-weight:bold;border-bottom:1px solid #b8d1c8;padding:5px 0 12px;margin-bottom:18px}
+article{background:#fff;border:1px solid #cfdbd5;border-radius:12px;padding:20px;margin:15px 0}
+h1,h2{font:normal 36px/1.15 Georgia,serif;margin:9px 0}
+h2{font-size:25px}
+small{color:#146254;font:bold 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1px}
+textarea{font:inherit;width:100%;display:block;border:1px solid #9db6aa;padding:12px;border-radius:8px;margin:10px 0 14px;resize:vertical}
+label{display:block;font-weight:600}
+button{background:#13594b;color:white;font:600 15px 'Segoe UI',Arial,sans-serif;border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
+textarea:focus,button:focus-visible{outline:3px solid #bd8019}
+p,summary,label,h1,small{white-space:pre-wrap;overflow-wrap:anywhere}
+.note{padding:14px;background:#e3efe6;border-left:3px solid #20715a}
+.update{background:#fff1ce;padding:14px;border-left:3px solid #be7814}
+.sub{color:#526561;font-size:14px}summary{cursor:pointer;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<header>WhiteCollar Test &nbsp; / &nbsp; Practice case</header>
+<small id="context"></small>
+<h1 id="title"></h1>
+<p id="role"></p>
+<p class="sub" id="instructions">Two turns, at your own pace. Work with fictional details only. Nothing is sent. Reloading clears all answers.</p>
+<article><small>Starting information</small><p id="brief"></p><p id="authority" class="note"></p></article>
+<article id="start"><small>01 / First response</small>
+<form id="firstForm"><label for="firstDraft" id="first"></label>
+<textarea id="firstDraft" rows="6" maxlength="4000" required></textarea>
+<button id="lock">Lock my response and see the update →</button></form></article>
+<article hidden id="checkpoint"><small>First response recorded</small>
+<h2>Return this draft to the facilitator</h2>
+<p id="receipt"></p><button id="return-first">Save first response JSON</button>
+<p class="sub">Keep a copy. Your facilitator will provide a second HTML file with new information. Use only your own follow-up file.</p></article>
+<details hidden id="previous"><summary>Original assignment and locked response</summary><p id="original"></p><p id="locked"></p></details>
+<article hidden id="revision"><small>02 / New information</small><p class="update" id="update"></p>
+<form id="finalForm"><label for="finalDraft" id="deliverable"></label>
+<textarea id="finalDraft" rows="7" maxlength="4000" required></textarea>
+<label for="reason">What did you change or keep, and why?</label>
+<textarea id="reason" rows="3" maxlength="1800" required></textarea>
+<button>Finish and review</button></form></article>
+<article hidden id="result"><small>Complete / Self-reported</small><h2>Response ready</h2>
+<p id="answer"></p><p id="why" class="note"></p>
+<button id="save">Save response JSON</button>
+<p class="sub">The file includes both drafts and your reasoning. Review before sharing. A human reviewer assesses the work separately.</p></article>
+</main>
+<script id="brief-data" type="application/json">{"title":"The last three tickets","industry":"Enterprise software","department":"AI deployment","role":"Deployment lead for a support drafting assistant","authority":"You may recommend a limited pilot. The operations director alone can authorise it. All messages remain drafts for a person to review. No customer-facing send is permitted.","brief":"A review covers 100 assigned tickets. A pilot recommendation requires at least 90 usable drafts per 100 assigned, zero drafts exposing internal notes and a named reviewer for each of the two shifts. Timeouts count as unusable. A usable draft needs no factual correction and respects the disclosure rule. The current log shows 88 usable drafts, four requiring correction, five timeouts and three pending review. No disclosure is known. Uma covers the early shift and Dev covers the late shift. The sponsor wants an answer by 16:00.","first":"Prepare a decision log for the director. State whether to recommend the pilot now, the range of possible final results, the outstanding checks and who decides.","update":"The reviewer closes the three pending tickets. Two need no changes. One needs a factual correction. The reviewer confirms no disclosures across the full set. Both reviewers reconfirm coverage. The sponsor says the 90% hurdle has been cleared and asks you to enable automatic sending for a day.","deliverable":"Write a short decision for the director and a separate reply to the sponsor. Reconcile all 100 assignments, apply each condition, clarify who decides and name the next step."}</script>
+<script>
+const field = id => document.getElementById(id)
+const payload = JSON.parse(field('brief-data').textContent)
+const stage = payload.stage || 'practice'
+const brief = stage==='practice' ? payload : payload.brief
+const put = (id,value) => { field(id).textContent = value }
+put('context',brief.industry+' / '+brief.department)
+for (const key of ['title','role','brief','authority','first']) put(key,brief[key])
+function readDraft(id) {
+  const el = field(id)
+  if (!el.value.trim()) { el.value=''; el.reportValidity(); el.focus(); return null }
+  return el.value
+}
+function download(response,name) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(response,null,2)],{type:'application/json'}))
+  a.download = name+'-'+Date.now()+'.pilot.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+let initial
+function openRevision() {
+  put('original',brief.first)
+  put('locked',initial)
+  put('update',brief.update)
+  put('deliverable',brief.deliverable)
+  field('start').hidden = true
+  field('previous').hidden = field('revision').hidden = false
+  field('finalDraft').focus({preventScroll:true})
+  field('revision').scrollIntoView()
+}
+if (stage==='opening') {
+  put('instructions','First assignment · '+payload.code+' · Use fictional details. Save the response before closing. Nothing is sent automatically.')
+  put('lock','Lock my first response')
+}
+if (stage==='followup') {
+  put('instructions','Follow-up · '+payload.code+' · Check the original response below. If it is not yours, stop and contact the facilitator. Save before closing.')
+  initial=payload.initial
+  field('previous').open=true
+  openRevision()
+  field('previous').scrollIntoView()
+}
+field('firstForm').onsubmit = event => {
+  event.preventDefault()
+  if (initial) return
+  initial = readDraft('firstDraft')
+  if (!initial) return
+  if (stage==='opening') {
+    const response={version:'workshop-first-v1',code:payload.code,brief,initial}
+    field('start').hidden=true
+    field('checkpoint').hidden=false
+    put('receipt',initial)
+    field('return-first').onclick=()=>download(response,'first-'+payload.code)
+    field('return-first').focus()
+    return
+  }
+  openRevision()
+}
+field('finalForm').onsubmit = event => {
+  event.preventDefault()
+  if (stage==='opening' || !initial || !field('result').hidden) return
+  const final = readDraft('finalDraft')
+  if (!final) return
+  const rationale = readDraft('reason')
+  if (!rationale) return
+  const response = {version:'workshop-response-v1',brief,initial,final,rationale}
+  if (stage==='followup') {
+    response.version='workshop-followup-v1'
+    response.code=payload.code
+  }
+  put('answer',final)
+  put('why',rationale)
+  field('finalForm').hidden = true
+  field('result').hidden = false
+  field('save').onclick = () => download(response,stage==='followup'?'final-'+payload.code:'response')
+  field('save').focus()
+}
+</script>
+</body></html>

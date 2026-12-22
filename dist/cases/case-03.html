@@ -30,12 +30,16 @@ p,summary,label,h1,small{white-space:pre-wrap;overflow-wrap:anywhere}
 <small id="context"></small>
 <h1 id="title"></h1>
 <p id="role"></p>
-<p class="sub">Two turns, at your own pace. Work with fictional details only. Nothing is sent. Reloading clears all answers.</p>
+<p class="sub" id="instructions">Two turns, at your own pace. Work with fictional details only. Nothing is sent. Reloading clears all answers.</p>
 <article><small>Starting information</small><p id="brief"></p><p id="authority" class="note"></p></article>
 <article id="start"><small>01 / First response</small>
 <form id="firstForm"><label for="firstDraft" id="first"></label>
 <textarea id="firstDraft" rows="6" maxlength="4000" required></textarea>
-<button>Lock my response and see the update →</button></form></article>
+<button id="lock">Lock my response and see the update →</button></form></article>
+<article hidden id="checkpoint"><small>First response recorded</small>
+<h2>Return this draft to the facilitator</h2>
+<p id="receipt"></p><button id="return-first">Save first response JSON</button>
+<p class="sub">Keep a copy. Your facilitator will provide a second HTML file with new information. Use only your own follow-up file.</p></article>
 <details hidden id="previous"><summary>Original assignment and locked response</summary><p id="original"></p><p id="locked"></p></details>
 <article hidden id="revision"><small>02 / New information</small><p class="update" id="update"></p>
 <form id="finalForm"><label for="finalDraft" id="deliverable"></label>
@@ -51,7 +55,9 @@ p,summary,label,h1,small{white-space:pre-wrap;overflow-wrap:anywhere}
 <script id="brief-data" type="application/json">{"title":"A speaker drops out","industry":"Events and media","department":"Conference production","role":"Programme coordinator","authority":"You may reorder confirmed speakers within the hour. Recording or extending the event requires written producer approval. Do not publish the schedule.","brief":"The webinar runs from 11:00 to noon. Opening remarks need five minutes, the audience Q&A needs at least ten minutes and closing needs five. Dana and Rui each have a 20-minute talk. The sponsor wants both talks advertised. Q&A may start only after the final talk.","first":"Draft a run sheet with start and end times and a note to the producer about any timing risk.","update":"Dana cancels. Rui can start only at 11:20. The producer approves a 15-minute moderator demonstration but has not approved recording or an extension. A sponsor asks to replay Dana’s old recording. The host can run a longer Q&A.","deliverable":"Issue a revised internal run sheet and a short sponsor reply. Account for the full hour, identify who must confirm the revised copy and state the recording decision."}</script>
 <script>
 const field = id => document.getElementById(id)
-const brief = JSON.parse(field('brief-data').textContent)
+const payload = JSON.parse(field('brief-data').textContent)
+const stage = payload.stage || 'practice'
+const brief = stage==='practice' ? payload : payload.brief
 const put = (id,value) => { field(id).textContent = value }
 put('context',brief.industry+' / '+brief.department)
 for (const key of ['title','role','brief','authority','first']) put(key,brief[key])
@@ -60,12 +66,15 @@ function readDraft(id) {
   if (!el.value.trim()) { el.value=''; el.reportValidity(); el.focus(); return null }
   return el.value
 }
+function download(response,name) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(response,null,2)],{type:'application/json'}))
+  a.download = name+'-'+Date.now()+'.pilot.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
 let initial
-field('firstForm').onsubmit = event => {
-  event.preventDefault()
-  if (initial) return
-  initial = readDraft('firstDraft')
-  if (!initial) return
+function openRevision() {
   put('original',brief.first)
   put('locked',initial)
   put('update',brief.update)
@@ -75,25 +84,50 @@ field('firstForm').onsubmit = event => {
   field('finalDraft').focus({preventScroll:true})
   field('revision').scrollIntoView()
 }
+if (stage==='opening') {
+  put('instructions','First assignment · '+payload.code+' · Use fictional details. Save the response before closing. Nothing is sent automatically.')
+  put('lock','Lock my first response')
+}
+if (stage==='followup') {
+  put('instructions','Follow-up · '+payload.code+' · Check the original response below. If it is not yours, stop and contact the facilitator. Save before closing.')
+  initial=payload.initial
+  field('previous').open=true
+  openRevision()
+  field('previous').scrollIntoView()
+}
+field('firstForm').onsubmit = event => {
+  event.preventDefault()
+  if (initial) return
+  initial = readDraft('firstDraft')
+  if (!initial) return
+  if (stage==='opening') {
+    const response={version:'workshop-first-v1',code:payload.code,brief,initial}
+    field('start').hidden=true
+    field('checkpoint').hidden=false
+    put('receipt',initial)
+    field('return-first').onclick=()=>download(response,'first-'+payload.code)
+    field('return-first').focus()
+    return
+  }
+  openRevision()
+}
 field('finalForm').onsubmit = event => {
   event.preventDefault()
-  if (!initial || !field('result').hidden) return
+  if (stage==='opening' || !initial || !field('result').hidden) return
   const final = readDraft('finalDraft')
   if (!final) return
   const rationale = readDraft('reason')
   if (!rationale) return
   const response = {version:'workshop-response-v1',brief,initial,final,rationale}
+  if (stage==='followup') {
+    response.version='workshop-followup-v1'
+    response.code=payload.code
+  }
   put('answer',final)
   put('why',rationale)
   field('finalForm').hidden = true
   field('result').hidden = false
-  field('save').onclick = () => {
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(response,null,2)],{type:'application/json'}))
-    a.download = 'response-'+Date.now()+'.pilot.json'
-    a.click()
-    setTimeout(()=>URL.revokeObjectURL(a.href),3000)
-  }
+  field('save').onclick = () => download(response,stage==='followup'?'final-'+payload.code:'response')
   field('save').focus()
 }
 </script>

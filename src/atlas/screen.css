@@ -81,3 +81,7 @@ textarea:focus{outline:3px solid #c08a30}
 #workshop-form input,#workshop-form textarea{scroll-margin-top:120px}
 @media(max-width:970px){#workshop-panel .pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:580px){#ws-bar{position:static}}
+#workshop-panel .ws-staged{border-top:5px solid #117563}
+#workshop-panel .ws-preview:not(:empty){background:#edf5ee;border-left:3px solid #117563;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#workshop-panel :disabled{cursor:default;opacity:.55}
+#workshop-panel #ws-receipt{font-weight:600}

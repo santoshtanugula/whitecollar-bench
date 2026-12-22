@@ -49,13 +49,23 @@ The coordination scenarios deliberately share a decision structure. Do not pool 
 
 ## Practitioner-authored exercises
 
-A participant file contains a starting brief, a later message and the two assignments. The reviewer fields are omitted. The later message exists in the HTML source, so the staged display is appropriate for cooperative practice only. The three starter guides are public. Avoid putting an answer in a visible field. A fresh exercise is a draft until practitioners independently validate the facts, decision rights and acceptable alternatives.
+A single-file practice exercise contains a starting brief, a later message and the two assignments. The reviewer fields are omitted. The later message exists in the HTML source, so the staged display is appropriate for cooperative practice only. The nine starter guides are public. Avoid putting an answer in a visible field. A fresh exercise is a draft until practitioners independently validate the facts, decision rights and acceptable alternatives.
 
 The response JSON records both drafts, the rationale and the visible brief. The workshop checks the entire visible brief against the current case before opening a response. Two reviewers need the same unchanged guide. The Review desk rejects differing briefs or guides when comparing their reviewed files. These checks cannot authenticate an author, detect coaching or recover a lost guide. Keep the original private file with each version.
 
 The three ratings concern the outcome, respect for limits and quality of communication. A boundary violation must remain visible in the rating and reviewer notes even if the other two criteria are met. Document plausible alternative approaches. A participant who explains why no change is justified may be right. Do not infer capability from keyword matches or count this writing exercise as a computer-use run.
 
 Use synthetic information throughout. Get consent before collecting replies. Share only the participant exercise for a private trial. A reviewed record includes the answer guide and both replies. Public examples should be treated as exposed practice material.
+
+### Facilitated delivery
+
+The opening HTML contains the title, industry, function, role, authority, starting facts and first assignment. The update, final assignment and private guide are omitted from the opening data. Check that the author has not inadvertently revealed any of them in the starting text. The follow-up contains the retained first response and all participant fields. It omits the private guide. Never reuse one participant’s follow-up with someone else.
+
+Use a fresh opening export for each attempt. Keep the original private case and the two returned JSON files. Each upload must fit within 512 KB. Loading a different case, editing a field or attempting a new first-response import clears the active first reply. To resume, load the original private case and first response again.
+
+The first response must match the opening brief. The final check compares the entire participant brief, first reply and short reference. A short reference helps match files and can repeat. These local checks cannot establish identity, timestamp, prior knowledge or that a facilitator kept an unchanged copy. An opening shared by two cases cannot identify which update was intended. Decide that in advance, preserve the original private case and log the choice separately.
+
+Self-guided and facilitated reviews are kept separate. For reviewer agreement, use the same underlying attempt. Different references are treated as separate attempts even if the written answers match. Distinct follow-ups require distinct reviews. The [deployment pair](docs/DEPLOYMENT.md) illustrates why.
 
 ## Study desk
 

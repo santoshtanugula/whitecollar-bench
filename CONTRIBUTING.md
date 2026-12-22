@@ -17,9 +17,9 @@ Describe a situation that a colleague would recognise. Use fictional names, figu
 Use **Case workshop** in the [offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Start from a blank form or choose **Turn into a case** on any Work atlas card. The card is a prompt. Add realistic invented records, limits on authority and an observable final deliverable.
 
 1. Ask another practitioner to check whether there is enough information to act, whether more than one answer is defensible and whether the late update matters.
-2. Save the private case JSON and the participant HTML separately. Keep a fresh copy of both files for each revision. Give only the participant HTML to someone who agrees to try it.
-3. The participant opens the HTML, locks the first reply, reads the update and saves a response JSON. The exercise has no network submission. Agree on how to return the response privately.
-4. Reopen the private case in **Case workshop**, load the matching response and rate the writing in **Review desk**. Have another reviewer start with the same original files. Save both reviews separately. Compare the reviewed JSON files in Review desk.
+2. Save the private case JSON. Give a fresh opening HTML to each person who agrees to try the case. Keep the private guide separate.
+3. Collect the first response JSON privately. Check the reply, then export a follow-up HTML only for that participant. Their original reply is in the file. Retain both returned JSON files. The exercise sends nothing automatically.
+4. Reopen the private case in **Case workshop**, load the first and final responses in order and rate the writing in **Review desk**. Have another reviewer start with the same original files. Save both reviews separately. Compare the reviewed JSON files in Review desk.
 5. Keep personal feedback, raw transcripts, reviewed records and private guides out of GitHub issues. For a public contribution, describe the decision and the kind of evidence that would help a reviewer.
 
 ## Editing the catalogue

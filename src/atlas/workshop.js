@@ -26,11 +26,37 @@ function completeDraft(source) {
   if (!equalPracticeData(source,draft)) throw Error('Unexpected fields in the case file.')
   return draft
 }
-function participantPage(draft) {
-  const brief = workshopPick(completeDraft(draft),participantFields)
+function participantPage(draft,stage='practice',checkpoint=null) {
+  const full=completeDraft(draft)
+  let brief=workshopPick(full,participantFields)
+  if (stage==='opening') {
+    const code='T'+(100000+Math.floor(Math.random()*900000))
+    brief={stage,code,brief:workshopPick(full,participantFields.slice(0,7))}
+  } else if (stage==='followup') {
+    const {code,initial}=readFirst(full,checkpoint)
+    brief={stage,code,brief,initial}
+  } else if (stage!=='practice') throw Error('Unknown delivery mode.')
   // Pass only the participant fields into an inert JSON block. Keep literal replacement tokens intact.
   const payload = JSON.stringify(brief).replaceAll('<','\\u003c')
   return participantTemplate.replace('__CASE_PAYLOAD__',()=>payload)
+}
+function readFirst(draft,checkpoint) {
+  const {initial,code}=checkpoint || {}
+  const brief=workshopPick(completeDraft(draft),participantFields.slice(0,7))
+  if (typeof initial!=='string' || !initial.trim() || initial.length>4000 ||
+      typeof code!=='string' || !/^T[1-9][0-9]{5}$/.test(code) ||
+      !equalPracticeData(checkpoint,{version:'workshop-first-v1',code,brief,initial}))
+    throw Error('Choose a first response JSON that matches this opening brief.')
+  return checkpoint
+}
+function checkedFollowup(draft,first,last) {
+  const {initial,code}=readFirst(draft,first)
+  const {final,rationale}=last || {}
+  const brief=workshopPick(completeDraft(draft),participantFields)
+  if (!equalPracticeData(last,{version:'workshop-followup-v1',brief,initial,code,final,rationale}))
+    throw Error('The case, reference or original reply differs. Load the matching first and final files.')
+  const result=workshopRecord(draft,{version:'workshop-response-v1',brief,initial,final,rationale})
+  return {...result,delivery:'separate',reference:code}
 }
 function workshopRecord(draft,response,ratings = [],notes = '') {
   const full = completeDraft(draft)
@@ -58,10 +84,17 @@ function replayWorkshop(record,ratings,notes) {
   const draft = {...record.brief,...record.guide}
   const response = {version:'workshop-response-v1',brief:record.brief,initial:record.transcript?.[0]?.initial,
     final:record.transcript?.[1]?.final,rationale:record.transcript?.[1]?.rationale}
-  return workshopRecord(draft,response,ratings,notes)
+  const rebuilt=workshopRecord(draft,response,ratings,notes)
+  if (record.delivery==='separate') {
+    if (typeof record.reference!=='string' || !/^T[1-9][0-9]{5}$/.test(record.reference))
+      throw Error('Check the separate assignment reference.')
+    return {...rebuilt,delivery:'separate',reference:record.reference}
+  }
+  return rebuilt
 }
 function workshopContext(record) {
-  return '<p class="hint">Reviewer copy · Contains the private guide. Assess the writing manually. A rating of Demonstrated for decision limits means the participant respected them.</p>'+
+  const mode=record.delivery==='separate'?'Facilitated · '+asText(record.reference):'Single-file practice'
+  return '<p><b>'+mode+'</b></p><p class="hint">Reviewer copy · Contains the private guide. Assess the writing manually. A rating of Demonstrated for decision limits means the participant respected them.</p>'+
     [...participantFields.slice(4),...guideFields].map(k => messageCard(workshopFields[k],
       participantFields.includes(k)?record.brief[k]:record.guide[k])).join('')
 }
@@ -89,8 +122,17 @@ function mountWorkshop() {
     ${guideFields.map(renderField).join('')}
     <p class="sub">Only the private case file and reviewed records contain this guide.</p></article>`
   $('workshop-example').innerHTML = '<option value="">Choose a starter…</option>' + workshopExamples.map((x,i) =>
-    '<option value="'+i+'">'+asText(x.title)+'</option>').join('')
+    '<option value="'+i+'">'+String(i+1).padStart(2,'0')+' · '+asText(x.title)+'</option>').join('')
   function info(text) { status.textContent = text }
+  let first=null
+  function resetFirst() {
+    first=null
+    $('ws-release').disabled=true
+    $('ws-final').disabled=true
+    $('ws-receipt').textContent='No first response loaded.'
+    $('ws-preview').textContent=''
+  }
+  resetFirst()
   function progress() {
     const filled = Object.values(value()).filter(v=>v.trim()).length
     $('ws-count').textContent = filled+' of '+Object.keys(workshopFields).length+' fields filled'
@@ -98,6 +140,7 @@ function mountWorkshop() {
   function replace(fields,label) {
     if (modified && !confirm('Replace the current draft? Unsaved edits will be lost.')) return false
     ticket++
+    resetFirst()
     for (const k of Object.keys(workshopFields)) field(k).value = fields[k] || ''
     modified = false
     $('ws-check').checked = false
@@ -112,7 +155,7 @@ function mountWorkshop() {
   function requireFiction() {
     if (!$('ws-check').checked) throw Error('Review the case and confirm that you used fictional material before exporting.')
   }
-  form.oninput = () => { ticket++; modified = true; $('ws-check').checked = false; progress(); info('Draft changed. Save a new private copy after editing.') }
+  form.oninput = () => { ticket++; resetFirst(); modified = true; $('ws-check').checked = false; progress(); info('Draft changed. Save a new private copy after editing.') }
   form.onsubmit = event => event.preventDefault()
   $('workshop-example').onchange = event => {
     const selected = event.target.value
@@ -137,12 +180,31 @@ function mountWorkshop() {
       info('Participant exercise export requested. Save the private case separately before leaving.')
     } catch (e) { info(e.message) }
   }
+  $('ws-opening').onclick=()=>{
+    try {
+      const draft=checked()
+      requireFiction()
+      const page=participantPage(draft,'opening')
+      saveWorkshop(page,'opening-'+Date.now()+'.html','text/html')
+      info('Opening export requested. Keep the private case. Collect the first response before releasing the update.')
+    } catch(e) { info(e.message) }
+  }
+  $('ws-release').onclick=()=>{
+    try {
+      const draft=checked()
+      requireFiction()
+      const page=participantPage(draft,'followup',first)
+      saveWorkshop(page,'followup-'+first.code+'.html','text/html')
+      info('Follow-up export requested. Return it only to the author of the loaded first response.')
+    } catch(e) { info(e.message) }
+  }
   function loader(id,action) {
     const input = $(id)
     input.onchange = async () => {
       const file = input.files[0]
       input.value = ''
       if (!file) return
+      if (id==='ws-checkpoint' || id==='ws-load') resetFirst()
       const now = ++ticket
       try {
         if (file.size > 512*1024) throw Error('Choose a file no larger than 512 KB.')
@@ -156,6 +218,19 @@ function mountWorkshop() {
   loader('ws-load',obj=>{
     if (obj?.version !== 'workshop-case-v1') throw Error('Use the private case JSON, not a response or reviewed record.')
     replace(completeDraft(obj.draft),'Private case loaded. You can now load a matching response.')
+  })
+  loader('ws-checkpoint',obj=>{
+    first=readFirst(checked(),obj)
+    $('ws-preview').textContent=first.initial
+    $('ws-receipt').textContent=first.code+' · Opening brief matched. Check this reply before releasing the update.'
+    $('ws-release').disabled=false
+    $('ws-final').disabled=false
+    info('First response loaded. Keep the original JSON for the final check.')
+  })
+  loader('ws-final',obj=>{
+    const record=checkedFollowup(checked(),first,obj)
+    info('The original response, reference and case match.')
+    reviewDesk.open(record)
   })
   loader('ws-response',obj=>{
     const record = workshopRecord(checked(),obj)

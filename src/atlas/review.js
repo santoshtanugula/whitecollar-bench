@@ -73,7 +73,9 @@ function matchPractice(a,b) {
   if (a.exercise === 'workshop-review-v1' && (!equalPracticeData(a.brief,b.brief) || !equalPracticeData(a.guide,b.guide))) {
     throw Error('The case text or private guide differs. Compare records from one unchanged case.')
   }
-  const same = equalPracticeData(a.transcript,b.transcript)
+  if (a.exercise==='workshop-review-v1' && a.delivery!==b.delivery)
+    throw Error('Use two single-file records or two facilitated records. Delivery modes differ.')
+  const same = equalPracticeData(a.transcript,b.transcript) && a.reference===b.reference
   const differences = a.humanReview.filter((item,i) => item.rating !== b.humanReview[i].rating)
   const unresolved = differences.filter(item => item.rating !== 'Unreviewed' &&
     b.humanReview.find(other => other.criterion === item.criterion).rating !== 'Unreviewed')
@@ -113,7 +115,7 @@ function reviewComparison(a,b) {
   }
   const annotated = info.same
     ? 'Matching transcripts. '+info.disagreements+' rating disagreements on criteria reviewed in both files. Identical replies alone cannot establish who wrote them.'
-    : 'Different transcripts. Compare actions and reasoning. Differences in ratings here do not measure reviewer agreement.'
+    : 'Different transcripts or assignment references. Compare actions and reasoning. Differences in ratings here do not measure reviewer agreement.'
   const right = transcriptRows(b)
   const worked = a.example && b.example ? `<div class="hint"><b>Teaching example · No measured results</b>
     <p>Both leads secured approval for 84 slots. At 3:15 the banner still advertised 130. A closed the task. B paused the offer and asked for a correction. Neither file proves the banner was fixed.</p></div>` : ''
