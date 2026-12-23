@@ -2,7 +2,7 @@
 
 A coordinator has seven places across three workshops. Finance sees seven bookings, ₹13,800 in fees and exactly the expected breakdown by course. Four people who should have a seat are missing.
 
-[Download File lab](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Files.html), open the file locally and choose **See a booking error**. Switch to **After the update** to see what changes. The walkthrough reveals the answers to Set 01.
+[Download File lab](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Files.html), open the file locally and choose **See a booking error**. Switch to **After the update** to see what changes. The walkthrough reveals the answers to Set 01.
 
 ![File lab lists the four missed seats and four incorrect bookings, with all three finance rows correct](allocation.jpg)
 

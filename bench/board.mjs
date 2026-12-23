@@ -65,7 +65,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   let files = []
   try { files = readdirSync(folder).filter((f) => f.endsWith('.json') && !f.endsWith('.steps.json')).sort() } catch { console.error(`No folder ${folder}. Run a course first.`); process.exit(1) }
   for (const file of files) {
-    try { runs.push(validate(JSON.parse(readFileSync(resolve(folder, file), 'utf8')))) } catch (error) { console.error(`Left out ${file}: ${error.message}`) }
+    try {
+      const run = validate(JSON.parse(readFileSync(resolve(folder, file), 'utf8')))
+      if (run.mode !== 'browser') throw Error('A Windows run. The leaderboard covers browser runs only.')
+      runs.push(run)
+    } catch (error) { console.error(`Left out ${file}: ${error.message}`) }
   }
   if (!runs.length) { console.error('No scorecards found.'); process.exit(1) }
   const rows = standings(runs)

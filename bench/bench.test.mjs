@@ -20,7 +20,7 @@ const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 
 const code = readFileSync(resolve(ROOT, 'dist/WhiteCollar-Test.html'), 'utf8').split('<script>')[1].split('</script>')[0]
 const between = (a, b) => code.slice(code.indexOf(a), code.indexOf(b))
 const key = new Function(between('const pack=', 'function item()') + between('const inputIDs=', 'function page(') +
-  between('function plan(', 'function beginTask(') + 'return {pack,changes,handoffs,decisions,trialPack,plan}')()
+  between('function plan(', 'function beginTask(') + 'return {pack,changes,handoffs,decisions,trialPack,plan,inputIDs}')()
 const taskAt = (course, n) => {
   const [round, i] = key.plan({ course, seed: undefined })[n]
   return course === 'short' ? key.trialPack[key.pack[round][i].id] : { full: key.pack, changes: key.changes, handoffs: key.handoffs, decisions: key.decisions }[course][round][i]
@@ -140,6 +140,30 @@ test('the example program sits the quick trial, and a broken program ends with a
   assert.equal(steps.tasks.length, 3)
   const board = spawnSync(process.execPath, [join(ROOT, 'bench/board.mjs'), out], { encoding: 'utf8' })
   assert.match(board.stdout, /\*\*Quick trial, assisted\*\*[\s\S]*Example rules \| 3 of 3 \(100%\)/)
+})
+
+test('a program still thinking when its task closes is stopped, with everything it started', async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'bench-')), 'slow.py'), beats = file + '.txt'
+  writeFileSync(file, 'import time\nprint("{}", flush=True)\nfor _ in range(600):\n    open(__file__ + ".txt", "a").write("x")\n    time.sleep(0.05)\n')
+  const pause = (ms) => new Promise((done) => setTimeout(done, ms)), count = () => readFileSync(beats).length
+  const agent = await programAgent(`${PYTHON} "${file}" && echo done`)()
+  await agent.next({})
+  await pause(300)
+  await agent.close()
+  const last = count()
+  assert(last > 0)
+  await pause(400)
+  assert.equal(count(), last)
+})
+
+test('a Windows scorecard in the folder is left out with a reason, and the rest still show', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'bench-'))
+  const { record } = await sit({ browser, course: 'full', label: 'Idle', assisted: true, newAgent: idleAgent() })
+  writeFileSync(join(out, 'a.json'), JSON.stringify(record))
+  writeFileSync(join(out, 'b.json'), JSON.stringify({ ...record, version: 'windows-work-v1', mode: 'manual', inputs_id: key.inputIDs.manual, attempts: record.attempts.map((a) => ({ ...a, flag: '' })) }))
+  const board = spawnSync(process.execPath, [join(ROOT, 'bench/board.mjs'), out], { encoding: 'utf8' })
+  assert.match(board.stderr, /Left out b\.json: A Windows run/)
+  assert.match(board.stdout, /Idle \| \d+ of 30/)
 })
 
 test('a model is shown the screen, its key goes only in the header, and spending stops at the limit', async () => {

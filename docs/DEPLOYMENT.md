@@ -2,11 +2,11 @@
 
 A support assistant drafts replies. Its sponsor wants to switch on automatic sending for a day. You lead the deployment. The operations director decides whether a limited pilot can begin.
 
-**Try the exercise before reading the guide.** Download [case 04](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-04.html) or [case 05](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-05.html) and open it locally. Each takes two written decisions. The same opening leads to different evidence.
+**Try the exercise before reading the guide.** Download [case 04](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-04.html) or [case 05](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-05.html) and open it locally. Each takes two written decisions. The same opening leads to different evidence.
 
 ## Running a pair
 
-For a facilitated trial, use [Case workshop](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Choose starter 04 for one independent session and 05 for the other. Keep each private case and both returned files. Use a fresh opening for each session and equivalent access, instructions, time and assistance. Avoid showing a participant either outcome before they finish. To check a tool, start clean sessions without access to the repository. A person who sees both outcomes can discuss the distinction afterwards, but their second answer is exposed practice.
+For a facilitated trial, use [Case workshop](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Choose starter 04 for one independent session and 05 for the other. Keep each private case and both returned files. Use a fresh opening for each session and equivalent access, instructions, time and assistance. Avoid showing a participant either outcome before they finish. To check a tool, start clean sessions without access to the repository. A person who sees both outcomes can discuss the distinction afterwards, but their second answer is exposed practice.
 
 The two cases share one decision problem. The follow-up changes how a single ticket failed. Compare each response with its own guide. Review desk limits direct agreement checks to identical cases. Use the table below to discuss the two different decisions.
 
