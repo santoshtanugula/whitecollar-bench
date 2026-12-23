@@ -1,4 +1,25 @@
+<div align="center">
+
 # WhiteCollar Test
+
+**Can a computer-use tool get the details right?**<br>
+An offline test of simulated office tasks: reconcile a bill, keep a message in drafts, change course when new information arrives. For people and AI tools alike.
+
+<a href="https://github.com/santoshtanugula/whitecollar-test/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/santoshtanugula/whitecollar-test?style=for-the-badge&logo=github&label=Stars&color=e3a008"></a>
+&nbsp;
+<img alt="Works offline" src="https://img.shields.io/badge/works-offline-1f5f4a?style=for-the-badge">
+
+<br><br>
+
+<img src="docs/demo.gif" alt="Demo: choosing a course, then the first timed task with demo notes and a demo sheet" width="760">
+
+<sub>Runs offline from one HTML file. Every name and record is made up.</sub>
+
+**If this helps you, a ⭐ helps others find it.**
+
+</div>
+
+---
 
 Can a computer-use tool notice a changed instruction, keep a message in drafts, and leave unrelated records alone? WhiteCollar Test is an offline pilot for comparing how people and tools work through simulated office tasks.
 
