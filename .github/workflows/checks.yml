@@ -1,0 +1,23 @@
+name: checks
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: The published pages match their source
+        run: python build.py && git diff --exit-code -- dist
+      - run: node tests/check.cjs
+      - run: python tests/crosscheck.py
+      - run: python tests/probes.py
+      - name: An AI can sit the test
+        working-directory: bench
+        run: npm ci && npx playwright install --with-deps chromium && npm test
