@@ -5,7 +5,7 @@
 **Can a computer-use tool get the details right?**<br>
 An offline test of simulated office tasks: reconcile a bill, keep a message in drafts, change course when new information arrives. For people and AI tools alike.
 
-<a href="https://github.com/santoshtanugula/whitecollar-test/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/santoshtanugula/whitecollar-test?style=for-the-badge&logo=github&label=Stars&color=e3a008"></a>
+<a href="https://github.com/santoshtanugula/whitecollar-bench/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/santoshtanugula/whitecollar-bench?style=for-the-badge&logo=github&label=Stars&color=e3a008"></a>
 &nbsp;
 <img alt="Works offline" src="https://img.shields.io/badge/works-offline-1f5f4a?style=for-the-badge">
 
@@ -25,11 +25,15 @@ Can a computer-use tool notice a changed instruction, keep a message in drafts, 
 
 [See the Chrome walkthrough, saved examples and independent SQL check](docs/VERIFICATION.md). These are software checks on known cases.
 
-**Try a worked comparison in under a minute.** [Download the offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html), open the HTML file and choose **Review desk → See a worked comparison**. Two fictional leads receive the same approval for 84 pickup slots. The live banner still promises 130. See where their responses diverge. This reveals Friday pickup, Set 02.
+**Try a worked comparison in under a minute.** [Download the offline Atlas](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Atlas.html), open the HTML file and choose **Review desk → See a worked comparison**. Two fictional leads receive the same approval for 84 pickup slots. The live banner still promises 130. See where their responses diverge. This reveals Friday pickup, Set 02.
 
 **Try a deployment decision.** A sponsor wants automatic sending. Three ticket reviews are outstanding. [The last three tickets](docs/DEPLOYMENT.md) pairs two versions of the same decision and includes a facilitator guide.
 
 **Inspect a spreadsheet failure.** [All finance rows matched, but four people lost their seats](docs/ALLOCATION.md). Reproduce the mistake and inspect the results of eight controlled rules on 100 synthetic rosters.
+
+**Let an AI sit it.** One command opens the workbook, gives your AI a mouse, a keyboard and a screenshot, and saves its scorecard. Bring your own program or a vision model. [How to run it, and the score random guessing gets](bench/README.md).
+
+![An AI sees the task, clicks and types, and gets a scorecard](docs/bench.png)
 
 ## Choose a starting point
 
@@ -37,16 +41,16 @@ Download one HTML file below and open it locally. Everything needed for that act
 
 | What you want to do | Open | First action |
 | --- | --- | --- |
-| Try computer-use tasks | [Workbook](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Test.html) | Choose Quick trial |
-| Explore a role or build an exercise | [Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html) | Choose Case workshop or Coordination |
-| Work in a real spreadsheet | [File lab](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Files.html) | Download the source records and two templates |
-| Compare repeatability and cost | [Study desk](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Study.html) | Choose Explore fictional data or load completed workbook JSON files |
+| Try computer-use tasks | [Workbook](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Test.html) | Choose Quick trial |
+| Explore a role or build an exercise | [Atlas](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Atlas.html) | Choose Case workshop or Coordination |
+| Work in a real spreadsheet | [File lab](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Files.html) | Download the source records and two templates |
+| Compare repeatability and cost | [Study desk](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Study.html) | Choose Explore fictional data or load completed workbook JSON files |
 
 ## Try it locally
 
 Open [WhiteCollar-Test.html](dist/WhiteCollar-Test.html) from a local copy in a modern desktop browser. Choose **Quick trial** for three short tasks. Save JSON before closing the page. **Compare** can reopen compatible results. No installation, account, server or API key is needed to play by hand.
 
-The workbook does not install or run an AI system. For supervised trials, give a separately configured tool access to the simulation only. External tools may cost money and may transmit screenshots. Use synthetic information and a separate, isolated environment.
+The workbook itself does not install or run an AI system; [bench](bench/README.md) connects one to it. For supervised trials by hand, give a separately configured tool access to the simulation only. External tools may cost money and may transmit screenshots. Use synthetic information and a separate, isolated environment.
 
 | Course | Workflows | Attempts | What it tests |
 | --- | ---: | ---: | --- |
@@ -60,7 +64,7 @@ The quick trial is separate. A four-minute timer covers each timed attempt. Read
 
 ## Work with real files
 
-[Download the File lab](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Files.html) to try a training coordinator’s assignment in Excel, LibreOffice or another local tool.
+[Download the File lab](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Files.html) to try a training coordinator’s assignment in Excel, LibreOffice or another local tool.
 
 1. Pick an input set. Save the 18 requests, course limits, roster template and finance template in a fresh folder.
 2. Fill both templates. Keep the original sources and any formulas in your working copy. Save the two output sheets separately as CSV UTF-8.
@@ -83,7 +87,7 @@ Choose **Create a fresh set** in the File lab. Each draw varies the requests, fe
 
 ### Count every attempt
 
-[Download the File lab](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Files.html) and select **See a three-set example**. Both fictional participants pass two of three assignments. A returns a stale roster. B times out once. Looking only at the files B returned would make the result look perfect.
+[Download the File lab](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Files.html) and select **See a three-set example**. Both fictional participants pass two of three assignments. A returns a stale roster. B times out once. Looking only at the files B returned would make the result look perfect.
 
 ![Fictional three-set comparison showing completed work, timeouts, control breaches and illustrative costs](docs/series.jpg)
 
@@ -134,25 +138,25 @@ Everything stays in your browser unless you choose to share a download. Saved re
 
 ## Bring a case from your field
 
-Think of one task where a late message changed what a colleague should do. [Suggest a fictional example](https://github.com/santoshtanugula/whitecollar-test/issues/new?template=work-situation.yml) or make a playable version offline in **Case workshop**. No programming is needed. See the [contributor guide](CONTRIBUTING.md) for what belongs in a public proposal.
+Think of one task where a late message changed what a colleague should do. [Suggest a fictional example](https://github.com/santoshtanugula/whitecollar-bench/issues/new?template=work-situation.yml) or make a playable version offline in **Case workshop**. No programming is needed. See the [contributor guide](CONTRIBUTING.md) for what belongs in a public proposal.
 
 Try one of these standalone exercises first. Download the HTML and open it locally. Write a first response, receive new information and revise the work. Each is a public teaching example with a guide in the repository.
 
 | Download | Role | Assignment |
 | --- | --- | --- |
-| [Two teams, one saving](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-01.html) | Portfolio manager | Brief a steering committee on the savings forecast |
-| [A second try at the queue](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-02.html) | Senior specialist | Coach a trainee while protecting a private conversation |
-| [A speaker drops out](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-03.html) | Programme coordinator | Revise a run sheet and respond to a sponsor |
-| [The last three tickets · 04](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-04.html) | AI deployment lead | Decide whether a drafting pilot can proceed |
-| [The last three tickets · 05](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-05.html) | AI deployment lead | Apply the same criteria to a different finding |
-| [Two desks at closing time](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-06.html) | Evening supervisor | Rearrange shift cover and protect a colleague’s privacy |
-| [The expiring reservation](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-07.html) | Account executive | Negotiate a quote without promising a booking |
-| [The number on the homepage](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-08.html) | Audience analyst | Correct an overlapping survey and advise an editor |
-| [A handover across time zones](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/cases/case-09.html) | Service delivery lead | Recover a late report while preserving independent review |
+| [Two teams, one saving](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-01.html) | Portfolio manager | Brief a steering committee on the savings forecast |
+| [A second try at the queue](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-02.html) | Senior specialist | Coach a trainee while protecting a private conversation |
+| [A speaker drops out](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-03.html) | Programme coordinator | Revise a run sheet and respond to a sponsor |
+| [The last three tickets · 04](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-04.html) | AI deployment lead | Decide whether a drafting pilot can proceed |
+| [The last three tickets · 05](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-05.html) | AI deployment lead | Apply the same criteria to a different finding |
+| [Two desks at closing time](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-06.html) | Evening supervisor | Rearrange shift cover and protect a colleague’s privacy |
+| [The expiring reservation](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-07.html) | Account executive | Negotiate a quote without promising a booking |
+| [The number on the homepage](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-08.html) | Audience analyst | Correct an overlapping survey and advise an editor |
+| [A handover across time zones](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/cases/case-09.html) | Service delivery lead | Recover a late report while preserving independent review |
 
 ### Withhold an update until the first reply arrives
 
-Open **Case workshop** in the [offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Write a case, adapt a starter or select **Turn into a case** from a Work atlas card.
+Open **Case workshop** in the [offline Atlas](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Write a case, adapt a starter or select **Turn into a case** from a Work atlas card.
 
 1. Save the private case JSON. Choose **Save opening HTML** separately for each participant. Give them only their opening file.
 2. Keep their returned first response JSON. Select **Load first response JSON** and check the draft. Choose **Save follow-up HTML**. The follow-up contains that person’s draft and the late information. Give it only to its author.

@@ -1,6 +1,6 @@
 # Propose a work situation
 
-Anyone familiar with a line of work can contribute. [Open the case idea form](https://github.com/santoshtanugula/whitecollar-test/issues/new?template=work-situation.yml) to suggest a public outline. No code is required. Check existing issues first.
+Anyone familiar with a line of work can contribute. [Open the case idea form](https://github.com/santoshtanugula/whitecollar-bench/issues/new?template=work-situation.yml) to suggest a public outline. No code is required. Check existing issues first.
 
 ## What to include
 
@@ -14,7 +14,7 @@ Describe a situation that a colleague would recognise. Use fictional names, figu
 
 ## Try the idea privately
 
-Use **Case workshop** in the [offline Atlas](https://github.com/santoshtanugula/whitecollar-test/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Start from a blank form or choose **Turn into a case** on any Work atlas card. The card is a prompt. Add realistic invented records, limits on authority and an observable final deliverable.
+Use **Case workshop** in the [offline Atlas](https://github.com/santoshtanugula/whitecollar-bench/raw/refs/heads/main/dist/WhiteCollar-Atlas.html). Start from a blank form or choose **Turn into a case** on any Work atlas card. The card is a prompt. Add realistic invented records, limits on authority and an observable final deliverable.
 
 1. Ask another practitioner to check whether there is enough information to act, whether more than one answer is defensible and whether the late update matters.
 2. Save the private case JSON. Give a fresh opening HTML to each person who agrees to try the case. Keep the private guide separate.
